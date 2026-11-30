@@ -42,7 +42,29 @@ máquina, exceto onde indicado):
 de hospedeiro.
 
 As lineages BUSCO são baixadas **sob demanda**, conforme o que estiver em
-`samples.tsv` — não todas de uma vez. Reserve ~25 GB para um projeto típico.
+`samples.tsv` — não todas de uma vez.
+
+### Orçamento de disco para a anotação
+
+Medido na origem (download comprimido), para quando a Fase 3 entrar:
+
+| Item | Tamanho | Observação |
+|---|---|---|
+| Bancos próprios do funannotate | **1,0 GB** | pfam 658 MB, dbCAN 130 MB, uniprot 94 MB, interpro 45 MB, go 37 MB, mibig 32 MB, demais < 10 MB |
+| InterProScan (pacote com dados) | **7,0 GB** | opcional; o mais pesado da lista |
+| eggNOG-mapper (bancos) | não medido | o host não respondeu à consulta; a documentação indica dezenas de GB |
+| antiSMASH (bancos) | não medido | idem |
+| BUSCO odb12, por lineage | 0,18–0,25 GB | expande ~3× ao descomprimir (0,22 GB → 694 MB medidos) |
+
+> **Armadilha do InterProScan:** no mesmo diretório de download há um
+> `lookup_service` de **633 GB** — é o cache de correspondências
+> pré-calculadas, totalmente opcional. Baixar "tudo" enche o disco. Use o
+> serviço de lookup online ou desative-o.
+
+**Orçamento total do projeto**: partindo de ~58 GB em uso (4 amostras,
+montagem em andamento), com margem larga para os itens não medidos, o teto
+estimado é da ordem de **200 GB**, incluindo filogenômica. Não é uma medida
+— é um limite superior conservador para dimensionar o disco.
 
 ```bash
 ./setup.sh
@@ -322,13 +344,86 @@ A subamostragem usa `seqtk sample -s 42` — semente fixa, reproduzível bit a
 bit. SPAdes e BUSCO não são semeados explicitamente; variação residual entre
 execuções é possível, ainda que marginal.
 
+## Anotação — metodologia definida
+
+Ainda não implementada; `annotation.smk` é um placeholder. A metodologia está
+definida e as decisões abaixo são deliberadas.
+
+### Os quatro genomas não são um grupo homogêneo
+
+Esta é a observação central, e é fácil passar batido:
+
+| | SF104, SF118 | SF072, SF109 |
+|---|---|---|
+| Grupo | Saccharomycetes (Ascomycota) | Tremellomycetes / Microbotryomycetes |
+| Íntrons | **pobres** (em *S. cerevisiae*, ~5% dos genes) | **ricos** (~5–6 por gene) |
+| Predição de genes | comparativamente fácil | genuinamente difícil |
+
+Preditores *ab initio* treinados em ascomiceto erram em basidiomiceto, porque a
+estrutura éxon/íntron é outra. **Não usar um só conjunto de parâmetros nas
+quatro amostras** — o risco de anotação ruim se concentra nos dois
+basidiomicetos.
+
+### Ferramenta: funannotate
+
+**BRAKER3 está descartado por motivo técnico**, não de preferência: ele exige
+RNA-seq, e sem isso recai no modo BRAKER2 (só proteína). O benchmark em que o
+BRAKER3 supera o funannotate é no cenário *com* RNA-seq, que não é o nosso.
+
+Funannotate é específico para fungo, treina os preditores no genoma alvo
+(endereçando a diferença acima), combina vários preditores por consenso (EVM),
+e o `funannotate annotate` já encapsula eggNOG, InterProScan, antiSMASH, dbCAN,
+MEROPS e Pfam — em vez de colar ferramentas separadas.
+
+Via container (1.8.9), coerente com o resto do projeto. Note que é uma versão
+**mais antiga que o upstream** — a escolha privilegia versão fixada.
+
+### GeneMark é opcional — começar sem
+
+No funannotate os preditores são Augustus, SNAP, GlimmerHMM, CodingQuarry e,
+opcionalmente, GeneMark-ES. O GeneMark exige aceitar licença e baixar uma chave,
+renovada a cada ~400 dias — passo manual que impede automação completa.
+
+Começar **sem** GeneMark mantém a pipeline reprodutível de ponta a ponta. Se os
+basidiomicetos vierem ruins, aí vale adicioná-lo (é auto-treinável e
+particularmente bom em fungo). Assim a chave é melhoria opcional, não bloqueio.
+
+### Evidência proteica específica do clado
+
+O funannotate **falha com os conjuntos OrthoDB muito grandes**, então o correto
+não é usar tudo:
+
+- SF104, SF118 → proteomas de Saccharomycetes
+- SF072 → Tremellomycetes
+- SF109 → Microbotryomycetes / Pucciniomycotina
+
+Além de evitar o problema de escala, homólogo mais próximo dá inferência de
+sítio de splice melhor — exatamente o que os basidiomicetos precisam.
+
+### Controle de qualidade da anotação
+
+**BUSCO em modo proteína**, sobre o proteoma predito. O BUSCO que a pipeline
+roda hoje é modo genoma e mede a *montagem*; o modo proteína mede a *anotação*.
+
+A métrica `E%` já capturada serve de indicador antecipado: ela mede frameshift
+na montagem, e frameshift arrebenta modelo de gene.
+
+### Limitação que precisa constar na publicação
+
+Sem RNA-seq, **UTRs e splicing alternativo não são recuperáveis**, e os limites
+de íntron nos basidiomicetos terão erro real. Para descrição de espécie isso é
+aceitável. Mas afirmações sobre família gênica específica (CAZymes, BGCs)
+dependem dos modelos de gene — e antiSMASH e dbCAN operam sobre proteínas
+preditas, herdando o erro de predição. Curadoria manual dos locus relevantes é
+prática padrão nesse caso.
+
+A literatura é consistente em que a maior melhoria disponível seria gerar
+**algum** RNA-seq, mesmo em pouca quantidade.
+
 ## Limitações conhecidas
 
-- **Anotação não implementada.** `annotation.smk` é um placeholder. Sem RNA-seq,
-  o passo difícil é a anotação *estrutural* (predição de genes) — e as
-  ferramentas funcionais (eggNOG, InterProScan, antiSMASH, dbCAN) todas exigem
-  um proteoma pronto. O caminho previsto é **funannotate** (específica para
-  fungos, funciona só com evidência proteica, e já encapsula a parte funcional).
+- **Anotação não implementada** (ver a seção Anotação abaixo para a
+  metodologia definida e suas limitações).
 - **RagTag é peso morto neste projeto**: sem referência, `reference_genome` é
   `none` nas quatro amostras e o caminho nunca executa.
 - **Sem tratamento de duplicação haplotípica.** Se a heterozigose vier alta, o

@@ -3,7 +3,7 @@
 **Projeto:** caracterização genômica de quatro isolados de levedura de espécies
 presumivelmente inéditas
 **Laboratório:** Biologia Computacional e Molecular (LBCM) — UFRGS
-**Data deste relatório:** 30 de novembro de 2026
+**Data deste relatório:** 30 de novembro de 2026 (atualizado)
 
 ---
 
@@ -77,20 +77,43 @@ haplótipos.
 
 ## 5. Situação atual
 
-A etapa de **caracterização por k-meros está em execução** para os quatro
-isolados. Ela responde o tamanho do genoma e o nível de heterozigose, e é o que
-permite definir, com base em medida e não em estimativa, quanta profundidade de
-sequenciamento usar na montagem.
+### Caracterização dos genomas — concluída
 
-As montagens ainda **não foram realizadas**. A estratégia definida é:
+A etapa de estimativa do genoma por análise de k-meros foi concluída para os
+quatro isolados. Como não há genoma de referência para comparar, essa medida é o
+que fornece o parâmetro de qualidade que normalmente viria de uma referência.
 
-1. Medir o genoma por k-meros *(em andamento)*
-2. Ajustar a profundidade de sequenciamento conforme o tamanho medido
-3. Montar **um** isolado integralmente e inspecionar o resultado
-4. Montar os três restantes com os parâmetros validados
+| Isolado | Tamanho do genoma | Heterozigose | Confiabilidade do modelo |
+|---|---|---|---|
+| SF104 | 14,4 Mb | 0,007% | 98,7% |
+| SF118 | 13,7 Mb | 0,011% | 98,0% |
+| SF072 | 13,0 Mb | 0,015% | 98,3% |
+| SF109 | 15,6 Mb | 0,056% | 94,3% |
 
-O passo 3 é deliberado: permite detectar um parâmetro inadequado após uma
-montagem, e não após quatro.
+Os quatro modelos são confiáveis — a qualidade de ajuste ficou entre 94% e 99%,
+e a taxa de erro estimada entre 0,19% e 0,32%, valores típicos de Illumina de
+boa qualidade. Os tamanhos são compatíveis com leveduras.
+
+**O achado de maior consequência prática: a heterozigose é praticamente nula.**
+Os quatro isolados são haploides ou homozigotos completos. Isso elimina um risco
+que havia sido previsto: não haverá duplicação de haplótipos na montagem, de
+modo que uma etapa corretiva adicional se tornou desnecessária.
+
+Vale uma ressalva técnica: a estimativa por k-meros tende a **subestimar** o
+tamanho real, porque exclui a fração repetitiva que o modelo não consegue
+descrever. Os valores acima devem ser lidos como limite inferior, e a comparação
+com o tamanho da montagem servirá para verificar isso.
+
+### Montagem — em andamento
+
+Com o tamanho medido, a profundidade de sequenciamento foi reduzida de 173–217×
+para cerca de 100×, que é o patamar padrão para montagem com leituras curtas.
+Isso corta o tempo de processamento praticamente pela metade sem perda de
+qualidade — relevante porque o recurso computacional é a restrição de prazo.
+
+A montagem do primeiro isolado (SF104) está em execução, deliberadamente antes
+dos demais: permite inspecionar o resultado completo e detectar um parâmetro
+inadequado após uma montagem, e não após quatro.
 
 ## 6. Achados relevantes até aqui
 
@@ -108,35 +131,86 @@ mais amplo dos basidiomicetos. São 3077 genes de referência contra 1764,
 aproximadamente o dobro de resolução. Cabe registrar que essas medidas não são
 diretamente comparáveis com valores publicados sob a versão anterior.
 
-**Verificação de integridade dos dados brutos.** Os checksums do fornecedor não
-tinham sido conferidos. Foram verificados e registrados, junto com os checksums
-dos arquivos efetivamente consumidos pela análise.
+**Cadeia de integridade dos dados fechada.** Os checksums do fornecedor não
+tinham sido conferidos. Foram verificados — os dezesseis arquivos conferem — e
+os oito arquivos efetivamente consumidos pela análise foram cruzados contra os
+do fornecedor. Isso confirmou de forma independente a correspondência entre os
+códigos internos do laboratório de sequenciamento e os identificadores dos
+isolados. A verificação é importante porque um download corrompido gera um
+arquivo que *parece* válido e monta em resultado inválido, levando a dias de
+investigação equivocada.
 
-## 7. Limitações e riscos
+**Isolados homozigotos.** Conforme a seção anterior, a heterozigose
+essencialmente nula simplifica a montagem e dispensa uma etapa prevista.
 
-**Anotação gênica ainda não implementada.** É a etapa mais substancial que
-falta. A ausência de RNA-seq torna a predição de genes mais difícil, pois não há
-evidência de transcrição para apoiar a delimitação dos genes; o caminho previsto
-é usar evidência de proteínas de organismos relacionados. Vale notar que as
-ferramentas de anotação funcional (atribuição de função aos genes) só podem
-rodar depois dessa etapa.
+## 7. Anotação gênica — metodologia definida
 
-**Recurso computacional é a principal restrição de prazo.** A análise está
-limitada a 2 núcleos de processamento no servidor do laboratório, o que torna as
-montagens lentas — da ordem de horas por isolado. O servidor possui 24 núcleos,
-dos quais aproximadamente 22 estavam ociosos no momento desta verificação.
-Ampliar essa alocação reduziria o tempo de forma significativa.
+A anotação é a etapa substancial que falta. A metodologia foi definida e vale
+registrar o raciocínio, porque há uma particularidade do nosso conjunto de
+amostras que condiciona tudo.
+
+**Os quatro genomas não formam um grupo homogêneo para esta finalidade.** Os dois
+ascomicetos (SF104, SF118) pertencem a um grupo com pouquíssimos íntrons — em
+*Saccharomyces cerevisiae*, cerca de 5% dos genes têm íntron, em geral um só. Já
+os dois basidiomicetos (SF072, SF109) pertencem a grupos com genes ricos em
+íntrons, tipicamente cinco ou seis por gene. Predizer genes no segundo caso é
+substancialmente mais difícil, e programas ajustados ao primeiro grupo erram no
+segundo. Em consequência, **não se pode usar um único conjunto de parâmetros nas
+quatro amostras**, e o risco de anotação deficiente concentra-se nos
+basidiomicetos.
+
+**Ferramenta escolhida: funannotate**, por ser específica para fungos, por
+ajustar os modelos de predição ao genoma de cada isolado — o que endereça
+diretamente a diferença acima — e por integrar numa só ferramenta a atribuição
+de função aos genes (vias metabólicas, domínios conservados, enzimas de
+degradação de carboidratos, metabólitos secundários).
+
+A alternativa mais citada na literatura recente, BRAKER3, foi descartada por
+motivo técnico e não de preferência: ela **exige** dados de RNA-seq, que não
+temos. As comparações que a mostram superior ao funannotate referem-se ao
+cenário com RNA-seq.
+
+Uma dependência opcional (o preditor GeneMark) exige licença acadêmica com
+renovação periódica e cadastro manual. A decisão foi **começar sem ela**, de modo
+que a análise permaneça integralmente automática e reprodutível, e reconsiderar
+apenas se a qualidade nos basidiomicetos exigir.
+
+## 8. Limitações e riscos
+
+**Ausência de RNA-seq limita a anotação de forma intrínseca.** Sem evidência de
+transcrição, não é possível recuperar as regiões regulatórias dos genes (UTRs)
+nem splicing alternativo, e os limites de íntron nos dois basidiomicetos terão
+erro real. Para a **descrição das espécies** isso é aceitável — o que se exige é
+o genoma e os marcadores taxonômicos. Mas afirmações sobre famílias gênicas
+específicas dependem da precisão dos modelos de gene, e nesse caso a curadoria
+manual dos loci relevantes é prática padrão. A literatura é consistente em que a
+maior melhoria disponível seria gerar alguma quantidade de RNA-seq, ainda que
+modesta.
+
+**Recurso computacional é a principal restrição de prazo.** A análise opera sob
+alocação restrita no servidor do laboratório. A verificação do histórico de uso
+mostrou que há, de fato, outro processamento ocupando entre 8 e 18 dos 24
+núcleos durante a maior parte do dia, de modo que a restrição é justificada. A
+análise foi configurada para rodar em prioridade mínima e com teto rígido de
+processamento e memória, cedendo recurso automaticamente quando o outro uso
+aumenta — e garantindo que, em caso de esgotamento de memória, o processo
+interrompido seja o nosso.
 
 **Atribuição taxonômica de dois isolados é provisória.** SF072 e SF109 estão
-identificados com "cf.", o que indica semelhança sem confirmação. A pipeline já
-contempla a extração dos marcadores padrão (ITS e D1/D2) a partir das montagens
-e a reconstrução filogenética a partir de genes compartilhados, que é o que
-permitirá confirmar ou corrigir essas atribuições.
+identificados com "cf.", o que indica semelhança sem confirmação. A análise já
+contempla a extração dos marcadores padrão (ITS e D1/D2) e a reconstrução
+filogenética a partir de genes compartilhados, que é o que permitirá confirmar
+ou corrigir essas atribuições.
 
 **Montagem com leituras curtas tem limite intrínseco.** Regiões repetitivas —
 notadamente o agrupamento de genes ribossomais — tendem a colapsar ou
 fragmentar. Isso é esperado e não compromete a descrição das espécies, mas
-limita a contiguidade final.
+limita a contiguidade final e pode impedir a extração de um dos marcadores
+taxonômicos, caso o agrupamento se fragmente.
+
+**Requisito de armazenamento.** O levantamento dos bancos de dados necessários à
+anotação indica necessidade total da ordem de 200 GB para o projeto completo,
+contra 1,4 TB disponíveis no servidor — folga confortável.
 
 ---
 
