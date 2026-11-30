@@ -205,10 +205,19 @@ haplótipos duplicados ou contaminação.
 > `LOW_CONFIDENCE` quando o ajuste está abaixo de 90% ou a taxa de erro acima
 > de 2%. **Não leia as estimativas sem olhar esse campo.**
 
-**Métrica `E:` do BUSCO.** Fração dos BUSCOs completos com códon de parada
-interno — medida direta de frameshift, ou seja do erro de indel que o pypolca
-deveria corrigir. Existe só no BUSCO >= 6. É o que mais importa para a fase de
-anotação, já que frameshift arrebenta predição de gene.
+**Métrica `E:` do BUSCO** (só no BUSCO >= 6). Fração dos BUSCOs completos com
+códon de parada interno.
+
+> **Não leia `E%` como medida de frameshift em espécie inédita.** Media-se no
+> SF104: `E = 31,3%`, mas o pypolca encontrou **0 indels** e QV de consenso
+> **55,78** (~1 erro a cada 380 kb) — ou seja, a montagem praticamente não tem
+> erro causador de frameshift. O `E%` alto reflete a **distância evolutiva**
+> entre o genoma e as proteínas de referência do odb12: o miniprot alinha
+> proteína divergente contra o genoma e introduz stops aparentes.
+>
+> Para julgar erro de base, use o **QV do pypolca** e a contagem de indels, que
+> são medidas diretas. O `E%` só é interpretável como frameshift quando o
+> organismo está bem representado no conjunto de referência.
 
 **Kraken2** roda sobre a montagem. Para espécie inédita o organismo não está na
 base: os *top hits* são o parente mais próximo e `unclassified` alto **não** é
@@ -405,8 +414,10 @@ sítio de splice melhor — exatamente o que os basidiomicetos precisam.
 **BUSCO em modo proteína**, sobre o proteoma predito. O BUSCO que a pipeline
 roda hoje é modo genoma e mede a *montagem*; o modo proteína mede a *anotação*.
 
-A métrica `E%` já capturada serve de indicador antecipado: ela mede frameshift
-na montagem, e frameshift arrebenta modelo de gene.
+Para antecipar problema de predição, use o **QV do pypolca** e a contagem de
+indels — não o `E%`, que em espécie inédita é dominado pela divergência frente
+às proteínas de referência e não pela qualidade da montagem (ver a nota na
+seção de montagem).
 
 ### Limitação que precisa constar na publicação
 

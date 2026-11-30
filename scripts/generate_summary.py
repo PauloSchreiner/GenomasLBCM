@@ -107,15 +107,27 @@ gs = parse_genomescope(genomescope_file)
 gs_confidence = genomescope_confidence(gs)
 
 # 2. Parsing do PyPOLCA
-polca_snps = "0"
-polca_indels = "0"
+# ATENCAO: comparar em minusculas. O pypolca escreve "Substitution Errors
+# Found" (maiusculas) e a versao anterior deste script procurava
+# "Substitution errors found" - nunca casava, e o relatorio mostrava
+# silenciosamente "0 SNPs | 0 Indels" mesmo quando havia correcoes, fazendo
+# toda montagem parecer que nao precisou de polimento.
+polca_snps = "N/A"
+polca_indels = "N/A"
+polca_qv = "N/A"
 if os.path.exists(pypolca_file):
     with open(pypolca_file, 'r') as f:
         for line in f:
-            if "Substitution errors found" in line:
-                polca_snps = line.strip().split(":")[-1].strip()
-            elif "Insertion/Deletion errors found" in line:
-                polca_indels = line.strip().split(":")[-1].strip()
+            low = line.lower()
+            valor = line.strip().split(":")[-1].strip()
+            if "substitution errors found" in low:
+                polca_snps = valor
+            elif "insertion/deletion errors found" in low:
+                polca_indels = valor
+            elif "consensus qv" in low:
+                # QV de Phred: 40 ~ 1 erro/10 kb, 50 ~ 1/100 kb, 60 ~ 1/1 Mb.
+                # E' a medida direta de acuracia por base da montagem.
+                polca_qv = valor
 
 # 3. Parsing do Hostile (Trata Lista e Dicionário)
 hostile_removed = "N/A"
@@ -234,7 +246,8 @@ with open(out_txt, 'w') as out:
     out.write(f"Q30 Rate (Clean)          : {q30_after:.2f}%\n")
     out.write(f"Estimated Insert Size     : {insert_size} bp\n")
     out.write(f"Duplication Rate          : {dup_rate:.2f}%\n")
-    out.write(f"POLCA Base Corrections    : {polca_snps} SNPs | {polca_indels} Indels\n\n")
+    out.write(f"POLCA Base Corrections    : {polca_snps} SNPs | {polca_indels} Indels\n")
+    out.write(f"Consensus QV (pre-polish) : {polca_qv}\n\n")
     out.write(f"[ GENOME CHARACTERIZATION (GENOMESCOPE2 / K-MERS) ]\n")
     out.write(f"Model Confidence          : {gs_confidence}\n")
     if gs_confidence.startswith("LOW_CONFIDENCE"):
@@ -274,7 +287,7 @@ with open(out_txt, 'w') as out:
     out.write(f"Internal stop codons (E)  : {busco_metrics.get('E_pct', 'N/A')}%\n")
     out.write(f"======================================================\n")
 
-# 9. Geração da Linha TSV Estruturada (36 colunas, alinhadas com o header
+# 9. Geração da Linha TSV Estruturada (37 colunas, alinhadas com o header
 #    criado em compile_run_history)
 tsv_data = [
     sample,
@@ -291,6 +304,7 @@ tsv_data = [
     insert_size,
     polca_snps,
     polca_indels,
+    polca_qv,
     gs["hap_len"],
     gs["het"],
     gs["rep_len"],

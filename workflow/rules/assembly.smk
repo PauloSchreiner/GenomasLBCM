@@ -709,7 +709,7 @@ rule compile_run_history:
         mkdir -p $CAPSULE_DIR
 
         MASTER_TSV="run_history/master_assembly_log.tsv"
-        HEADER="Sample\tRun_Timestamp\tHost_Remove\tHost_Removed_Reads\tDownsample_To\tSpades_Mode\tKmers\tMin_Contig\tReads_Raw\tReads_Clean\tQ30_Pct\tInsert_Size\tPolca_SNPs\tPolca_Indels\tGS_Haploid_Length\tGS_Heterozygosity\tGS_Repeat_Length\tGS_Model_Fit\tGS_Ploidy\tGS_Confidence\tAsm_vs_GS_Ratio\tUnclassified_Pct\tTop_Hit_1\tTop_Hit_2\tTotal_Length_bp\tContigs_>1k\tLargest_Contig\tN50\tL50\tGC_Pct\tBUSCO_C\tBUSCO_S\tBUSCO_D\tBUSCO_F\tBUSCO_M\tBUSCO_E"
+        HEADER="Sample\tRun_Timestamp\tHost_Remove\tHost_Removed_Reads\tDownsample_To\tSpades_Mode\tKmers\tMin_Contig\tReads_Raw\tReads_Clean\tQ30_Pct\tInsert_Size\tPolca_SNPs\tPolca_Indels\tPolca_QV\tGS_Haploid_Length\tGS_Heterozygosity\tGS_Repeat_Length\tGS_Model_Fit\tGS_Ploidy\tGS_Confidence\tAsm_vs_GS_Ratio\tUnclassified_Pct\tTop_Hit_1\tTop_Hit_2\tTotal_Length_bp\tContigs_>1k\tLargest_Contig\tN50\tL50\tGC_Pct\tBUSCO_C\tBUSCO_S\tBUSCO_D\tBUSCO_F\tBUSCO_M\tBUSCO_E"
         if [ ! -f "$MASTER_TSV" ]; then
             echo -e "$HEADER" > $MASTER_TSV
         fi
