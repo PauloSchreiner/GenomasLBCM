@@ -101,3 +101,12 @@ containers:
   # ASTER traz o astral (ASTRAL-IV) como binario unico, em vez do jar do ASTRAL-III
   aster: "docker://quay.io/biocontainers/aster:1.3--h9f5acd7_1"
   barrnap: "docker://quay.io/biocontainers/barrnap:1.10.6--pl5321hdfd78af_0"
+  # --- anotacao (Fase 3) ---
+  # funannotate 1.8.9 e' a tag mais recente disponivel em biocontainers; o
+  # upstream esta mais adiante. Escolha deliberada: versao fixada e
+  # reprodutivel em vez de env conda mutavel.
+  funannotate: "docker://quay.io/biocontainers/funannotate:1.8.9--pyhdfd78af_3"
+  eggnog_mapper: "docker://quay.io/biocontainers/eggnog-mapper:2.1.9--pyhdfd78af_0"
+  antismash: "docker://quay.io/biocontainers/antismash:8.0.4--pyhdfd78af_2"
+  dbcan: "docker://quay.io/biocontainers/dbcan:5.2.9--pyhdfd78af_0"
+  trnascan: "docker://quay.io/biocontainers/trnascan-se:2.0.9--pl5321hec16e2b_3"

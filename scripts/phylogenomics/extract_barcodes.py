@@ -152,9 +152,19 @@ def extract_its(seqs, ssu, lsu):
     msgs = [f"ITS   : {len(its)} nt (ITS1 + 5.8S + ITS2)",
             f"        contig {lsu['contig']} fita {ssu['strand']} "
             f"span {lo + 1}-{hi}"]
-    if not 300 <= len(its) <= 1200:
-        msgs.append("        AVISO: tamanho fora do esperado para levedura "
-                    "(~400-900 nt).")
+    # ITS1+5.8S+ITS2 em levedura fica tipicamente entre 400 e 900 nt. Como o
+    # 5.8S sozinho tem ~160 nt, um valor abaixo de 400 indica que as fronteiras
+    # do HMM do barrnap invadiram o ITS - a sequencia serve para BLAST, mas nao
+    # para deposito formal sem revisao manual dos limites. Medido no SF104: 330
+    # nt, com LSU predita de 3149 nt contra ~3400 esperados.
+    if len(its) < 400:
+        msgs.append(f"        AVISO: {len(its)} nt e' curto para ITS1+5.8S+ITS2")
+        msgs.append("        (esperado 400-900). Provavelmente as fronteiras do")
+        msgs.append("        barrnap invadiram o ITS - serve para BLAST, nao")
+        msgs.append("        para deposito formal sem revisar os limites.")
+    elif len(its) > 1200:
+        msgs.append(f"        AVISO: {len(its)} nt e' longo para ITS de levedura;")
+        msgs.append("        verifique se a predicao da SSU/LSU esta correta.")
     return its, msgs
 
 

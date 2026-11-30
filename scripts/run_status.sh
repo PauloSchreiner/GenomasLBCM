@@ -27,7 +27,10 @@ if [ -f .ultima_run_status ]; then
 fi
 
 # --- progresso pelo log mais recente ---
-LOG=$(ls -t run_logs/*.log 2>/dev/null | head -1)
+# usa o log da ultima run de pipeline, nao o mais recente de run_logs/ -
+# logs de pre-download e inspecao sao mais novos e mostrariam etapa errada
+LOG=$(cat .ultimo_log_fase1 2>/dev/null)
+[ -s "$LOG" ] || LOG=$(ls -t run_logs/*.log 2>/dev/null | grep -vE "prepull|inspect" | head -1)
 if [ -n "$LOG" ]; then
     echo "Log       : $LOG"
     P=$(grep -oE "[0-9]+ of [0-9]+ steps \([0-9]+%\) done" "$LOG" | tail -1)

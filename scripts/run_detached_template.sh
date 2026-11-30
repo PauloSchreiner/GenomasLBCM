@@ -47,6 +47,9 @@ command -v apptainer >/dev/null || { echo "[ERRO] apptainer fora do PATH"; exit 
 echo "[INFO] apptainer : $(command -v apptainer)"
 echo "[INFO] teto       : ${CORES} cores (cgroup), ${MEM_MAX} RAM, nice 19"
 echo "[INFO] inicio     : $(date)"
+# sobrescreve a sentinela JA no inicio: sem isso, o status de uma run anterior
+# (possivelmente FALHA) fica sendo exibido enquanto a run nova esta em curso
+echo "EM CURSO desde $(date '+%Y-%m-%d %H:%M:%S')" > .ultima_run_status
 
 QUOTA=$((CORES * 100))
 if systemd-run --user --scope -q -p CPUQuota=1% true 2>/dev/null; then
