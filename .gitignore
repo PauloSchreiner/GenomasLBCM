@@ -16,9 +16,12 @@ results/
 data/*
 !data/**/.gitkeep
 
-# EXCEÇÃO: TSVs curados manualmente em data/phylogenomics/ são versionados
+# EXCEÇÃO: apenas os TSVs curados manualmente em data/phylogenomics/ são
+# versionados. Os subdiretórios de clado contêm genomas (centenas de MB) e
+# NÃO devem ser commitados.
 !data/phylogenomics/
 !data/phylogenomics/*.tsv
+data/phylogenomics/*/
 
 # ==============================================================================
 # Histórico de runs

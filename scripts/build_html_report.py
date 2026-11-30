@@ -1,6 +1,35 @@
 import sys
 import os
-import pandas as pd
+import csv
+import html
+
+
+def tsv_to_html_table(tsv_file, css_class="overview-table"):
+    """Renderiza o TSV de historico como tabela HTML usando apenas a stdlib.
+
+    Substitui pandas.read_csv/to_html: os scripts de relatorio ficam
+    dependentes so da stdlib, o que remove a unica dependencia externa
+    das regras custom_report e compile_run_history.
+    """
+    with open(tsv_file, newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.reader(f, delimiter="\t") if r]
+
+    if not rows:
+        return "<p>Historico de runs vazio.</p>"
+
+    header, body = rows[0], rows[1:]
+    parts = ['<table class="%s">' % css_class, "<thead><tr>"]
+    parts += ["<th>%s</th>" % html.escape(c) for c in header]
+    parts.append("</tr></thead><tbody>")
+    for row in body:
+        # tolera linhas com numero de colunas divergente do header
+        cells = (row + [""] * len(header))[: len(header)]
+        parts.append(
+            "<tr>" + "".join("<td>%s</td>" % html.escape(c) for c in cells) + "</tr>"
+        )
+    parts.append("</tbody></table>")
+    return "".join(parts)
+
 
 def main():
     tsv_file = sys.argv[1]
@@ -9,10 +38,9 @@ def main():
 
     # Loads run_history tsv
     try:
-        df = pd.read_csv(tsv_file, sep='\t', keep_default_na=False)
-        html_table = df.to_html(index=False, classes='overview-table', border=0)
+        html_table = tsv_to_html_table(tsv_file)
     except Exception as e:
-        html_table = f"<p>Error loading .tsv file {e}</p>"
+        html_table = f"<p>Error loading .tsv file {html.escape(str(e))}</p>"
 
     # Prepares tabs
     tab_buttons = '<button class="tablinks active" onclick="openTab(event, \'General\')">Overview</button>\n'
@@ -27,7 +55,7 @@ def main():
             content = f"Erro ao ler arquivo: {e}"
             
         tab_buttons += f'<button class="tablinks" onclick="openTab(event, \'{sample_name}\')">{sample_name}</button>\n'
-        tab_contents += f'<div id="{sample_name}" class="tabcontent"><h2>{sample_name}</h2><pre class="txt-content">{content}</pre></div>\n'
+        tab_contents += f'<div id="{sample_name}" class="tabcontent"><h2>{sample_name}</h2><pre class="txt-content">{html.escape(content)}</pre></div>\n'
 
     html_template = f"""<!DOCTYPE html>
 <html lang="en">

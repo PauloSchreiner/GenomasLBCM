@@ -18,8 +18,93 @@ min_len = sys.argv[10]
 host_flag = sys.argv[11]
 downsample = sys.argv[12]
 pypolca_file = sys.argv[13]
+# Caminho do JSON do hostile, ou "NONE" se a amostra nao passou por depleção.
+# Recebido como argumento (antes era remontado dentro do script, o que acoplava
+# o script ao layout de diretorios da pipeline).
+hostile_file = sys.argv[14] if len(sys.argv) > 14 else "NONE"
+genomescope_file = sys.argv[15] if len(sys.argv) > 15 else "NONE"
 
 timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+# 1b. Parsing do GenomeScope2
+# O summary.txt traz um intervalo (min, max) por propriedade. Guardamos o max,
+# que e' a convencao ao citar tamanho de genoma estimado.
+GS_PROPS = {
+    "Heterozygous (ab)": "het",
+    "Genome Haploid Length": "hap_len",
+    "Genome Repeat Length": "rep_len",
+    "Model Fit": "model_fit",
+    "Read Error Rate": "err_rate",
+}
+
+
+# Limiares de plausibilidade do ajuste do GenomeScope2.
+# Convergir NAO garante resultado valido: com cobertura baixa o modelo ajusta o
+# pico de ERRO como se fosse o pico de cobertura real e devolve um tamanho de
+# genoma absurdo, sem falhar. Ajuste bom tem fit >90% e erro <1% (Illumina).
+GS_MIN_MODEL_FIT = 90.0   # %
+GS_MAX_ERROR_RATE = 2.0   # %
+
+
+def _pct_to_float(v):
+    try:
+        return float(str(v).rstrip("%"))
+    except (ValueError, AttributeError):
+        return None
+
+
+def genomescope_confidence(gs):
+    """Classifica a confianca do ajuste: OK, LOW_CONFIDENCE ou NOT_CONVERGED."""
+    if gs.get("hap_len", "N/A") == "N/A":
+        return "NOT_CONVERGED"
+    fit = _pct_to_float(gs.get("model_fit"))
+    err = _pct_to_float(gs.get("err_rate"))
+    motivos = []
+    if fit is not None and fit < GS_MIN_MODEL_FIT:
+        motivos.append(f"model_fit={fit:.1f}%<{GS_MIN_MODEL_FIT:.0f}%")
+    if err is not None and err > GS_MAX_ERROR_RATE:
+        motivos.append(f"err_rate={err:.1f}%>{GS_MAX_ERROR_RATE:.0f}%")
+    if motivos:
+        return "LOW_CONFIDENCE(" + ";".join(motivos) + ")"
+    return "OK"
+
+
+def parse_genomescope(path):
+    """Extrai metricas do summary.txt do GenomeScope2.
+
+    Devolve 'N/A' em tudo se o arquivo nao existe ou se o modelo nao convergiu
+    (a regra genomescope grava um stub nesse caso, de proposito, para nao
+    derrubar a run por causa de uma metrica de QC).
+    """
+    out = {k: "N/A" for k in GS_PROPS.values()}
+    out["ploidy"] = "N/A"
+
+    if path == "NONE" or not os.path.exists(path):
+        return out
+    with open(path) as fh:
+        text = fh.read()
+    if "did not converge" in text:
+        return out
+
+    for line in text.splitlines():
+        line = line.rstrip()
+        m = re.match(r"^p\s*=\s*(\d+)", line)
+        if m:
+            out["ploidy"] = m.group(1)
+            continue
+        for label, key in GS_PROPS.items():
+            if line.startswith(label):
+                rest = line[len(label):]
+                # descarta unidades ('bp'); sobram so os dois valores do intervalo
+                toks = [t for t in rest.split() if re.match(r"^[\d,.]+%?$", t)]
+                if toks:
+                    out[key] = toks[-1].replace(",", "")
+                break
+    return out
+
+
+gs = parse_genomescope(genomescope_file)
+gs_confidence = genomescope_confidence(gs)
 
 # 2. Parsing do PyPOLCA
 polca_snps = "0"
@@ -34,10 +119,9 @@ if os.path.exists(pypolca_file):
 
 # 3. Parsing do Hostile (Trata Lista e Dicionário)
 hostile_removed = "N/A"
-hostile_json = f"results/qc_reports/hostile/{sample}_hostile.json"
-if str(host_flag).strip().lower() in ["human", "yes", "true"] and os.path.exists(hostile_json):
+if hostile_file != "NONE" and os.path.exists(hostile_file):
     try:
-        with open(hostile_json, 'r') as f:
+        with open(hostile_file, 'r') as f:
             h_data = json.load(f)
             h_dict = h_data[0] if isinstance(h_data, list) and len(h_data) > 0 else (h_data if isinstance(h_data, dict) else {})
             hostile_removed = str(h_dict.get("reads_removed", "0"))
@@ -72,6 +156,19 @@ n90 = quast_metrics.get('N90', 'N/A')
 l90 = quast_metrics.get('L90', 'N/A')
 ns_per_100kbp = quast_metrics.get("N's per 100 kbp", 'N/A')
 gc = quast_metrics.get('GC (%)', 'N/A')
+
+# 5b. Metrica derivada: tamanho da montagem vs tamanho haploide estimado.
+# Para especie inedita este e' o unico jeito de dizer se a montagem "fechou":
+# ~1.0 = montagem do tamanho esperado; <1 = incompleta; >1 significativamente
+# acima = haplotipos duplicados (montagem inflada) ou contaminacao.
+asm_vs_gs = "N/A"
+try:
+    _asm = float(str(total_len_1000).replace(",", ""))
+    _gs = float(gs["hap_len"])
+    if _gs > 0:
+        asm_vs_gs = f"{_asm / _gs:.3f}"
+except (ValueError, TypeError, KeyError):
+    pass
 
 # 6. Parsing do Kraken2
 unclassified_pct = "0.0%"
@@ -112,6 +209,12 @@ with open(busco_file, 'r') as f:
             busco_metrics['D_pct'] = re.search(r'D:(.*?)%', summary_str).group(1)
             busco_metrics['F_pct'] = re.search(r'F:(.*?)%', summary_str).group(1)
             busco_metrics['M_pct'] = re.search(r'M:(.*?)%', summary_str).group(1)
+            # E: = fracao dos BUSCOs completos com codon de parada interno.
+            # Existe so no BUSCO >= 6 (predicao por miniprot). E' um medidor
+            # direto de frameshift na montagem, ou seja, do erro de indel que o
+            # pypolca deveria corrigir - util para avaliar o polishing.
+            m_err = re.search(r'E:(.*?)%', summary_str)
+            busco_metrics['E_pct'] = m_err.group(1) if m_err else 'N/A'
 
 # 8. Geração do Relatório TXT
 with open(out_txt, 'w') as out:
@@ -132,6 +235,20 @@ with open(out_txt, 'w') as out:
     out.write(f"Estimated Insert Size     : {insert_size} bp\n")
     out.write(f"Duplication Rate          : {dup_rate:.2f}%\n")
     out.write(f"POLCA Base Corrections    : {polca_snps} SNPs | {polca_indels} Indels\n\n")
+    out.write(f"[ GENOME CHARACTERIZATION (GENOMESCOPE2 / K-MERS) ]\n")
+    out.write(f"Model Confidence          : {gs_confidence}\n")
+    if gs_confidence.startswith("LOW_CONFIDENCE"):
+        out.write(f"  >> AVISO: ajuste pouco confiavel. As estimativas abaixo\n")
+        out.write(f"  >> (e o Assembly/Est. Size) provavelmente NAO sao validas.\n")
+        out.write(f"  >> Causa tipica: cobertura insuficiente - o modelo ajustou\n")
+        out.write(f"  >> o pico de erro como se fosse o pico real.\n")
+    out.write(f"Ploidy Model Used         : {gs['ploidy']}\n")
+    out.write(f"Est. Haploid Genome Size  : {gs['hap_len']} bp\n")
+    out.write(f"Heterozygosity            : {gs['het']}\n")
+    out.write(f"Est. Repeat Length        : {gs['rep_len']} bp\n")
+    out.write(f"Model Fit                 : {gs['model_fit']}\n")
+    out.write(f"Read Error Rate (k-mer)   : {gs['err_rate']}\n")
+    out.write(f"Assembly / Est. Size      : {asm_vs_gs}\n\n")
     out.write(f"[ CONTAMINATION CHECK (KRAKEN2) ]\n")
     out.write(f"Unclassified Fragments    : {unclassified_pct}\n")
     out.write(f"Top Hit 1                 : {unique_hits[0]}\n")
@@ -154,9 +271,11 @@ with open(out_txt, 'w') as out:
     out.write(f"  - Duplicated (D)        : {busco_metrics.get('D_pct', 'N/A')}%\n")
     out.write(f"Fragmented (F)            : {busco_metrics.get('F_pct', 'N/A')}%\n")
     out.write(f"Missing (M)               : {busco_metrics.get('M_pct', 'N/A')}%\n")
+    out.write(f"Internal stop codons (E)  : {busco_metrics.get('E_pct', 'N/A')}%\n")
     out.write(f"======================================================\n")
 
-# 9. Geração da Linha TSV Estruturada (28 Colunas Alinhadas)
+# 9. Geração da Linha TSV Estruturada (36 colunas, alinhadas com o header
+#    criado em compile_run_history)
 tsv_data = [
     sample,
     timestamp,
@@ -172,6 +291,13 @@ tsv_data = [
     insert_size,
     polca_snps,
     polca_indels,
+    gs["hap_len"],
+    gs["het"],
+    gs["rep_len"],
+    gs["model_fit"],
+    gs["ploidy"],
+    gs_confidence,
+    asm_vs_gs,
     unclassified_pct,
     unique_hits[0],
     unique_hits[1],
@@ -185,7 +311,8 @@ tsv_data = [
     busco_metrics.get('S_pct', 'N/A'),
     busco_metrics.get('D_pct', 'N/A'),
     busco_metrics.get('F_pct', 'N/A'),
-    busco_metrics.get('M_pct', 'N/A')
+    busco_metrics.get('M_pct', 'N/A'),
+    busco_metrics.get('E_pct', 'N/A')
 ]
 
 with open(out_tsv, 'w') as f:

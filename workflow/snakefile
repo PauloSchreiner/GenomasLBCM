@@ -11,7 +11,7 @@ configfile: "config.yaml"
 # path do arquivo de samples pode ser sobrescrito por variável de ambiente
 # (usado pelo smoke test: GENOMASLBCM_SAMPLES=samples_test.tsv)
 SAMPLES_FILE = os.environ.get("GENOMASLBCM_SAMPLES", "samples.tsv")
-samples_df = pd.read_csv(SAMPLES_FILE, sep="\t").set_index("sample", drop=False)
+samples_df = pd.read_csv(SAMPLES_FILE, sep="\t", comment="#").set_index("sample", drop=False)
 # saves all sample names in /raw_data into SAMPLES
 SAMPLES = samples_df["sample"].tolist()
 
@@ -20,6 +20,17 @@ BUSCO_OUTPUTS = [
     f"results/qc_reports/busco/{sample}/short_summary.specific.{samples_df.loc[sample, 'busco_lineage']}.{sample}.txt" 
     for sample in SAMPLES
 ]
+
+
+# MODULES
+# Os includes vem ANTES das regras-alvo de proposito: expand() dentro de
+# 'input:' e' avaliado em tempo de parse, entao as funcoes dos modulos
+# (ex. phylo_clades()) precisam ja estar definidas aqui.
+# Em contrapartida, os modulos dependem de samples_df/SAMPLES/BUSCO_OUTPUTS,
+# definidos acima - dai esta ordem: dados -> includes -> alvos.
+include: "rules/assembly.smk"
+include: "rules/annotation.smk"
+include: "rules/phylogenomics.smk"
 
 
 ### RULES ###
@@ -67,16 +78,23 @@ rule annotate:
         expand("results/03_annotation/{sample}/placeholder.txt", sample=SAMPLES)
 
 
-# phylogenomics (requires assembly)
+# phylogenomics
+# Um alvo por clado configurado em config.yaml ('clades'). Com 'clades' vazio
+# nao ha nada a fazer - configure os clados e popule
+# data/phylogenomics/<clado>/genomes/ antes de rodar.
 rule phylogenomics:
     input:
-        expand("results/04_phylogenomics/{sample}/placeholder.txt", sample=SAMPLES)
+        expand("results/phylogenomics/{clade}/summary.txt", clade=phylo_clades())
 
 
-# MODULES 
-# those files contain the rules for each module of the pipeline
-include: "rules/assembly.smk"
-include: "rules/annotation.smk"
+# barcodes taxonomicos (ITS + D1/D2) - requer montagem
+# Barato e independente da filogenomica; costuma ser o primeiro resultado util
+# para confirmar a posicao taxonomica de um isolado.
+rule barcodes:
+    input:
+        expand("results/qc_reports/barcodes/{sample}/{sample}_barcodes.txt",
+               sample=SAMPLES)
+
 
 # smoke test: roda pipeline em dataset minúsculo (~100k read pairs)
 # uso (do root do projeto):

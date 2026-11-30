@@ -1,8 +1,36 @@
+# ==============================================================================
+# samples.tsv - manifesto de amostras e parametros por amostra
+# Linhas iniciadas por '#' sao ignoradas (ver read_csv(comment="#") no snakefile)
+#
+# Isolados do LBCM. Posicao taxonomica preliminar, baseada so em D1/D2.
+#
+# busco_lineage = clado mais especifico disponivel, usando odb12:
+#   SF104  Metschnikowiaceae / Saccharomycetales  -> saccharomycetes_odb12
+#   SF118  Wickerhamomycetaceae / Phaffomycetales -> saccharomycetes_odb12
+#   SF072  cf. Papiliotrema / Tremellales         -> tremellomycetes_odb12
+#   SF109  cf. Colacogloea / Kriegeriales         -> microbotryomycetes_odb12
+#
+# Por que odb12 e nao odb10: Kriegeriales pertence a Microbotryomycetes, que
+# NAO existe em odb10 - o SF109 cairia em basidiomycota_odb10 (muito amplo,
+# 1764 genes). Em odb12 existe microbotryomycetes_odb12 (3077 genes), bem mais
+# informativo. Exige BUSCO >= 6 (ver config.yaml).
+#
+# decontaminate_human=no: cultura pura de levedura praticamente nao tem leitura
+# humana, e o hostile custa um alinhamento de ~18 M pares contra o genoma humano
+# POR AMOSTRA - a 2 cores isso e' horas sem retorno. O Kraken2, mais adiante,
+# detecta contaminacao humana de qualquer forma, servindo de rede de seguranca.
+#
+# NOTA: scores BUSCO de odb12 NAO sao comparaveis com valores odb10 publicados.
+# downsample_to: calculado para ~100x a partir do tamanho haploide MEDIDO por
+# GenomeScope (nao estimado). Cobertura original era 173-217x; 100x e' o padrao
+# para montagem de novo Illumina e corta o tempo de SPAdes quase pela metade,
+# sem perda de contiguidade. seqtk usa semente fixa (42), logo e' reproduzivel.
+# Tamanhos medidos: SF104 14,36 Mb | SF118 13,69 Mb | SF072 13,00 Mb | SF109 15,58 Mb
+# Heterozigose 0,007-0,056% => isolados haploides/homozigotos, sem duplicacao
+# de haplotipo, logo purge_dups e' desnecessario.
+# ==============================================================================
 sample	decontaminate_human	downsample_to	spades_mode	spades_k	cov_cutoff	filter_len	reference_genome	busco_lineage
-boidinii	yes	none	--isolate	auto	auto	500	none	saccharomycetes_odb10
-kudriavzevii	no	none	--isolate	auto	auto	500	none	saccharomycetes_odb10
-mrakii	no	none	--isolate	auto	auto	500	none	saccharomycetes_odb10
-pseudolambica	no	none	--isolate	auto	auto	500	none	saccharomycetes_odb10
-blastobotrys_peorensis	no	2500000	--isolate	auto	auto	500	none	saccharomycetes_odb10
-suhomyces_sequanensis	no	none	--isolate	auto	auto	500	none	saccharomycetes_odb10
-
+SF104	no	4791122	--isolate	auto	auto	500	none	saccharomycetes_odb12
+SF118	no	4573159	--isolate	auto	auto	500	none	saccharomycetes_odb12
+SF072	no	4341962	--isolate	auto	auto	500	none	tremellomycetes_odb12
+SF109	no	5204955	--isolate	auto	auto	500	none	microbotryomycetes_odb12

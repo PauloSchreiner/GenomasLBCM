@@ -15,6 +15,11 @@ fastp:
 
 spades:
   mode: "--isolate"  # default, but gets overwritten by samples.tsv
+  # Limite de RAM em GB. O default do SPAdes e' 250 GB; sem este limite ele
+  # assume que pode usar tudo e e' morto pelo OOM killer em maquina pequena.
+  # Esta maquina tem 7,8 GB totais - 5 deixa folga para o SO e para o
+  # container. Ajuste conforme o hardware.
+  mem_gb: 5
 # mode: "--careful" 
 
 filtering:
@@ -30,8 +35,47 @@ kraken2:
   db: "data/dbs/kraken2"
   mem: "--memory-mapping" # if there's enough RAM (>16gb), can be changed to ""
 
-host_references:
-  human: "data/dbs/human/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz"
+# Caracterizacao do genoma por k-meros (roda ANTES da montagem).
+# Para especie inedita nao se conhece o tamanho esperado do genoma nem o nivel de
+# heterozigose, entao nao ha baseline para julgar a montagem. O espectro de k-meros
+# das reads da essa informacao de forma independente da montagem.
+genomescope:
+  kmer: 21          # padrao do GenomeScope2 e o valor usado na literatura
+  ploidy: 2         # modelo diploide; se o isolado for haploide converge com het ~0
+  max_kmer_count: 10000   # teto de contagem (-cs/-cx); sem isso a cauda repetitiva satura
+  kmc_mem_gb: 4     # RAM maxima do KMC em GB (nao passar da RAM livre!)
+
+# ==============================================================================
+# Filogenomica. Parametros default; cada clado pode sobrescrever qualquer um
+# deles no seu proprio bloco em 'clades'.
+# ==============================================================================
+phylogenomics:
+  min_taxa_per_gene: 4        # gene so entra na matriz se presente em >= N taxons
+  min_busco_completeness: 50  # taxon excluido se completude BUSCO < isso
+  mafft_mode: "--auto"
+  clipkit_mode: "smart-gap"
+  # LG+F+G4 e' o modelo padrao de proteina: rapido e amplamente usado.
+  # "MFP" faz selecao de modelo por particao - mais correto, porem MUITO mais
+  # lento (com ~1000 particoes pode levar dias). Trocar com consciencia.
+  iqtree_model: "LG+F+G4"
+  ultrafast_bootstrap: 1000
+  alrt: 1000
+  # nt da extremidade 5' da LSU extraidos como proxy da regiao D1/D2
+  # (os primers NL1/NL4 rendem ~600 pb)
+  d1d2_length: 600
+
+# Um bloco por clado = uma analise filogenomica independente.
+# Obrigatorio: busco_lineage. Os genomas vao em
+# data/phylogenomics/<clado>/genomes/ com prefixo SAMPLE_/REF_/OUTGROUP_.
+clades: {}
+  # exemplo:
+  # metschnikowiaceae:
+  #   busco_lineage: saccharomycetes_odb12
+  # tremellales:
+  #   busco_lineage: tremellomycetes_odb12
+  # kriegeriales:
+  #   busco_lineage: microbotryomycetes_odb12
+  #   min_taxa_per_gene: 3   # sobrescreve o default se houver poucas referencias
 
 # most up-to-date biocontainers versions obtained at https://quay.io/search
 containers:
@@ -42,7 +86,18 @@ containers:
   ragtag: "docker://quay.io/biocontainers/ragtag:2.1.0--pyhdfd78af_2"
   kraken2: "docker://quay.io/biocontainers/kraken2:2.17.1--pl5321h077b44d_0"
   quast: "docker://quay.io/biocontainers/quast:5.3.0--py313pl5321h5ca1c30_2"
-  busco: "docker://quay.io/biocontainers/busco:5.7.1--pyhdfd78af_0"
+  # BUSCO 6.x e necessario para datasets odb12 (o 5.x recusa: "BUSCO v5 only
+  # works with datasets from OrthoDB v10"). O 6.1.0 le odb10 E odb12.
+  # ATENCAO: BUSCO 5 descomprime refseq_db.faa.gz in-place dentro da lineage,
+  # o que quebra o BUSCO 6. Lineages tocadas pelo 5.x precisam ser rebaixadas.
+  busco: "docker://quay.io/biocontainers/busco:6.1.0--pyhdfd78af_2"
   multiqc: "docker://quay.io/biocontainers/multiqc:1.35--pyhdfd78af_1"
   pypolca: "docker://quay.io/biocontainers/pypolca:0.4.0--pyhdfd78af_0"
-  getorganelle: "docker://quay.io/biocontainers/getorganelle:1.7.7.1--pyhdfd78af_0"
+  kmc: "docker://quay.io/biocontainers/kmc:3.2.4--h5814d7d_6"
+  genomescope2: "docker://quay.io/biocontainers/genomescope2:2.1.0--py313r44hdfd78af_0"
+  mafft: "docker://quay.io/biocontainers/mafft:7.525--h031d066_1"
+  clipkit: "docker://quay.io/biocontainers/clipkit:2.7.0--pyhdfd78af_0"
+  iqtree: "docker://quay.io/biocontainers/iqtree:3.1.4--h8471819_0"
+  # ASTER traz o astral (ASTRAL-IV) como binario unico, em vez do jar do ASTRAL-III
+  aster: "docker://quay.io/biocontainers/aster:1.3--h9f5acd7_1"
+  barrnap: "docker://quay.io/biocontainers/barrnap:1.10.6--pl5321hdfd78af_0"
