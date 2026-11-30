@@ -23,6 +23,11 @@ data/*
 !data/phylogenomics/*.tsv
 data/phylogenomics/*/
 
+# EXCEÇÃO: D1/D2 Sanger são dado curado, pequeno, e a âncora que liga a
+# atribuição taxonômica ao genoma — versionar.
+!data/barcodes/
+!data/barcodes/*.fa
+
 # ==============================================================================
 # Estado de runtime (efêmero — não versionar)
 # ==============================================================================

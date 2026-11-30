@@ -525,3 +525,34 @@ rule barcode_extract:
             --report {output.report} \
             --d1d2-length {params.d1d2_len}
         """
+
+
+# ==============================================================================
+# IDENTIDADE DE AMOSTRA
+# Confere que a montagem contem a D1/D2 obtida por Sanger para o isolado.
+#
+# POR QUE E' IMPORTANTE: a atribuicao taxonomica foi feita sobre o Sanger, nao
+# sobre o genoma. Uma troca de tubo entre a PCR do marcador e o envio para
+# sequenciamento nao da erro nenhum e invalida tudo o que vem depois. Esta
+# regra e' o elo que liga as duas evidencias.
+#
+# Amostra sem D1/D2 cadastrada passa com aviso de "sem verificacao" - a
+# ausencia de Sanger nao e' falha. Divergencia real, sim: a regra falha.
+# ==============================================================================
+rule verify_sample_identity:
+    input:
+        assembly = "results/02_assembly/{sample}/final_assembly.fasta",
+        sanger = "data/barcodes/sanger_d1d2.fa"
+    output:
+        report = "results/qc_reports/identidade/{sample}_identidade.txt"
+    log:
+        "results/logs/00_identidade_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        python3 scripts/verify_sample_identity.py \
+            --assembly {input.assembly} \
+            --sanger {input.sanger} \
+            --sample {wildcards.sample} \
+            --report {output.report}
+        """
