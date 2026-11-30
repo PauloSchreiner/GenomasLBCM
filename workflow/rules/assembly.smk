@@ -549,6 +549,14 @@ rule busco:
         export PYTHONUNBUFFERED=1
         export OMP_NUM_THREADS={threads}
 
+        # --skip_bbtools: evita a EXECUCAO do bbtools (java), cujas estatisticas
+        # sao redundantes aqui - o QUAST ja as fornece.
+        # ATENCAO: esta flag NAO evita o travamento do java. O BUSCO 6 chama
+        # 'stats.sh --version' na inicializacao, antes da flag ter efeito, e o
+        # java trava ao ler o JDK de um SIF montado por squashfuse_ll (FUSE
+        # single-threaded nao aguenta as leituras concorrentes do java).
+        # Quem resolve isso e' APPTAINER_UNSQUASH=1, definido em
+        # run_detached.sh. Sem essa variavel, esta regra trava indefinidamente.
         busco -i {input.assembly} \
               -l {input.lineage_db} \
               -o {wildcards.sample} \
@@ -556,10 +564,31 @@ rule busco:
               --download_path data/dbs/busco \
               --offline \
               --opt-out-run-stats \
+              --skip_bbtools \
               -m genome \
               -c {threads} \
               -f \
               > {log} 2>&1
+
+        # --------------------------------------------------------------------
+        # LIMPEZA: quase toda a saida do BUSCO e' intermediario descartavel.
+        # Medido num genoma de levedura: 977 MB por taxon, dos quais o log
+        # 'miniprot_align_*_out.log' sozinho tem 657 MB (despejo bruto do
+        # alinhador) e tmp/ tem 175 MB; o que presta sao 18 MB. Preservamos os
+        # arquivos pequenos de analise (short_summary 4 KB, full_table 348 KB,
+        # missing_busco_list). Com 4 amostras e, depois, dezenas de taxons na
+        # filogenomica, isso e' a diferenca entre caber e nao caber no disco.
+        # --------------------------------------------------------------------
+        OUT="{params.out_path}/{wildcards.sample}"
+        rm -f  "$OUT"/logs/miniprot_align_*_out.log
+        rm -rf "$OUT"/tmp
+        rm -rf "$OUT"/run_*/miniprot_output
+        rm -rf "$OUT"/run_*/hmmer_output
+        rm -rf "$OUT"/run_*/busco_sequences/multi_copy_busco_sequences
+        rm -rf "$OUT"/run_*/busco_sequences/fragmented_busco_sequences
+        # este modulo nao consome as sequencias, apenas o short_summary
+        rm -rf "$OUT"/run_*/busco_sequences
+        echo "[INFO] BUSCO pos-limpeza: $(du -sh "$OUT" 2>/dev/null | cut -f1)"
         """
 
         

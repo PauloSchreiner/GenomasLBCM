@@ -33,6 +33,15 @@ source "$HOME/miniforge3/etc/profile.d/conda.sh"
 conda activate genomas
 export PATH="$HOME/miniforge3/envs/genomas/bin:$PATH"
 export APPTAINER_CACHEDIR="$PWD/data/containers"
+
+# APPTAINER_UNSQUASH: extrai o SIF para um sandbox temporario em vez de monta-lo
+# por FUSE. Obrigatorio neste host: ferramenta em JAVA (o BUSCO 6 chama
+# 'stats.sh --version' do BBMap na inicializacao; o InterProScan e' java inteiro)
+# TRAVA INDEFINIDAMENTE lendo o JDK de um SIF montado por squashfuse_ll - FUSE
+# single-threaded nao suporta as leituras concorrentes do java. O processo fica
+# em 'request_wait_answer' com 0% de CPU e nunca retorna.
+# Custo: alguns segundos de extracao por job, e alguns GB temporarios.
+export APPTAINER_UNSQUASH=1
 command -v apptainer >/dev/null || { echo "[ERRO] apptainer fora do PATH"; exit 1; }
 
 echo "[INFO] apptainer : $(command -v apptainer)"
