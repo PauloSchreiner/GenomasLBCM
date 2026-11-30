@@ -24,6 +24,21 @@ data/*
 data/phylogenomics/*/
 
 # ==============================================================================
+# Estado de runtime (efêmero — não versionar)
+# ==============================================================================
+run_logs/
+run_detached.sh          # cópia de trabalho; o template é versionado
+.ultimo_log_*
+.ultima_run_status
+
+# ==============================================================================
+# Proveniência É versionada: checksums e relatórios são registro permanente,
+# pequenos, e é justamente o que permite auditar a análise depois.
+# ==============================================================================
+!provenance/
+!provenance/**
+
+# ==============================================================================
 # Histórico de runs
 # ==============================================================================
 run_history/capsules/
