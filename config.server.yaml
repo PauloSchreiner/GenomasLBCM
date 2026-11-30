@@ -1,0 +1,27 @@
+# ==============================================================================
+# config.server.yaml
+# Overrides de recurso para o servidor do laboratorio (fedora, 91 GB RAM).
+# Use SOMADO ao config.yaml, nunca sozinho - o Snakemake faz merge profundo:
+#
+#   snakemake -s workflow/snakefile <alvo> \
+#     --configfile config.yaml config.server.yaml \
+#     --cores 2 --use-apptainer
+#
+# O config.yaml de base e' dimensionado para a workstation local (7,8 GB RAM),
+# onde esses valores estourariam o OOM killer.
+# ==============================================================================
+
+spades:
+  # Maquina COMPARTILHADA: o historico do sysstat mostra outro workload usando
+  # 8-18 cores durante 70-85% do dia. Montagem de levedura (~15 Mb) nao precisa
+  # de mais que ~16 GB; reservar 60 seria inconsiderado e inutil.
+  mem_gb: 24
+
+genomescope:
+  kmc_mem_gb: 16
+
+kraken2:
+  # Com 91 GB de RAM o banco inteiro cabe em memoria: desligar o
+  # --memory-mapping deixa a classificacao MUITO mais rapida (o mapping existe
+  # justamente para maquina sem RAM suficiente).
+  mem: ""
