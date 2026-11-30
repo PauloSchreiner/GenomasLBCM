@@ -1,28 +1,58 @@
 #!/bin/bash
+# ==============================================================================
 # Lanca a pipeline destacada, sobrevivendo a queda da sessao SSH.
 #
-# CRITICO: o env conda precisa ser ativado AQUI DENTRO. Um bash novo rele o
-# perfil do usuario e refaz 'conda activate base', derrubando o PATH do env
-# onde o apptainer vive. Sem isso o Snakemake monta o comando 'apptainer exec'
-# corretamente mas falha com 'apptainer: command not found' (exit 127), e o
-# sintoma aparenta erro da ferramenta, nao de ambiente.
+# DUAS ARMADILHAS resolvidas aqui:
+#
+# 1) O env conda precisa ser ativado DENTRO deste script. Um bash novo rele o
+#    perfil do usuario e refaz 'conda activate base', derrubando o PATH do env
+#    onde o apptainer vive. Sem isso o Snakemake monta o comando 'apptainer
+#    exec' corretamente e falha com 'apptainer: command not found' (exit 127) -
+#    o sintoma aparenta erro da ferramenta, nao de ambiente.
+#
+# 2) Maquina COMPARTILHADA. Duas protecoes somadas:
+#    - nice 19  : prioridade minima. Peso 15 contra 1024 do normal, ou seja
+#                 recebemos ~1,5% da CPU de um processo normal quando ha
+#                 disputa. Cedemos automaticamente sob contencao.
+#    - cgroup   : teto RIGIDO via systemd-run (CPUQuota/MemoryMax). O nice e'
+#                 prioridade, nao limite: sozinho, numa maquina ociosa nos
+#                 espalhariamos por todos os cores. O cgroup impede isso.
+#                 MemoryMax tambem garante o modo de falha correto - se
+#                 estourarmos a RAM, morre o NOSSO processo, nao o do vizinho.
+#
+#    O ionice NAO esta aqui: este host usa NVMe com escalonador 'none', que nao
+#    arbitra prioridade de I/O, logo ionice seria decorativo.
+# ==============================================================================
 set -uo pipefail
 cd "$HOME/GenomasLBCM" || exit 1
+
+CORES="${GENOMASLBCM_CORES:-6}"
+MEM_MAX="${GENOMASLBCM_MEMMAX:-24G}"
+
 source "$HOME/miniforge3/etc/profile.d/conda.sh"
 conda activate genomas
 export PATH="$HOME/miniforge3/envs/genomas/bin:$PATH"
 export APPTAINER_CACHEDIR="$PWD/data/containers"
 command -v apptainer >/dev/null || { echo "[ERRO] apptainer fora do PATH"; exit 1; }
-echo "[INFO] apptainer: $(command -v apptainer)"
-echo "[INFO] inicio: $(date)"
 
-# nice/ionice: maquina compartilhada. O nice e' efetivo para CPU; o ionice e'
-# praticamente inocuo neste host porque o NVMe usa escalonador 'none', que nao
-# arbitra prioridade de I/O - mantido por ser inofensivo e util em outro disco.
-nice -n 19 ionice -c 3 snakemake "$@"
-RC=$?
-echo "[INFO] fim: $(date) (exit=$RC)"
-# sentinela legivel por run_status.sh
+echo "[INFO] apptainer : $(command -v apptainer)"
+echo "[INFO] teto       : ${CORES} cores (cgroup), ${MEM_MAX} RAM, nice 19"
+echo "[INFO] inicio     : $(date)"
+
+QUOTA=$((CORES * 100))
+if systemd-run --user --scope -q -p CPUQuota=1% true 2>/dev/null; then
+    systemd-run --user --scope -q \
+        -p CPUQuota=${QUOTA}% \
+        -p MemoryMax="${MEM_MAX}" \
+        nice -n 19 snakemake "$@"
+    RC=$?
+else
+    echo "[AVISO] systemd-run indisponivel: seguindo so com nice (sem teto rigido)"
+    nice -n 19 snakemake "$@"
+    RC=$?
+fi
+
+echo "[INFO] fim        : $(date) (exit=$RC)"
 if [ $RC -eq 0 ]; then
     echo "SUCESSO em $(date '+%Y-%m-%d %H:%M:%S')" > .ultima_run_status
 else

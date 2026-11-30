@@ -88,6 +88,37 @@ def get_raw_read(sample, mate):
     return hits[0]
 
 
+# ==============================================================================
+# PROVENIENCIA: registra o md5 das entradas brutas.
+# Calcular hash de arquivo NAO depende de formato - le bytes e devolve o
+# digest. Isso vale para qualquer sequenciador, hoje e depois.
+#
+# O que varia entre fornecedores e' o arquivo de checksums DELES (nome,
+# ordem das colunas, caminhos). Por isso a conferencia contra o fornecedor
+# fica em scripts/verify_delivery.sh, fora do DAG: se o proximo fornecedor
+# usar outro layout, a pipeline nao para por causa disso.
+#
+# Custo: segundos por amostra em NVMe. O valor e' poder provar, depois da
+# publicacao, exatamente quais bytes entraram na analise.
+# ==============================================================================
+rule record_input_checksums:
+    input:
+        r1 = lambda wildcards: get_raw_read(wildcards.sample, 1),
+        r2 = lambda wildcards: get_raw_read(wildcards.sample, 2)
+    output:
+        md5 = "provenance/checksums/{sample}.md5"
+    log:
+        "results/logs/00_checksum_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        mkdir -p $(dirname {output.md5})
+        md5sum {input.r1} {input.r2} > {output.md5}
+        cat {output.md5}
+        """
+
+
 # trimming and pre-processing
 rule fastp:
     input:

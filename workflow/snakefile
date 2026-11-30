@@ -44,6 +44,8 @@ include: "rules/phylogenomics.smk"
 rule all:
     input:
         # assembly
+        # proveniencia: md5 das entradas (barato, roda uma vez)
+        expand("provenance/checksums/{sample}.md5", sample=SAMPLES),
         "results/qc_reports/multiqc/multiqc_report.html",
         expand("results/qc_reports/{sample}_assembly_summary.txt", sample=SAMPLES),
         "run_history/run_latest.stamp",
@@ -64,6 +66,8 @@ rule qc_only:
 # QC and assembly only
 rule assemble:
     input:
+        # proveniencia: md5 das entradas (barato, roda uma vez)
+        expand("provenance/checksums/{sample}.md5", sample=SAMPLES),
         "results/qc_reports/multiqc/multiqc_report.html",
         expand("results/qc_reports/{sample}_assembly_summary.txt", sample=SAMPLES),
         "run_history/run_latest.stamp",
