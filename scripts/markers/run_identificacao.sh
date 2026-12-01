@@ -1,0 +1,146 @@
+#!/bin/bash
+# ==============================================================================
+# Identificacao multi-locos de um genoma contra um painel de material-tipo.
+#
+# Pipeline completo: extracao por homologia -> identidade par-a-par ->
+# alinhamento por marcador -> supermatriz particionada -> arvores.
+#
+# POR QUE E' UM SCRIPT E NAO UM MODULO SNAKEMAKE: os parametros (margem de
+# extracao, -task do BLAST, piso de marcadores) ainda estao sendo ajustados
+# contra o resultado. Congelar isso numa regra agora so dificultaria a
+# iteracao. Depois de estabilizado, migra.
+#
+# PADRAO DE CONTAINER: o Python roda no HOST e cada ferramenta entra por um
+# wrapper no PATH. A alternativa - Python dentro do container - nao funciona:
+# os containers BioContainers do blast e do emboss nao tem interprete Python.
+#
+# APPTAINER_UNSQUASH fica DESLIGADO aqui de proposito. Ele e' obrigatorio para
+# ferramenta em java (BUSCO/InterProScan travam lendo o JDK via squashfuse),
+# mas nenhuma ferramenta deste script e' java, e com ele ligado cada uma das
+# ~240 chamadas de alinhamento re-extrairia o SIF inteiro.
+# ==============================================================================
+set -uo pipefail
+
+AMOSTRA="${1:?uso: run_identificacao.sh <AMOSTRA> <ROTULO_QUERY> <MITOGENOMA|none>}"
+ROTULO="${2:?rotulo da query (ex. R0003)}"
+MITO="${3:-none}"
+
+cd "$HOME/GenomasLBCM" || exit 1
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate genomas
+export APPTAINER_CACHEDIR="$PWD/data/containers"
+unset APPTAINER_UNSQUASH
+
+C_BLAST="docker://quay.io/biocontainers/blast:2.16.0--h66d330f_4"
+C_EMBOSS="docker://quay.io/biocontainers/emboss:6.6.0--h1b4e1cd_8"
+C_MAFFT="docker://quay.io/biocontainers/mafft:7.525--h031d066_1"
+C_CLIPKIT="docker://quay.io/biocontainers/clipkit:2.7.0--pyhdfd78af_0"
+C_IQTREE="docker://quay.io/biocontainers/iqtree:3.1.4--h8471819_0"
+
+WRAP="$PWD/.wrappers"; rm -rf "$WRAP"; mkdir -p "$WRAP"
+mkwrap() {   # mkwrap <container> <binario>...
+    local img="$1"; shift
+    for b in "$@"; do
+        printf '#!/bin/bash\nexec apptainer exec -B /tmp:/tmp -B %s:%s --pwd %s %s %s "$@"\n' \
+            "$PWD" "$PWD" "$PWD" "$img" "$b" > "$WRAP/$b"
+        chmod +x "$WRAP/$b"
+    done
+}
+mkwrap "$C_BLAST"   blastn makeblastdb
+mkwrap "$C_EMBOSS"  needle
+mkwrap "$C_MAFFT"   mafft
+mkwrap "$C_CLIPKIT" clipkit
+mkwrap "$C_IQTREE"  iqtree3
+export PATH="$WRAP:$HOME/miniforge3/envs/genomas/bin:$PATH"
+
+PAINEL=data/marcadores_tipo/painel_norm
+NUC="results/02_assembly/${AMOSTRA}/final_assembly.fasta"
+OUT="results/06_marcadores/${AMOSTRA}"
+ALN="$OUT/aln"
+mkdir -p "$OUT" "$ALN"
+
+MK_NUC="LSU ITS SSU TEF1"
+[ "$MITO" = none ] && MARCADORES="$MK_NUC" || MARCADORES="$MK_NUC mtSSU"
+
+falhou() { echo "[ERRO] $*" >&2; exit 1; }
+
+# -- 1. extracao por homologia -------------------------------------------------
+# Remove resultado anterior antes de gerar: senao uma etapa que falha deixa o
+# arquivo velho no lugar e ele passa por novo. Isso ja aconteceu neste projeto.
+echo "=============== 1. EXTRACAO"
+rm -f "$OUT"/${ROTULO}_*.fa "$OUT"/identidade_*.tsv
+for MK in $MK_NUC; do
+    python3 scripts/markers/extract_by_homology.py \
+        --painel "$PAINEL/${MK}.painel.fa" --genoma "$NUC" \
+        --marcador "$MK" --amostra "$ROTULO" \
+        --out "$OUT/${ROTULO}_${MK}.fa" --report "$OUT/${ROTULO}_${MK}.report.txt" \
+        --threads 4 > /dev/null || falhou "extracao de $MK"
+    echo "  $MK: $(grep -c '' < <(grep -v '>' "$OUT/${ROTULO}_${MK}.fa")) linhas"
+done
+if [ "$MITO" != none ]; then
+    python3 scripts/markers/extract_by_homology.py \
+        --painel "$PAINEL/mtSSU.painel.fa" --genoma "$MITO" \
+        --marcador mtSSU --amostra "$ROTULO" \
+        --out "$OUT/${ROTULO}_mtSSU.fa" --report "$OUT/${ROTULO}_mtSSU.report.txt" \
+        --threads 4 > /dev/null || falhou "extracao do mtSSU"
+fi
+
+# -- 2. identidade par-a-par ---------------------------------------------------
+echo "=============== 2. IDENTIDADE (needle, semi-global)"
+for MK in $MARCADORES; do
+    python3 scripts/markers/identity_vs_panel.py \
+        --query "$OUT/${ROTULO}_${MK}.fa" --painel "$PAINEL/${MK}.painel.fa" \
+        --marcador "$MK" --aligner needle \
+        --out "$OUT/identidade_${MK}.tsv" || falhou "identidade de $MK"
+done
+
+# -- 3. alinhamento por marcador ----------------------------------------------
+# Alinhamentos vao para subdiretorio proprio: o IQ-TREE em modo multi-arquivo
+# tenta ler TUDO no diretorio, inclusive o .snakemake_timestamp, e aborta.
+echo "=============== 3. ALINHAMENTO + TRIMAGEM"
+for MK in $MARCADORES; do
+    cat "$PAINEL/${MK}.painel.fa" > "$ALN/${MK}.in.fa"
+    sed "s/^>.*/>${ROTULO}/" "$OUT/${ROTULO}_${MK}.fa" >> "$ALN/${MK}.in.fa"
+    mafft --auto --quiet --thread 4 "$ALN/${MK}.in.fa" > "$ALN/${MK}.aln.fa" \
+        || falhou "mafft de $MK"
+    # smart-gap: escolhe o limiar de gap a partir da distribuicao do proprio
+    # alinhamento, em vez de um corte fixo que seria arbitrario entre
+    # marcadores de conservacao muito diferente (SSU vs ITS).
+    clipkit "$ALN/${MK}.aln.fa" -m smart-gap -o "$ALN/${MK}.trim.fa" \
+        > /dev/null 2>&1 || falhou "clipkit de $MK"
+    printf "  %-6s %5d -> %5d colunas\n" "$MK" \
+        "$(awk '/^>/{n++;next}{if(n==1)L+=length($0)}END{print L}' "$ALN/${MK}.aln.fa")" \
+        "$(awk '/^>/{n++;next}{if(n==1)L+=length($0)}END{print L}' "$ALN/${MK}.trim.fa")"
+done
+
+# -- 4. supermatriz ------------------------------------------------------------
+echo "=============== 4. SUPERMATRIZ"
+ARGS=""
+for MK in $MARCADORES; do ARGS="$ARGS ${MK}=$ALN/${MK}.trim.fa"; done
+python3 scripts/markers/build_supermatrix.py --aln $ARGS \
+    --query-label "$ROTULO" --min-marcadores 2 \
+    --out-fasta "$OUT/supermatriz.fa" \
+    --out-particoes "$OUT/supermatriz.particoes.txt" \
+    --out-relatorio "$OUT/supermatriz.relatorio.txt" > /dev/null \
+    || falhou "supermatriz"
+tail -n 12 "$OUT/supermatriz.relatorio.txt"
+
+# -- 5. arvores ----------------------------------------------------------------
+# -p: particionada com taxas de evolucao proprias por marcador (modelo
+# edge-linked). Obrigatorio aqui: o SSU e' muito mais conservado que o ITS, e
+# um modelo unico para as duas particoes subestimaria a divergencia do ITS.
+# -m MFP: selecao de modelo por particao. -B 1000: ultrafast bootstrap.
+# --alrt 1000: teste SH-aLRT, suporte independente do bootstrap.
+echo "=============== 5. ARVORES"
+mkdir -p "$OUT/arvores"
+iqtree3 -s "$OUT/supermatriz.fa" -p "$OUT/supermatriz.particoes.txt" \
+    -m MFP -B 1000 --alrt 1000 -T 4 --seed 42 \
+    --prefix "$OUT/arvores/concat" -quiet --redo \
+    || echo "[AVISO] IQ-TREE da supermatriz falhou"
+for MK in $MARCADORES; do
+    iqtree3 -s "$ALN/${MK}.trim.fa" -m MFP -B 1000 -T 4 --seed 42 \
+        --prefix "$OUT/arvores/${MK}" -quiet --redo \
+        || echo "[AVISO] IQ-TREE de $MK falhou"
+done
+
+echo "=============== FEITO: $OUT"
