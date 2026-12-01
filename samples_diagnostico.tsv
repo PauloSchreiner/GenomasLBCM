@@ -1,0 +1,21 @@
+# ==============================================================================
+# samples_diagnostico.tsv
+# Manifesto para analises AD HOC sobre as montagens de SF072 e SF109, que foram
+# removidas do samples.tsv pelo diagnostico de identidade.
+#
+# Por que existe: as montagens dessas duas amostras existem e tem valor
+# (ver provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md), mas elas nao devem
+# aparecer no manifesto de producao. Sem um manifesto que as contenha, o
+# Snakemake estoura com KeyError ao resolver as regras que produzem os seus
+# arquivos - mesmo quando os arquivos ja existem.
+#
+# Uso:
+#   GENOMASLBCM_SAMPLES=samples_diagnostico.tsv snakemake -s workflow/snakefile \
+#     results/qc_reports/ani/SF109_ani.txt --configfile config.yaml config.server.yaml
+#
+# As linhagens BUSCO abaixo sao as do organismo REALMENTE sequenciado
+# (ascomiceto nos dois casos), nao as do pretendido.
+# ==============================================================================
+sample	decontaminate_human	downsample_to	spades_mode	spades_k	cov_cutoff	filter_len	reference_genome	busco_lineage
+SF109	no	5204955	--isolate	auto	auto	500	none	saccharomycetes_odb12
+SF072	no	4341962	--isolate	auto	auto	500	none	saccharomycetes_odb12

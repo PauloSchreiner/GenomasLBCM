@@ -1,0 +1,14 @@
+ANI - SF109
+======================================================
+
+referencia                                         ANI% fragmentos
+Ogataea_salicorniae__GCA_030557545.1              82.15   3471/4600
+Ogataea_trehalophila__GCA_003707645.2             81.11   3266/4600
+Ogataea_methanolica__GCA_001600755.1              80.57   3156/4600
+Ogataea_arabinofermentans__GCA_001661425.1        77.44   1168/4600
+Ogataea_sonorensis__GCA_037951595.1               77.43   1015/4600
+
+Referencia de interpretacao: ANI >= 95% e' tipicamente a mesma
+especie; 80-95% indica mesmo genero ou proximo. Abaixo de ~80%
+o fastANI perde sentido - use filogenomica.
+======================================================
