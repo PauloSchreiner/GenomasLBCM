@@ -1,0 +1,23 @@
+marcador	especie	acesso	tipo	pid_sem_gap	pid_com_gap	pares	difere	gaps	ref_nt	cob_ref	span_suspeito	cob_max	cob_relativa	cobertura_ok
+mtSSU	Ogataea salicorniae	EU018537.1	sim	97.70	97.33	522	12	2	522	100.0	nao	100.0	100.0	sim
+mtSSU	Ogataea trehalophila	EU018536.1	sim	96.71	96.50	456	15	1	456	100.0	nao	100.0	100.0	sim
+mtSSU	Ogataea methanolica	EU018538.1	sim	95.32	95.11	449	21	1	450	99.8	nao	100.0	99.8	sim
+mtSSU	Ogataea ovalis	EU018535.1	nao	93.39	90.31	439	29	15	444	98.9	nao	100.0	98.9	sim
+mtSSU	Ogataea falcaomoraisii	LT854910.1	sim	93.17	88.79	527	36	26	545	96.7	nao	100.0	96.7	sim
+mtSSU	Ogataea zsoltii	EU018529.1	sim	93.05	88.77	518	36	25	537	96.5	nao	100.0	96.5	sim
+mtSSU	Ogataea wickerhamii	EU018516.1	sim	92.93	89.75	509	36	18	512	99.4	nao	100.0	99.4	sim
+mtSSU	Ogataea henricii	EU018526.1	sim	92.76	87.23	442	32	28	463	95.5	nao	100.0	95.5	sim
+mtSSU	Ogataea nemodendra	EU018530.1	sim	92.65	86.00	517	38	40	550	94.0	nao	100.0	94.0	sim
+mtSSU	Ogataea glucozyma	EU018527.1	sim	92.51	86.54	521	39	36	554	94.0	nao	100.0	94.0	sim
+mtSSU	Ogataea piceae	EU018534.1	sim	92.47	84.63	518	39	48	560	92.5	nao	100.0	92.5	sim
+mtSSU	Ogataea trehaloabstinens	EU018517.1	sim	92.05	84.02	440	35	42	473	93.0	nao	100.0	93.0	sim
+mtSSU	Ogataea sonorensis	EU018532.1	sim	90.95	80.49	431	39	56	469	91.9	nao	100.0	91.9	sim
+mtSSU	Ogataea boidinii	EU018502.1	sim	90.87	80.40	438	40	57	484	90.5	nao	100.0	90.5	sim
+mtSSU	Ogataea pilisensis	EU018531.1	sim	89.17	81.82	434	47	39	458	94.8	nao	100.0	94.8	sim
+mtSSU	Ogataea pinus	EU018539.1	sim	87.48	81.57	511	64	37	535	95.5	nao	100.0	95.5	sim
+mtSSU	Ogataea pignaliae	EU018540.1	sim	85.39	78.57	438	64	38	465	94.2	nao	100.0	94.2	sim
+mtSSU	Ogataea minuta	EU018520.1	sim	84.65	69.83	495	76	105	571	86.7	nao	100.0	86.7	sim
+mtSSU	Ogataea kodamae	EU018518.1	sim	84.60	67.87	422	65	104	501	84.2	nao	100.0	84.2	sim
+mtSSU	Ogataea nonfermentans	EU018521.1	sim	84.31	69.95	497	78	102	572	86.9	nao	100.0	86.9	sim
+mtSSU	Ogataea dorogensis	EU018522.1	sim	82.73	65.81	498	86	128	600	83.0	nao	100.0	83.0	sim
+mtSSU	Ogataea philodendri	EU018519.1	sim	82.05	68.99	507	91	96	586	86.5	nao	100.0	86.5	sim

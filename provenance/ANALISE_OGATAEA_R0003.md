@@ -1,6 +1,6 @@
 # Análise taxonômica — *Ogataea* sp. R0003 (tubo submetido como SF109)
 
-**Data:** 01/12/2026
+**Atualizado:** 01/12/2026 (análise multi-lócus; substitui a versão de 01/12 manhã)
 **Identificador proposto:** ***Ogataea* sp. R0003** — `R0003` é o código do
 fornecedor (CT185-013R0003) para o tubo submetido como SF109. É rastreável ao
 dado bruto e não propaga o rótulo de isolado, que está errado.
@@ -9,89 +9,210 @@ dado bruto e não propaga o rótulo de isolado, que está errado.
 
 ## 1. Conclusão
 
-O organismo **não é *Ogataea cecidiorum***, apesar de a D1/D2 bater com o
-material-tipo. **Três evidências independentes** convergem para espécie
-distinta, provavelmente não descrita.
+**O organismo não é nenhuma das 58 espécies descritas de *Ogataea*.** É uma
+linhagem distinta, grupo-irmão — com suporte máximo — de um clado de cinco
+espécies que inclui *O. cecidiorum*, a espécie a que a D1/D2 havia sido
+atribuída.
 
-| Evidência | Valor | Limiar de conspecificidade | Veredito |
-|---|---|---|---|
-| D1/D2 vs tipo CBS 11522 | **99,64%** (563 aln, 2 mm) | ~99–100% | compatível — **mas não discrimina** |
-| **ITS vs tipo CBS 11522** | **90,26%** (657 aln, 64 mm, 86 gaps) | >99% | **NÃO é a mesma espécie** |
-| **ANI vs 12 genomas de *Ogataea*** | **máx. 82,15%** | 95% | **nenhuma espécie sequenciada** |
+A afirmação é mais forte que a da versão anterior deste documento por dois
+motivos: o painel agora cobre **todas** as espécies descritas do gênero (o ANI
+só podia testar as 12 com genoma), e a conclusão vem de cinco marcadores
+independentes mais uma filogenia concatenada, não de uma métrica só.
 
-O padrão é diagnóstico: **a D1/D2 casa com o tipo e o ITS não.** O marcador que
-foi usado para nomear os isolados é justamente o que não resolve.
+### Identidade contra material-tipo, por marcador
 
----
+| Marcador | Espécie mais próxima | %id | *O. cecidiorum* | espécies ≥99% | espécies ≥98% |
+|---|---|---|---|---|---|
+| **LSU** (D1/D2) | *O. cecidiorum* | **99,67%** | 99,67% | **7** | **22** |
+| **SSU** 18S | *O. salicorniae* | **99,83%** | 99,76% | **14** | **35** |
+| **SSU mitocondrial** | *O. salicorniae* | **97,70%** | sem tipo | 0 | 0 |
+| **TEF1** (EF-1α) | *O. degrootiae* | **93,16%** | 92,93% | 0 | 0 |
+| **ITS** | *O. arabinofermentans* | **92,62%** | 90,23% | 0 | 0 |
 
-## 2. Por que a D1/D2 não serve neste caso
+Identidade de alinhamento par-a-par semi-global, desconsiderando gaps. Dados
+completos: `provenance/ogataea_R0003/identidade_*.tsv`.
 
-Os hits da D1/D2 do genoma contra o `core_nt`:
+### Como ler essa tabela
 
-```
-Pichia sp. BZ159                     100%   (não descrita)
-Pichia sp. HA1559                    100%   (não descrita)
-Pichia / Ogataea trehalophila         99%   -> 1 genoma
-Ogataea cecidiorum                    99%   -> 0 genomas
-Ogataea salicorniae                   99%   -> 1 genoma
-Ogataea methanolica                   99%   -> 2 genomas
-Pichia methanolica                    99%
-```
+As duas primeiras linhas e as três últimas dizem coisas opostas, e isso **é** o
+resultado:
 
-**Cinco espécies nomeadas dentro de 1%**, e os melhores hits são espécies **não
-descritas**. Complexo críptico para esse marcador.
-
-O ITS, em contraste, deu 89–91% aos melhores hits (*O. methanolica*,
-*O. degrootiae*) — divergência que discrimina.
-
----
-
-## 3. ANI contra o painel de *Ogataea*
-
-Painel de **um representante por espécie** (12 espécies). Critério deliberado:
-com 146 montagens no gênero concentradas em poucas espécies — *haglerorum*
-sozinha tem 24 — selecionar "N melhores por N50" encheria o painel com uma
-espécie e não discriminaria nada.
-
-```
-Ogataea salicorniae        82,15%   3471/4600 fragmentos
-Ogataea trehalophila       81,11%   3266/4600
-Ogataea methanolica        80,57%   3156/4600
-Ogataea arabinofermentans  77,44%   1168/4600
-Ogataea sonorensis         77,43%   1015/4600
-```
-
-*O. cecidiorum* **não entrou no painel: tem 0 genomas publicados.** Logo o ANI
-diz "não é nenhuma das sequenciadas" — não testa *cecidiorum* diretamente.
-Quem testa *cecidiorum* é o ITS do material-tipo (seção 1).
-
-**Ressalva de método:** a cobertura de fragmentos cai junto com o ANI
-(3471/4600 na melhor, 1015/4600 na pior). O FastANI perde confiabilidade abaixo
-de ~80%, e três dos cinco resultados estão perto desse piso. Os valores
-sustentam "não é a mesma espécie" com segurança, mas **não** servem para ordenar
-com precisão quem é o parente mais próximo. Para isso, filogenômica.
-
-Arquivos: `provenance/ani_ogataea_R0003.txt`,
-`provenance/painel_referencias_ogataea.tsv`
+- **LSU e SSU não discriminam neste gênero.** Sete espécies ficam a ≥99% na
+  LSU e vinte e duas a ≥98%; no SSU, quatorze e trinta e cinco. Um marcador em
+  que 22 espécies são indistinguíveis não pode nomear espécie — e a D1/D2, que
+  é um pedaço da LSU, foi exatamente o que nomeou os isolados do laboratório.
+- **Os três marcadores variáveis decidem, e todos dizem não.** Nenhuma espécie
+  descrita alcança 98% no ITS, no TEF1 ou no SSU mitocondrial. O melhor hit de
+  ITS é 92,62% — divergência de nível de gênero, não de espécie. Em levedura,
+  conspecificidade no ITS exige >99%.
 
 ---
 
-## 4. O que a literatura diz sobre o gênero
+## 2. Filogenia
 
-Dois pontos que sustentam o problema encontrado:
+Supermatriz particionada de **9.115 colunas** (LSU 3.138, TEF1 2.022, SSU
+1.796, ITS 1.537, mtSSU 622), **54 táxons** — seis espécies ficaram de fora por
+terem só um marcador — e modelo escolhido por partição (IQ-TREE 3, ModelFinder,
+1.000 bootstrap ultrarrápidos + SH-aLRT).
 
-- *Ogataea* é reconhecidamente **heterogêneo e contém pelo menos cinco gêneros
-  não descritos**; análise abrangente exige multi-locos de todas as espécies
-  conhecidas.
-- Das 25 espécies levantadas naquele trabalho, **a maioria foi descrita com UM
-  só marcador (D1/D2)**, e raramente dois. O problema não é local — é
-  estrutural no gênero.
+Táxon ausente num marcador entra como **gap**, não é removido: exigir presença
+em todos reduziria o painel a 22 espécies em vez de 54. Em troca, o relatório
+imprime a tabela de ocupação por táxon, porque suporte alto num ramo sustentado
+por um marcador só não vale o mesmo que suporte vindo de quatro
+(`provenance/ogataea_R0003/supermatriz.relatorio.txt`).
 
-**Marcadores dos trabalhos multigene de *Ogataea*:** LSU rRNA, SSU rRNA,
-**EF-1α (TEF1)** e **SSU rRNA mitocondrial**. Não são os ACT1/RPB1/RPB2 típicos
-de outros grupos.
+| Árvore | Suporte do nó de R0003 | Grupo irmão |
+|---|---|---|
+| **Concatenada** | **100 / 100** | *cecidiorum, degrootiae, methanolica, salicorniae, trehalophila* |
+| LSU | 100 | os mesmos 5 |
+| SSU | 99 | *cecidiorum, methanolica, salicorniae, trehalophila* |
+| TEF1 | 98 | *cecidiorum, salicorniae, trehalophila* |
+| ITS | 93 | *degrootiae, methanolica* |
+| SSU mitocondrial | 38 | *salicorniae* |
 
-Referências:
+Suporte = SH-aLRT% / UFboot% na concatenada, UFboot% nas individuais.
+
+**Quatro dos cinco marcadores independentes colocam R0003 FORA do clado, com
+93 a 100% de suporte.** A concatenada dá suporte máximo. O SSU mitocondrial
+sozinho não resolve (38%), o que é esperado de 622 colunas.
+
+O ramo terminal de R0003 é consistentemente mais longo que a mediana: 0,0198
+contra 0,0143 na concatenada, e **0,0638 contra 0,0180 no ITS** — 3,5× a
+mediana. Linhagem distinta, não ponta aninhada dentro de uma espécie.
+
+Arquivos: `provenance/ogataea_R0003/arvore_*.treefile` e `.iqtree`.
+
+---
+
+## 3. Mitogenoma
+
+Montado das reads com GetOrganelle 1.7.7.1 (semente `fungus_mt`):
+
+| | |
+|---|---|
+| Tamanho | **44.967 bp** |
+| Topologia | **circular** — grafo resolvido, não fragmento |
+| GC | 17,7% |
+| Cobertura | 888× (k-mer 211,6) |
+
+É unidade publicável por si, e foi de onde saiu o SSU mitocondrial — o quarto
+marcador do padrão multigene da literatura, que nenhum preditor da pipeline
+entrega (o barrnap 1.10.6 só tem os reinos `bac|arc|fun`; confirmado no
+container).
+
+Sequência: `entregas/ogataea_R0003/mitogenoma_R0003.fa`
+
+---
+
+## 4. Painel de referência
+
+Coletado do GenBank com `scripts/fetch_type_markers.py`, priorizando
+sequências marcadas pelo NCBI como derivadas de material-tipo.
+
+| Marcador | Espécies | De material-tipo |
+|---|---|---|
+| LSU | 56 | 56 |
+| ITS | 59 | 55 |
+| SSU | 42 | 38 |
+| TEF1 | 34 | 33 |
+| SSU mitocondrial | 22 | 21 |
+
+**O gênero tem 58 binômios válidos no NCBI Taxonomy, e todos os 58 estão no
+painel.** É cobertura completa das espécies descritas — o que sustenta a
+afirmação "não é nenhuma das descritas". Compare com o ANI, que só podia
+testar 12 espécies, as que têm genoma publicado.
+
+Painel versionado em `data/marcadores_tipo/`. Versioná-lo é o que torna a
+identificação auditável: se o painel muda, a conclusão muda.
+
+### Três armadilhas do GenBank que custaram resultado errado
+
+Documentadas porque qualquer repetição desta análise vai encontrá-las.
+
+1. **Sinonímia anamorfo/teleomorfo.** O NCBI mantém taxids separados para
+   `Ogataea X` e `[Candida] X` — o colchete marca binômio reconhecidamente mal
+   posicionado em *Candida*. Sob "um fungo, um nome" são o mesmo organismo.
+   Sem fundir, a espécie entra duas vezes e a árvore ganha um ramo falso de
+   divergência zero. 77 entradas brutas → 58 espécies.
+
+2. **Registro de rDNA cita vários marcadores no título.**
+   `KY104392.1` é "*small subunit ribosomal RNA gene, partial sequence;
+   internal transcribed spacer 1 and 5.8S..., complete sequence; and internal
+   transcribed spacer 2, partial sequence*". A busca por título o colocava nos
+   painéis de ITS **e** de SSU. Eram **17 das 58 entradas de LSU e 15 das 53 de
+   SSU** — com identidade de 77–82% contra 97–99,7% das verdadeiras. O efeito
+   visível: *O. cecidiorum* com comprimento de ramo **0,555** quando todos os
+   demais ficavam entre 0,003 e 0,07.
+
+3. **"Small subunit" no título também casa proteína.**
+   `XM_014081673.1` é "*Mitochondrial ribosomal component of the small subunit
+   (HPODL_02062), partial mRNA*" — proteína mitorribossomal codificada no
+   núcleo, não o rRNA. Entrou como SSU mitocondrial de *O. parapolymorpha* e
+   deu a ela ramo de **0,94** contra mediana de 0,014.
+
+As correções: fundir sinonímia, excluir `"internal transcribed spacer"[Title]`
+das buscas de LSU e SSU, e excluir `biomol_mrna[PROP]` em todas — filtro por
+tipo de molécula, que é propriedade do registro e não palavra no título. Mais
+um guarda de conteúdo (`span_suspeito`) que detecta referência que não alinha
+como bloco contíguo, caso o filtro textual falhe.
+
+---
+
+## 5. O que mudou em relação à versão anterior deste documento
+
+| Afirmação anterior | Situação |
+|---|---|
+| "ITS vs tipo = 90,26%" | **Confirmado** por método independente: 90,23% com alinhamento semi-global. |
+| "D1/D2 vs tipo = 99,64%" | **Confirmado**: LSU completa dá 99,67% sobre 905 nt. |
+| "restam ~39 espécies sem genoma não testadas por ANI" | **Superado.** O painel multi-lócus testa todas as 58. |
+| "espécie não descrita é compatível, não demonstrada" | **Agora sustentada** por cinco marcadores e filogenia 100/100. |
+| ANI máx. 82,15% (*O. salicorniae*) | Mantido, com a ressalva de cobertura de fragmentos já registrada. |
+
+---
+
+## 6. Limitações que precisam acompanhar qualquer conclusão
+
+- **A análise vale para UM isolado.** Os 17 isolados do laboratório rotulados
+  *O. cecidiorum* são independentes entre si; D1/D2 idêntica significa
+  "indistinguíveis por D1/D2", não "mesma espécie". **Este genoma não
+  reclassifica os outros 16** — serve de referência para testá-los depois, e a
+  tabela da seção 1 mostra justamente por que a D1/D2 não basta para isso.
+- **Não se sabe qual isolado gerou este genoma.** Suspeitos por contexto de
+  placa: SF107, SF108, SF110 (mesma corrida, 2025-10-22). Sem designação de
+  cepa não há cruzamento com morfologia e fenótipo, e **não há publicação
+  formal possível** — este segue sendo o gargalo.
+- **O TEF1 está truncado pela montagem.** Cai na borda do contig NODE_19
+  (começa na posição 1) e perde ~340 nt. As referências de 453–467 nt são
+  cobertas integralmente; as de 933 nt ficam a ~63%. Por isso só 7 das 34
+  comparações de TEF1 passam o critério de cobertura. Os 593 nt recuperados
+  são suficientes para a comparação, mas o marcador não está completo.
+- **Duas espécies do painel não têm material-tipo** em nenhum marcador
+  (*O. mangiferae*, *O. uvarum*); entraram com registro de cultura.
+- **Espécie nova é a hipótese, não um nome.** Descrever formalmente exige cepa
+  designada, depósito em coleção, e caracterização fenotípica. O dado molecular
+  sustenta "linhagem distinta de todas as descritas"; não substitui a descrição.
+
+---
+
+## 7. Próximos passos
+
+1. **Primers diagnósticos no ITS** para identificar de qual isolado veio este
+   genoma. É o que destrava tudo o mais, e o ITS é o alvo certo porque é o
+   marcador que discrimina (92,6% do mais próximo dá margem ampla para
+   primers específicos). A D1/D2 não serviria.
+2. **Filogenômica** contra os 12 genomas de *Ogataea* — centenas de genes em
+   vez de cinco marcadores. Não substitui os marcadores para descrição formal,
+   mas resolve a posição no gênero e testaria se a linhagem cai em um dos
+   gêneros não descritos que a literatura reconhece dentro de *Ogataea*.
+3. **Anotar o mitogenoma** (conteúdo gênico, ordem dos genes) — publicável e
+   acrescenta caracteres filogenéticos independentes.
+4. **Fechar o TEF1** estendendo a montagem na borda do NODE_19, se se quiser o
+   marcador completo para submissão.
+
+---
+
+## 8. Referências do gênero
+
 - Phylogenetics, Biogeography, and Ecology of Methylotrophic Yeasts of the
   Heterogeneous Genus *Ogataea* — https://link.springer.com/article/10.1134/S002626171804015X
 - Systematics of methanol assimilating yeasts from multigene sequence analysis
@@ -99,67 +220,6 @@ Referências:
 - *Ogataea cecidiorum* sp. nov. — https://www.academia.edu/118327060/
 - Methylotrophic yeasts near *Ogataea polymorpha* — https://academic.oup.com/femsyr/article/10/5/631/602394
 
----
-
-## 5. Material-tipo disponível no GenBank
-
-*O. cecidiorum* (CBS 11522) — 10 sequências:
-
-| Acesso | Marcador | Nota |
-|---|---|---|
-| `NR_155585.1` | ITS, 717 nt | **from TYPE material** |
-| `NG_058358.1` | LSU 28S, 906 nt | RefSeq de tipo |
-| `MH463236.1` | **TEF1**, 467 nt | elongation factor 1-α |
-| `KY108670.1` / `KY104392.1` | LSU / SSU | cultura CBS:11522 |
-
-Contagem de sequências por espécie candidata: *methanolica* 13.979,
-*salicorniae* 30, *trehalophila* 26, *degrootiae* 12, **cecidiorum 10**.
-
-**Limite prático para o multi-locos:** D1/D2 e ITS têm boa cobertura entre as
-espécies descritas; TEF1 é esparso; SSU mitocondrial pior. A análise será
-desbalanceada — muitas espécies com dois locos, poucas com quatro. Não
-invalida, mas o desenho precisa declarar quais espécies entram em qual partição.
-
-Sequências salvas em `entregas/ogataea_R0003/`.
-
----
-
-## 6. Onde o genoma é vantagem assimétrica
-
-Duas coisas que a abordagem multi-locos clássica não permite:
-
-1. **Extrair qualquer marcador retroativamente**, sem nova PCR. Se o campo
-   adotar outro loco, está no genoma.
-2. **Filogenômica contra os 12 genomas de *Ogataea*** — centenas de genes em
-   vez de quatro, com suporte estatístico.
-
-A filogenômica **não substitui** os marcadores: para descrição formal são
-necessários locos comparáveis às espécies-tipo, que em geral só têm D1/D2 e
-ITS. Mas resolve a posição no gênero com rigor, e sustentaria a afirmação de
-espécie nova ou de pertencer a um dos gêneros não descritos.
-
----
-
-## 7. Próximos passos, por retorno
-
-1. **Filogenômica contra os 12 genomas de *Ogataea*** — painel já baixado,
-   módulo escrito
-2. **Extrair TEF1 do genoma** e comparar com os ortólogos-tipo — terceiro
-   marcador independente; viável por homologia, sem anotar o genoma inteiro
-3. **Mitogenoma** — dá o SSU mitocondrial, o quarto marcador do padrão da
-   literatura, e é publicável por si; regra escrita
-4. **Primers para identificar o isolado** — segue sendo o que destrava a
-   publicação, porque sem designação de cepa nada disso é publicável
-
-## 8. Ressalvas que precisam acompanhar qualquer conclusão
-
-- A análise vale para **um** isolado. Os 17 isolados do laboratório rotulados
-  *O. cecidiorum* são independentes entre si; D1/D2 idêntica significa
-  "indistinguíveis por D1/D2", não "mesma espécie". **Este genoma não
-  reclassifica os outros 16** — serve de referência para testá-los depois.
-- Não se sabe **qual** isolado gerou este genoma. Suspeitos por contexto de
-  placa: SF107, SF108, SF110 (mesma corrida, 2025-10-22).
-- Sem designação de cepa, não há cruzamento possível com morfologia e fenótipo.
-- "Espécie não descrita" é a hipótese compatível, **não demonstrada**: restam
-  ~39 espécies de *Ogataea* sem genoma que não foram testadas por ANI, e o
-  teste direto contra *cecidiorum* foi só por ITS e D1/D2.
+Os marcadores usados aqui (LSU, SSU, TEF1, SSU mitocondrial) são os do padrão
+multigene dessas referências. O ITS foi acrescentado porque é o que discrimina
+neste caso — e os dados da seção 1 mostram por quê.

@@ -1,0 +1,85 @@
+SUPERMATRIZ MULTI-LOCOS - query R0003
+========================================================================
+
+marcadores : LSU, ITS, SSU, TEF1, mtSSU
+colunas    : 9115
+taxa       : 54 mantidos, 6 descartados (piso de 2 marcadores)
+
+  LSU      3138 colunas   54 taxa
+  ITS      1537 colunas   60 taxa
+  SSU      1796 colunas   39 taxa
+  TEF1     2022 colunas   35 taxa
+  mtSSU     622 colunas   23 taxa
+
+Ocupacao por taxon (T = presente):
+
+  taxon                                  LSU    ITS    SSU    TEF1   mtSSU    n
+  Ogataea_boidinii                       T      T      T      T      T        5
+  Ogataea_dorogensis                     T      T      T      T      T        5
+  Ogataea_falcaomoraisii                 T      T      T      T      T        5
+  Ogataea_glucozyma                      T      T      T      T      T        5
+  Ogataea_henricii                       T      T      T      T      T        5
+  Ogataea_kodamae                        T      T      T      T      T        5
+  Ogataea_methanolica                    T      T      T      T      T        5
+  Ogataea_minuta                         T      T      T      T      T        5
+  Ogataea_nemodendra                     T      T      T      T      T        5
+  Ogataea_nonfermentans                  T      T      T      T      T        5
+  Ogataea_ovalis                         T      T      T      T      T        5
+  Ogataea_philodendri                    T      T      T      T      T        5
+  Ogataea_piceae                         T      T      T      T      T        5
+  Ogataea_pignaliae                      T      T      T      T      T        5
+  Ogataea_pilisensis                     T      T      T      T      T        5
+  Ogataea_pinus                          T      T      T      T      T        5
+  Ogataea_salicorniae                    T      T      T      T      T        5
+  Ogataea_sonorensis                     T      T      T      T      T        5
+  Ogataea_trehaloabstinens               T      T      T      T      T        5
+  Ogataea_trehalophila                   T      T      T      T      T        5
+  Ogataea_wickerhamii                    T      T      T      T      T        5
+  Ogataea_zsoltii                        T      T      T      T      T        5
+  R0003                                  T      T      T      T      T        5 <= query
+  Ogataea_angusta                        T      T      T      T      .        4
+  Ogataea_arabinofermentans              T      T      T      T      .        4
+  Ogataea_cecidiorum                     T      T      T      T      .        4
+  Ogataea_deakii                         T      T      T      T      .        4
+  Ogataea_histrianica                    T      T      T      T      .        4
+  Ogataea_kolombanensis                  T      T      T      T      .        4
+  Ogataea_maris                          T      T      T      T      .        4
+  Ogataea_nitratoaversa                  T      T      T      T      .        4
+  Ogataea_pini                           T      T      T      T      .        4
+  Ogataea_polymorpha                     T      T      T      T      .        4
+  Ogataea_chonburiensis                  T      T      T      .      .        3
+  Ogataea_degrootiae                     T      T      .      T      .        3
+  Ogataea_haglerorum                     T      T      .      T      .        3
+  Ogataea_nakhonphanomensis              T      T      T      .      .        3
+  Ogataea_parapolymorpha                 T      T      T      .      .        3
+  Ogataea_siamensis                      T      T      T      .      .        3
+  Ogataea_thermomethanolica              T      T      T      .      .        3
+  Ogataea_xyloterini                     T      T      T      .      .        3
+  Ogataea_allantospora                   T      T      .      .      .        2
+  Ogataea_chumphonensis                  T      T      .      .      .        2
+  Ogataea_ganodermae                     T      T      .      .      .        2
+  Ogataea_krabiensis                     T      T      .      .      .        2
+  Ogataea_mattraensis                    T      T      .      .      .        2
+  Ogataea_ortonii                        T      T      .      .      .        2
+  Ogataea_paradorogensis                 T      T      .      .      .        2
+  Ogataea_paraovalis                     T      T      .      .      .        2
+  Ogataea_phyllophila                    T      T      .      .      .        2
+  Ogataea_populi_albae                   T      T      .      .      .        2
+  Ogataea_rishiriensis                   T      T      .      .      .        2
+  Ogataea_saltuana                       T      T      .      .      .        2
+  Ogataea_sithepensis                    T      T      .      .      .        2
+
+Descartados (< 2 marcadores):
+  Ogataea_corticis                       ITS
+  Ogataea_ganodermatis                   ITS
+  Ogataea_kanchanaburiensis              ITS
+  Ogataea_mangiferae                     ITS
+  Ogataea_neopini                        ITS
+  Ogataea_uvarum                         ITS
+
+Ressalva obrigatoria do desenho:
+  A query tem 5/5 marcadores. Taxa com poucas
+  particoes entram quase todos como gap: o ramo deles pode ter suporte
+  alto vindo de UM marcador so. Conferir esta tabela de ocupacao antes
+  de interpretar qualquer valor de suporte da arvore.
+========================================================================

@@ -1,0 +1,21 @@
+BARCODES TAXONOMICOS - R0003
+==============================================
+
+Features de rRNA preditas pelo barrnap: 6
+  LSU    28S_rRNA     NODE_105_length_7365_cov_2384.713776:3904-7242(+) 3339 nt
+  SSU    18S_rRNA     NODE_105_length_7365_cov_2384.713776:1426-3220(+) 1795 nt
+  SSU    18S_rRNA     NODE_130_length_1386_cov_0.718105:1-789(-) 789 nt
+  SSU    18S_rRNA     NODE_151_length_914_cov_0.606930:189-914(-) 726 nt
+  SSU    18S_rRNA     NODE_178_length_696_cov_2.988691:1-696(+) 696 nt
+  SSU    18S_rRNA     NODE_276_length_535_cov_3.615721:1-535(-) 535 nt
+
+D1/D2 : 600 nt (de uma LSU de 3339 nt)
+        contig NODE_105_length_7365_cov_2384.713776 fita +
+ITS   : 683 nt (ITS1 + 5.8S + ITS2)
+        contig NODE_105_length_7365_cov_2384.713776 fita + span 3221-3903
+SSU   : 1795 nt em NODE_105_length_7365_cov_2384.713776 fita +
+LSU   : 3339 nt em NODE_105_length_7365_cov_2384.713776 fita +
+
+Proximo passo: BLAST contra o NCBI nt, ou contra a base do
+CBS/Westerdijk, para confirmar a posicao taxonomica.
+==============================================

@@ -1,0 +1,27 @@
+EXTRACAO POR HOMOLOGIA - TEF1 de R0003
+============================================================
+
+painel : data/marcadores_tipo/painel_norm/TEF1.painel.fa
+genoma : results/02_assembly/SF109/final_assembly.fasta
+HSPs   : 42
+
+alvo escolhido : NODE_19_length_252931_cov_44.102209 fita minus
+intervalo      : 1-2193 (2193 nt, margem 50)
+HSPs no grupo  : 35 (bitscore somado 25451)
+melhor hit     : Ogataea_polymorpha__AY179869.1__T 88.48% em 894 nt (E=0.0e+00)
+
+AVISO: o intervalo toca o inicio do contig (contig tem 252931 nt).
+       O marcador pode estar TRUNCADO pela montagem. Conferir se
+       as referencias longas ficam mal cobertas - se todas ficarem,
+       e' truncamento, nao marcador errado.
+
+cinco melhores hits do painel:
+  referencia                                        %id     nt         E
+  Ogataea_polymorpha__AY179869.1__T               88.48    894   0.0e+00
+  Ogataea_salicorniae__EU014747.1__T              94.44    593   0.0e+00
+  Ogataea_methanolica__EU014748.1__T              93.42    593   0.0e+00
+  Ogataea_deakii__HE963832.2__T                   86.96    744   0.0e+00
+  Ogataea_trehalophila__EU014746.1__T             92.58    593   0.0e+00
+
+-> results/06_marcadores/SF109/R0003_TEF1.fa (2193 nt)
+============================================================

@@ -1,6 +1,6 @@
 # Estado do projeto — retomar daqui
 
-**Atualizado:** 01/12/2026
+**Atualizado:** 01/12/2026 (identificação multi-lócus do R0003 concluída)
 **Repositório:** `PauloSchreiner/GenomasLBCM`, branch `refactor/organizacao`
 **Servidor:** `paulo@143.54.32.89` (fedora, 24 cores, 91 GB RAM) — projeto em
 `~/GenomasLBCM`, sincronizado por `git pull`
@@ -14,7 +14,7 @@
 | **SF104** | o pretendido ✓ | 33 contigs, N50 1,33 Mb, BUSCO 99,3% | **5.353 genes, BUSCO prot 97,5%** | **completo** |
 | **SF118** | o pretendido ✓ | 419 contigs, N50 286 kb, BUSCO 98,9% | **5.718 genes, BUSCO prot 96,9%** | **completo**, filtrar 1,36 Mb de bactéria |
 | SF072 | **SF090** (não SF118) + pretendido a ~7% | 185 contigs, 99,1% vs lineage certa | — | mistura |
-| SF109 | ***Ogataea* sp. R0003** | 143 contigs, 99,1% vs lineage certa | — | troca de tubo |
+| SF109 | ***Ogataea* sp. R0003** | 143 contigs + **mitogenoma circular 45 kb** | — | troca de tubo; **espécie não descrita, identificada** |
 
 Registros completos:
 - `provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md` — como o problema foi
@@ -33,6 +33,12 @@ Registros completos:
   problema
 - **Barcodes** (ITS e D1/D2) extraídos de SF104, SF072 e SF109
 - **ANI** do *Ogataea* R0003 contra 12 espécies do gênero
+- **Identificação multi-lócus do R0003** — painel de material-tipo das **58
+  espécies descritas** do gênero (5 marcadores), identidade par-a-par,
+  supermatriz particionada de 9.115 colunas e árvores. Conclusão: não é
+  nenhuma das descritas; grupo-irmão de um clado de 5 espécies com suporte
+  100/100. Ver `provenance/ANALISE_OGATAEA_R0003.md`.
+- **Mitogenoma do R0003** — 44.967 bp, circular, 888× (GetOrganelle)
 - **Bancos baixados**: funannotate 9,5 GB, eggNOG 48 GB, InterProScan 35 GB,
   antiSMASH 7 GB, kraken2 7,6 GB, BUSCO odb12 3,3 GB. Projeto em ~156 GB.
 
@@ -40,8 +46,9 @@ Registros completos:
 
 | Módulo | Alvo | Estado |
 |---|---|---|
+| Identificação multi-lócus | `scripts/markers/run_identificacao.sh` | **rodado em dado real**; é script, não regra Snakemake, porque os parâmetros ainda estavam sendo ajustados |
 | Caracterização (telômeros, mitogenoma, ANI) | `caracterizacao` | testado em fixture, não em dado real exceto o ANI |
-| Filogenômica | `phylogenomics` | BUSCO/extração/MAFFT/ClipKIT validados em dado real; **IQ-TREE e ASTRAL nunca exercitados** |
+| Filogenômica | `phylogenomics` | BUSCO/extração/MAFFT/ClipKIT validados em dado real; o **IQ-TREE já foi exercitado** pela identificação multi-lócus (particionado, com ModelFinder e bootstrap); **ASTRAL segue nunca exercitado** |
 | Barcodes | `barcodes` | script validado; a regra nunca rodou pelo Snakemake |
 | Anotação funcional | — | bancos prontos, regras **não escritas** |
 | Secretoma | — | só plano: `docs/PLANO_SECRETOMA.md` |
@@ -49,10 +56,15 @@ Registros completos:
 ## 4. Próximos passos, por retorno
 
 **Para o *Ogataea* R0003** (ver seção 7 de `ANALISE_OGATAEA_R0003.md`)
-1. Filogenômica contra os 12 genomas de *Ogataea* — painel já em
-   `data/referencias/SF109/`
-2. Extrair TEF1 do genoma por homologia e comparar com ortólogos-tipo
-3. Mitogenoma (dá o SSU mitocondrial)
+1. **Primers diagnósticos no ITS** para descobrir de qual isolado veio o
+   genoma. É o gargalo: sem designação de cepa nada disso é publicável. O ITS
+   é o alvo certo porque é o marcador que discrimina — 92,6% da espécie mais
+   próxima dá margem ampla. A D1/D2 não serviria.
+2. Filogenômica contra os 12 genomas de *Ogataea* — painel já em
+   `data/referencias/SF109/`. Não substitui os marcadores para descrição
+   formal, mas testaria se a linhagem cai num dos gêneros não descritos.
+3. Anotar o mitogenoma (conteúdo e ordem dos genes) — publicável por si
+4. Fechar o TEF1, truncado na borda do contig NODE_19 (perde ~340 nt)
 
 **Para SF104 e SF118**
 4. Anotação funcional (eggNOG → antiSMASH → dbCAN → InterProScan por último,
@@ -166,3 +178,43 @@ commitar). Remover o bloqueador e repetir — o conteúdo é idêntico ao commit
   sequência conhecida — problema diferente e muito mais fácil.
 - **A estimativa por k-meros subestima** o tamanho real; razões de 0,89–0,92
   não são 8–11% de genoma faltante.
+
+---
+
+## 8. Armadilhas do GenBank (identificação por marcador)
+
+Encontradas ao montar o painel de material-tipo. Qualquer repetição da análise
+em outro gênero vai topar com elas. Detalhe e números em
+`provenance/ANALISE_OGATAEA_R0003.md`, seção 4.
+
+- **Sinonímia anamorfo/teleomorfo**: `Ogataea X` e `[Candida] X` têm taxids
+  separados no NCBI e são o mesmo organismo. Sem fundir, a espécie entra duas
+  vezes e a árvore ganha ramo falso de divergência zero.
+- **Registro de rDNA cita vários marcadores no título.** Busca por título põe o
+  mesmo acesso nos painéis de ITS, SSU e LSU. Eram 17/58 no LSU e 15/53 no SSU.
+  Corrigido com `NOT "internal transcribed spacer"[Title]` nas buscas de LSU e
+  SSU.
+- **"Small subunit" no título também casa PROTEÍNA** (componente
+  mitorribossomal codificado no núcleo). Corrigido com `NOT biomol_mrna[PROP]`
+  — filtro por tipo de molécula, que é propriedade do registro, não palavra.
+- **Regiões extraídas por homologia se sobrepõem.** Com margem, a "SSU" continha
+  o ITS inteiro, e uma referência de ITS cobria 98% dela: número errado com cara
+  de certo. Os marcadores de rRNA passaram a ser recortados pelas coordenadas do
+  barrnap; homologia só onde não há alternativa (TEF1, SSU mitocondrial).
+- **Cobertura de referência precisa ser RELATIVA ao máximo possível.** Uma
+  referência de 1.323 nt não pode ser coberta mais de 52% por um ITS de 683 nt.
+  Limiar absoluto tratava aritmética como falha.
+- **Alinhador global fragmenta referência curta dentro de query longa.** O MAFFT
+  dava 30% de identidade onde o valor real é 99,45%. Usar semi-global (EMBOSS
+  `needle`, pontas livres) e manter o guarda `span_suspeito`.
+
+### Ferramenta em container sem Python
+
+Os BioContainers de `blast` e `emboss` não têm interpretador Python. O padrão
+que funciona é o inverso do intuitivo: **Python roda no host e cada ferramenta
+entra por um wrapper no PATH** que chama `apptainer exec`. Ver
+`scripts/markers/run_identificacao.sh`.
+
+E `APPTAINER_UNSQUASH` fica **desligado** ali: é obrigatório para ferramenta em
+java, mas com ele ligado cada uma das ~240 chamadas de alinhamento re-extrairia
+o SIF inteiro.

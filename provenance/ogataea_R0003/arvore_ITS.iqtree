@@ -1,0 +1,493 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Input file name: results/06_marcadores/SF109/aln/ITS.trim.fa
+Type of analysis: ModelFinder + tree reconstruction + ultrafast bootstrap (1000 replicates)
+Random seed number: 42
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+Since you used ModelFinder please also cite: 
+
+Subha Kalyaanamoorthy, Bui Quang Minh, Thomas KF Wong, Arndt von Haeseler,
+and Lars S Jermiin (2017) ModelFinder: Fast model selection for
+accurate phylogenetic estimates. Nature Methods, 14:587–589.
+https://doi.org/10.1038/nmeth.4285
+
+Since you used ultrafast bootstrap (UFBoot) please also cite: 
+
+Diep Thi Hoang, Olga Chernomor, Arndt von Haeseler, Bui Quang Minh,
+and Le Sy Vinh (2018) UFBoot2: Improving the ultrafast bootstrap
+approximation. Mol. Biol. Evol., 35:518–522.
+https://doi.org/10.1093/molbev/msx281
+
+SEQUENCE ALIGNMENT
+------------------
+
+NOTE: Alignment sequence type is auto-detected. If in doubt, specify it via -st option.
+Input data: 60 sequences with 1537 nucleotide sites
+Number of constant sites: 958 (= 62.3292% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 958 (= 62.3292% of all sites)
+Number of parsimony informative sites: 422
+Number of distinct site patterns: 689
+
+ModelFinder
+-----------
+
+Best-fit model according to BIC: TVM+F+I+G4
+
+List of models sorted by BIC scores: 
+
+Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
+TVM+F+I+G4       -13609.600   27471.200 - 0.000661   27493.898 -  0.00129   28143.736 +    0.736
+TVM+F+I+R3       -13600.067   27458.134 +    0.454   27481.972 +    0.502   28146.683 +    0.169
+GTR+F+I+G4       -13608.135   27470.269 -  0.00105   27493.344 -   0.0017   28148.143 +   0.0813
+GTR+F+I+R3       -13598.888   27457.775 +    0.544   27482.000 +    0.495   28151.662 -    0.014
+TPM2u+F+I+G4     -13628.316   27504.632 - 3.64e-11   27526.586 - 1.03e-10   28166.493 - 8.42e-06
+TIM2+F+I+G4      -13626.543   27503.087 - 7.87e-11   27525.411 - 1.85e-10   28170.285 - 1.26e-06
+TPM2u+F+I+R3     -13619.397   27492.793 - 1.35e-08   27515.868 - 2.19e-08   28170.667 - 1.04e-06
+TPM3u+F+I+G4     -13632.178   27512.356 - 7.65e-13   27534.311 - 2.17e-12   28174.217 - 1.77e-07
+TIM2+F+I+R3      -13618.024   27492.047 - 1.97e-08   27515.502 - 2.63e-08   28175.258 - 1.05e-07
+TPM3u+F+I+R3     -13623.081   27500.162 -  3.4e-10   27523.237 -  5.5e-10   28178.036 - 2.62e-08
+TIM3+F+I+G4      -13630.665   27511.329 - 1.28e-12   27533.654 - 3.01e-12   28178.528 - 2.05e-08
+TIM3+F+I+R3      -13621.923   27499.846 - 3.98e-10   27523.300 - 5.33e-10   28183.057 - 2.13e-09
+K3Pu+F+I+G4      -13638.960   27525.920 - 8.67e-16   27547.875 - 2.46e-15   28187.781 - 2.01e-10
+TIM+F+I+G4       -13637.153   27524.307 - 1.94e-15   27546.631 - 4.57e-15   28191.505 - 3.12e-11
+K3Pu+F+I+R3      -13629.816   27513.633 - 4.04e-13   27536.707 - 6.53e-13   28191.506 - 3.12e-11
+TIM+F+I+R3       -13628.480   27512.959 - 5.66e-13   27536.414 - 7.57e-13   28196.170 - 3.03e-12
+HKY+F+I+G4       -13650.122   27546.244 - 3.35e-20   27567.832 - 1.14e-19   28202.767 - 1.12e-13
+TN+F+I+G4        -13648.297   27544.594 - 7.64e-20   27566.548 - 2.16e-19   28206.455 - 1.77e-14
+HKY+F+I+R3       -13641.235   27534.471 - 1.21e-17   27557.168 - 2.36e-17   28207.007 - 1.34e-14
+TN+F+I+R3        -13639.939   27533.877 - 1.62e-17   27556.952 - 2.62e-17   28211.751 - 1.25e-15
+TVMe+I+G4        -13695.499   27636.998 - 6.57e-40   27658.587 - 2.24e-39   28293.522 -  2.2e-33
+TVMe+I+G4        -13695.499   27636.998 - 6.57e-40   27658.587 - 2.24e-39   28293.522 -  2.2e-33
+TVM+I+G4         -13695.502   27637.004 - 6.55e-40   27658.592 - 2.23e-39   28293.528 - 2.19e-33
+SYM+I+G4         -13695.252   27638.505 - 3.09e-40   27660.460 - 8.76e-40   28300.366 - 7.17e-35
+SYM+I+G4         -13695.252   27638.505 - 3.09e-40   27660.460 - 8.76e-40   28300.366 - 7.17e-35
+GTR+I+G4         -13695.255   27638.510 - 3.09e-40   27660.464 - 8.74e-40   28300.370 - 7.15e-35
+TVM+I+R3         -13688.177   27628.354 - 4.95e-38   27651.052 - 9.67e-38   28300.890 - 5.51e-35
+TVMe+I+R3        -13688.182   27628.363 - 4.93e-38   27651.061 - 9.63e-38   28300.899 - 5.49e-35
+TVMe+I+R3        -13688.182   27628.363 - 4.93e-38   27651.061 - 9.63e-38   28300.899 - 5.49e-35
+SYM+I+R3         -13687.961   27629.922 - 2.26e-38   27652.997 - 3.66e-38   28307.796 - 1.75e-36
+SYM+I+R3         -13687.961   27629.922 - 2.26e-38   27652.997 - 3.66e-38   28307.796 - 1.75e-36
+GTR+I+R3         -13687.965   27629.931 - 2.25e-38   27653.005 - 3.64e-38   28307.804 - 1.74e-36
+TPM3+I+G4        -13734.590   27711.180 - 5.12e-56   27732.045 -  2.5e-55   28357.028 - 3.56e-47
+TPM3+I+G4        -13734.590   27711.180 - 5.12e-56   27732.045 -  2.5e-55   28357.028 - 3.56e-47
+TPM3u+I+G4       -13734.593   27711.186 - 5.11e-56   27732.051 - 2.49e-55   28357.034 - 3.55e-47
+TIM3e+I+G4       -13734.081   27712.163 - 3.13e-56   27733.388 - 1.28e-55   28363.349 - 1.51e-48
+TIM3e+I+G4       -13734.081   27712.163 - 3.13e-56   27733.388 - 1.28e-55   28363.349 - 1.51e-48
+TIM3+I+G4        -13734.083   27712.167 - 3.13e-56   27733.392 - 1.28e-55   28363.353 - 1.51e-48
+TPM3u+I+R3       -13727.961   27703.923 - 1.93e-54   27725.878 - 5.46e-54   28365.784 - 4.47e-49
+TPM3+I+R3        -13727.971   27703.942 - 1.91e-54   27725.897 - 5.41e-54   28365.803 - 4.42e-49
+TPM3+I+R3        -13727.971   27703.942 - 1.91e-54   27725.897 - 5.41e-54   28365.803 - 4.42e-49
+TIM3+I+R3        -13727.580   27705.161 - 1.04e-54   27727.485 - 2.44e-54   28372.359 - 1.67e-50
+TIM3e+I+R3       -13727.588   27705.176 - 1.03e-54   27727.500 - 2.43e-54   28372.374 - 1.66e-50
+TIM3e+I+R3       -13727.588   27705.176 - 1.03e-54   27727.500 - 2.43e-54   28372.374 - 1.66e-50
+TPM2+I+G4        -13777.175   27796.350 - 1.64e-74   27817.215 - 8.01e-74   28442.198 - 1.14e-65
+TPM2+I+G4        -13777.175   27796.350 - 1.64e-74   27817.215 - 8.01e-74   28442.198 - 1.14e-65
+TPM2u+I+G4       -13777.179   27796.357 - 1.63e-74   27817.222 - 7.98e-74   28442.206 - 1.14e-65
+TPM2+I+R3        -13768.224   27784.447 -  6.3e-72   27806.402 - 1.78e-71   28446.308 - 1.46e-66
+TPM2+I+R3        -13768.224   27784.447 -  6.3e-72   27806.402 - 1.78e-71   28446.308 - 1.46e-66
+TPM2u+I+R3       -13768.232   27784.464 - 6.25e-72   27806.419 - 1.77e-71   28446.325 - 1.45e-66
+TIM2e+I+G4       -13777.081   27798.162 - 6.63e-75   27819.387 -  2.7e-74   28449.348 - 3.19e-67
+TIM2e+I+G4       -13777.081   27798.162 - 6.63e-75   27819.387 -  2.7e-74   28449.348 - 3.19e-67
+TIM2+I+G4        -13777.087   27798.174 - 6.59e-75   27819.399 - 2.69e-74   28449.360 - 3.17e-67
+TIM2e+I+R3       -13768.179   27786.359 - 2.42e-72   27808.683 - 5.71e-72   28453.557 - 3.89e-68
+TIM2e+I+R3       -13768.179   27786.359 - 2.42e-72   27808.683 - 5.71e-72   28453.557 - 3.89e-68
+TIM2+I+R3        -13768.187   27786.374 -  2.4e-72   27808.699 - 5.66e-72   28453.573 - 3.86e-68
+K3P+I+G4         -13797.723   27837.446 - 1.95e-83   27858.311 - 9.55e-83   28483.294 - 1.36e-74
+K3P+I+G4         -13797.723   27837.446 - 1.95e-83   27858.311 - 9.55e-83   28483.294 - 1.36e-74
+K3Pu+I+G4        -13797.724   27837.447 - 1.95e-83   27858.312 - 9.54e-83   28483.296 - 1.36e-74
+K3P+I+R3         -13788.787   27825.573 -  7.4e-81   27847.528 -  2.1e-80   28487.434 - 1.71e-75
+K3P+I+R3         -13788.787   27825.573 -  7.4e-81   27847.528 -  2.1e-80   28487.434 - 1.71e-75
+K3Pu+I+R3        -13788.790   27825.580 - 7.38e-81   27847.534 - 2.09e-80   28487.440 - 1.71e-75
+TIMe+I+G4        -13797.487   27838.973 - 9.11e-84   27860.198 - 3.72e-83   28490.159 - 4.39e-76
+TIMe+I+G4        -13797.487   27838.973 - 9.11e-84   27860.198 - 3.72e-83   28490.159 - 4.39e-76
+TIM+I+G4         -13797.493   27838.985 - 9.05e-84   27860.210 - 3.69e-83   28490.171 - 4.36e-76
+TIMe+I+R3        -13788.663   27827.326 - 3.08e-81   27849.651 - 7.25e-81   28494.524 - 4.95e-77
+TIMe+I+R3        -13788.663   27827.326 - 3.08e-81   27849.651 - 7.25e-81   28494.524 - 4.95e-77
+TIM+I+R3         -13788.665   27827.331 - 3.07e-81   27849.655 - 7.23e-81   28494.529 - 4.93e-77
+HKY+I+G4         -13815.280   27870.559 - 1.26e-90   27891.068 - 7.36e-90   28511.070 - 1.26e-80
+K2P+I+G4         -13815.308   27870.616 - 1.23e-90   27891.125 - 7.15e-90   28511.127 - 1.23e-80
+K2P+I+G4         -13815.308   27870.616 - 1.23e-90   27891.125 - 7.15e-90   28511.127 - 1.23e-80
+HKY+I+R3         -13806.666   27859.332 - 3.46e-88   27880.920 - 1.18e-87   28515.855 - 1.15e-81
+K2P+I+R3         -13806.670   27859.339 - 3.44e-88   27880.927 - 1.17e-87   28515.862 - 1.15e-81
+K2P+I+R3         -13806.670   27859.339 - 3.44e-88   27880.927 - 1.17e-87   28515.862 - 1.15e-81
+TNe+I+G4         -13814.984   27871.969 - 6.23e-91   27892.834 - 3.04e-90   28517.817 - 4.33e-82
+TNe+I+G4         -13814.984   27871.969 - 6.23e-91   27892.834 - 3.04e-90   28517.817 - 4.33e-82
+TN+I+G4          -13814.990   27871.980 - 6.19e-91   27892.845 - 3.02e-90   28517.828 -  4.3e-82
+TN+I+R3          -13806.536   27861.072 - 1.45e-88   27883.026 -  4.1e-88   28522.932 - 3.35e-83
+TNe+I+R3         -13806.540   27861.081 - 1.44e-88   27883.035 - 4.08e-88   28522.942 - 3.34e-83
+TNe+I+R3         -13806.540   27861.081 - 1.44e-88   27883.035 - 4.08e-88   28522.942 - 3.34e-83
+F81+F+I+G4       -13996.496   28236.992 - 3.39e-170   28258.217 - 1.38e-169   28888.178 - 1.64e-162
+F81+F+I+R3       -13988.035   28226.070 - 7.99e-168   28248.395 - 1.88e-167   28893.269 - 1.28e-163
+F81+I+G4         -14110.313   28458.626 - 2.53e-218   28478.781 - 1.76e-217   29093.799 - 3.66e-207
+JC+I+G4          -14110.385   28458.770 - 2.36e-218   28478.925 - 1.64e-217   29093.943 - 3.41e-207
+JC+I+G4          -14110.385   28458.770 - 2.36e-218   28478.925 - 1.64e-217   29093.943 - 3.41e-207
+F81+I+R3         -14102.488   28448.977 - 3.15e-216   28470.201 - 1.29e-215   29100.162 - 1.52e-208
+JC+I+R3          -14102.539   28449.078 -   3e-216   28470.303 - 1.22e-215   29100.264 - 1.44e-208
+JC+I+R3          -14102.539   28449.078 -   3e-216   28470.303 - 1.22e-215   29100.264 - 1.44e-208
+JC+R3            -14109.245   28460.490 - 9.97e-219   28481.355 - 4.87e-218   29106.338 - 6.93e-210
+JC+R4            -14102.550   28451.099 - 1.09e-216   28472.688 - 3.71e-216   29107.623 - 3.64e-210
+JC+I+R4          -14102.428   28452.856 - 4.53e-217   28474.811 - 1.28e-216   29114.717 - 1.05e-211
+JC+G4            -14145.786   28527.573 - 2.7e-233   28547.378 - 2.24e-232   29157.408 - 5.63e-221
+JC+I+R2          -14154.852   28549.705 - 4.23e-238   28570.213 - 2.47e-237   29190.215 - 4.24e-228
+JC+R2            -14222.671   28683.342 - 4.05e-267   28703.497 - 2.82e-266   29318.515 - 5.85e-256
+JC+I             -14537.264   29310.529 -        0   29330.334 -        0   29940.364 -        0
+JC               -15631.632   31497.264 -        0   31516.723 -        0   32121.762 -        0
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: TVM+F+I+G4
+
+Rate parameter R:
+
+  A-C: 1.0006
+  A-G: 4.2822
+  A-T: 1.9111
+  C-G: 0.6763
+  C-T: 4.2822
+  G-T: 1.0000
+
+State frequencies: (empirical counts from alignment)
+
+  pi(A) = 0.2633
+  pi(C) = 0.1823
+  pi(G) = 0.219
+  pi(T) = 0.3353
+
+Rate matrix Q:
+
+  A    -1.066    0.1104    0.5678    0.3879
+  C    0.1595    -1.118   0.08967    0.8692
+  G    0.6824   0.07465   -0.9601     0.203
+  T    0.3046    0.4727    0.1326   -0.9098
+
+Model of rate heterogeneity: Invar+Gamma with 4 categories
+Proportion of invariable sites: 0.3474
+Gamma shape alpha: 0.705
+
+ Category  Relative_rate  Proportion
+  0         0              0.3474
+  1         0.1153         0.1631
+  2         0.5607         0.1631
+  3         1.42           0.1631
+  4         4.033          0.1631
+Relative rates are computed as MEAN of the portion of the Gamma distribution falling in the category.
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -13594.0414 (s.e. 486.7929)
+Unconstrained log-likelihood (without tree): -7887.7568
+Number of free parameters (#branches + #model parameters): 126
+Akaike information criterion (AIC) score: 27440.0828
+Corrected Akaike information criterion (AICc) score: 27462.7807
+Bayesian information criterion (BIC) score: 28112.6189
+
+Total tree length (sum of branch lengths): 5.4462
+Sum of internal branch lengths: 1.9788 (36.3345% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'Ogataea_allantospora__KY104390.1__T' is drawn at root
+Numbers in parentheses are  ultrafast bootstrap support (%)
+
++--Ogataea_allantospora__KY104390.1__T
+|
+|                             +--Ogataea_angusta__KY104391.1__T
+|                          +--| (77)
+|                          |  |  +--Ogataea_parapolymorpha__KY104415.1__T
+|                          |  +--| (96)
+|                          |     +--Ogataea_polymorpha__KY104435.1__T
+|                       +--| (100)
+|                       |  +--Ogataea_haglerorum__KY492390.1__T
+|                    +--| (97)
+|                    |  |  +--Ogataea_nakhonphanomensis__FJ914925.1__T
+|                    |  +--| (100)
+|                    |     +--Ogataea_thermomethanolica__KY104445.1__T
+|                 +--| (71)
+|                 |  |  +--Ogataea_philodendri__KY104419.1__T
+|                 |  +--| (100)
+|                 |     +**Ogataea_uvarum__KY971684.1__o
+|              +--| (51)
+|              |  +--Ogataea_phyllophila__KY104421.1__T
+|           +--| (59)
+|           |  |                           +---Ogataea_arabinofermentans__KY101943.1__T
+|           |  |                        +--| (98)
+|           |  |                        |  |     +---Ogataea_ovalis__KY102280.1__T
+|           |  |                        |  |  +--| (78)
+|           |  |                        |  |  |  +---Ogataea_paraovalis__KY213805.1__T
+|           |  |                        |  +--| (99)
+|           |  |                        |     |               +--Ogataea_siamensis__KY104444.1__T
+|           |  |                        |     +---------------| (100)
+|           |  |                        |                     +**Ogataea_sithepensis__FJ196785.1__T
+|           |  |                     +--| (73)
+|           |  |                     |  |      +-----------------------------Ogataea_boidinii__KY101990.1__T
+|           |  |                     |  |  +---| (86)
+|           |  |                     |  |  |   |         +--Ogataea_cecidiorum__KY104392.1__T
+|           |  |                     |  |  |   |      +--| (100)
+|           |  |                     |  |  |   |      |  +--Ogataea_trehalophila__KY104447.1__T
+|           |  |                     |  |  |   |   +--| (99)
+|           |  |                     |  |  |   |   |  +--Ogataea_salicorniae__KY104443.1__T
+|           |  |                     |  |  |   +---| (96)
+|           |  |                     |  |  |       |     +--Ogataea_degrootiae__MG986489.1__T
+|           |  |                     |  |  |       |  +--| (100)
+|           |  |                     |  |  |       |  |  +--Ogataea_methanolica__KY104403.1__T
+|           |  |                     |  |  |       +--| (93)
+|           |  |                     |  |  |          +---R0003
+|           |  |                     |  +--| (62)
+|           |  |                     |     +------------------Ogataea_pinus__OW987782.1__o
+|           |  |                  +--| (73)
+|           |  |                  |  |          +-----Ogataea_nitratoaversa__KY104412.1__T
+|           |  |                  |  |       +--| (83)
+|           |  |                  |  |       |  +----------Ogataea_sonorensis__KY102404.1__T
+|           |  |                  |  |    +--| (82)
+|           |  |                  |  |    |  +--Ogataea_pilisensis__KY104423.1__T
+|           |  |                  |  +----| (100)
+|           |  |                  |       +--Ogataea_piceae__KY102332.1__T
+|           |  |             +----| (99)
+|           |  |             |    |       +---Ogataea_pignaliae__KY104422.1__T
+|           |  |             |    +-------| (100)
+|           |  |             |            +--Ogataea_rishiriensis__KY102366.1__T
+|           |  |         +---| (81)
+|           |  |         |   |     +----Ogataea_kanchanaburiensis__AB734093.1__T
+|           |  |         |   +-----| (100)
+|           |  |         |         |       +---------Ogataea_maris__KY102191.1__T
+|           |  |         |         |  +----| (99)
+|           |  |         |         |  |    +---Ogataea_wickerhamii__KY104449.1__T
+|           |  |         |         +--| (93)
+|           |  |         |            +----Ogataea_populi_albae__KY104440.1__T
+|           |  |      +--| (75)
+|           |  |      |  |              +--Ogataea_corticis__AB440284.1__T
+|           |  |      |  |           +--| (92)
+|           |  |      |  |           |  +--Ogataea_zsoltii__AB440285.1__T
+|           |  |      |  |        +--| (70)
+|           |  |      |  |        |  |  +--Ogataea_minuta__KY102209.1__o
+|           |  |      |  |        |  +--| (94)
+|           |  |      |  |        |     +--Ogataea_saltuana__JF430477.1__T
+|           |  |      |  |     +--| (91)
+|           |  |      |  |     |  |           +**Ogataea_ganodermae__KY104396.1__T
+|           |  |      |  |     |  |        +--| (100)
+|           |  |      |  |     |  |        |  +**Ogataea_ganodermatis__AB440281.1__T
+|           |  |      |  |     |  |     +--| (96)
+|           |  |      |  |     |  |     |  +--Ogataea_neopini__AB440280.1__T
+|           |  |      |  |     |  |  +--| (82)
+|           |  |      |  |     |  |  |  +--Ogataea_pini__AB440282.1__T
+|           |  |      |  |     |  +--| (82)
+|           |  |      |  |     |     |  +--Ogataea_glucozyma__KY104397.1__T
+|           |  |      |  |     |     +--| (86)
+|           |  |      |  |     |        +--Ogataea_henricii__KY104399.1__T
+|           |  |      |  |  +--| (94)
+|           |  |      |  |  |  |       +--Ogataea_falcaomoraisii__KY104395.1__T
+|           |  |      |  |  |  +-------| (100)
+|           |  |      |  |  |          +--Ogataea_ortonii__KY102275.1__T
+|           |  |      |  +--| (99)
+|           |  |      |     |  +----Ogataea_krabiensis__FJ196784.1__T
+|           |  |      |     +--| (100)
+|           |  |      |        +-----Ogataea_nemodendra__KY102228.1__T
+|           |  |  +---| (81)
+|           |  |  |   +---Ogataea_mattraensis__KY102198.1__T
+|           |  +--| (57)
+|           |     |  +---Ogataea_chumphonensis__KY102032.1__T
+|           |     +--| (68)
+|           |        |  +--Ogataea_nonfermentans__MF574035.1__T
+|           |        +--| (76)
+|           |           +-----------------------------------------Ogataea_trehaloabstinens__KY104446.1__T
+|        +--| (85)
+|        |  |     +--Ogataea_deakii__KC252610.1__T
+|        |  |  +--| (95)
+|        |  |  |  +--Ogataea_kolombanensis__KY104401.1__T
+|        |  +--| (100)
+|        |     +--Ogataea_histrianica__HE799677.2__T
+|     +--| (72)
+|     |  +----Ogataea_kodamae__KY104400.1__T
+|  +--| (98)
+|  |  |  +--Ogataea_chonburiensis__KY104393.1__T
+|  |  +--| (98)
+|  |     +--Ogataea_dorogensis__KY104394.1__T
++--| (96)
+|  |  +--Ogataea_paradorogensis__KY104414.1__T
+|  +--| (100)
+|     +--Ogataea_xyloterini__FJ381696.1__T
+|
++--Ogataea_mangiferae__KF585022.1__o
+
+Tree in newick format:
+
+(Ogataea_allantospora__KY104390.1__T:0.0243952739,((((((((((Ogataea_angusta__KY104391.1__T:0.0166159097,(Ogataea_parapolymorpha__KY104415.1__T:0.0117680501,Ogataea_polymorpha__KY104435.1__T:0.0168910831)96:0.0102378671)77:0.0012950850,Ogataea_haglerorum__KY492390.1__T:0.0158112064)100:0.0406067955,(Ogataea_nakhonphanomensis__FJ914925.1__T:0.0180109551,Ogataea_thermomethanolica__KY104445.1__T:0.0102051920)100:0.0582041061)97:0.0141869113,(Ogataea_philodendri__KY104419.1__T:0.0225062975,Ogataea_uvarum__KY971684.1__o:0.0000028336)100:0.0604217682)71:0.0072693121,Ogataea_phyllophila__KY104421.1__T:0.0577553278)51:0.0033117667,((((((((Ogataea_arabinofermentans__KY101943.1__T:0.0749549803,((Ogataea_ovalis__KY102280.1__T:0.0613367187,Ogataea_paraovalis__KY213805.1__T:0.0637071753)78:0.0127855207,(Ogataea_siamensis__KY104444.1__T:0.0084982553,Ogataea_sithepensis__FJ196785.1__T:0.0000009998)100:0.2487782882)99:0.0427490487)98:0.0606450318,((Ogataea_boidinii__KY101990.1__T:0.4701591920,(((Ogataea_cecidiorum__KY104392.1__T:0.0116235250,Ogataea_trehalophila__KY104447.1__T:0.0111487629)100:0.0123747603,Ogataea_salicorniae__KY104443.1__T:0.0100265502)99:0.0259092625,((Ogataea_degrootiae__MG986489.1__T:0.0115743787,Ogataea_methanolica__KY104403.1__T:0.0086963597)100:0.0389489706,R0003:0.0637580283)93:0.0077816616)96:0.0712519908)86:0.0696203607,Ogataea_pinus__OW987782.1__o:0.2998104081)62:0.0222597050)73:0.0254955845,(((Ogataea_nitratoaversa__KY104412.1__T:0.0932125322,Ogataea_sonorensis__KY102404.1__T:0.1791001442)83:0.0136619798,Ogataea_pilisensis__KY104423.1__T:0.0491976826)82:0.0194022107,Ogataea_piceae__KY102332.1__T:0.0384230888)100:0.0875941634)73:0.0201365564,(Ogataea_pignaliae__KY104422.1__T:0.0621709795,Ogataea_rishiriensis__KY102366.1__T:0.0271629569)100:0.1249650718)99:0.0778081956,(Ogataea_kanchanaburiensis__AB734093.1__T:0.0865092365,((Ogataea_maris__KY102191.1__T:0.1580102741,Ogataea_wickerhamii__KY104449.1__T:0.0705585075)99:0.0871023657,Ogataea_populi_albae__KY104440.1__T:0.0866075517)93:0.0341878803)100:0.0978203553)81:0.0690218645,(((((Ogataea_corticis__AB440284.1__T:0.0089400736,Ogataea_zsoltii__AB440285.1__T:0.0016345579)92:0.0060303136,(Ogataea_minuta__KY102209.1__o:0.0092196212,Ogataea_saltuana__JF430477.1__T:0.0066372294)94:0.0107661777)70:0.0027857074,((((Ogataea_ganodermae__KY104396.1__T:0.0000009998,Ogataea_ganodermatis__AB440281.1__T:0.0000009998)100:0.0048315926,Ogataea_neopini__AB440280.1__T:0.0041620312)96:0.0034123388,Ogataea_pini__AB440282.1__T:0.0099125141)82:0.0026997584,(Ogataea_glucozyma__KY104397.1__T:0.0120710945,Ogataea_henricii__KY104399.1__T:0.0155606294)86:0.0067243358)82:0.0056689025)91:0.0219622414,(Ogataea_falcaomoraisii__KY104395.1__T:0.0137339827,Ogataea_ortonii__KY102275.1__T:0.0050422323)100:0.1286559548)94:0.0205370145,(Ogataea_krabiensis__FJ196784.1__T:0.0871072167,Ogataea_nemodendra__KY102228.1__T:0.0946837636)100:0.0506233178)99:0.0251331639)75:0.0501893743,Ogataea_mattraensis__KY102198.1__T:0.0698078716)81:0.0643092735,(Ogataea_chumphonensis__KY102032.1__T:0.0716113205,(Ogataea_nonfermentans__MF574035.1__T:0.0037100457,Ogataea_trehaloabstinens__KY104446.1__T:0.6421605416)76:0.0105186430)68:0.0116244121)57:0.0089214161)59:0.0062108227,((Ogataea_deakii__KC252610.1__T:0.0373588875,Ogataea_kolombanensis__KY104401.1__T:0.0296272249)95:0.0102455040,Ogataea_histrianica__HE799677.2__T:0.0103327327)100:0.0150519848)85:0.0077153762,Ogataea_kodamae__KY104400.1__T:0.0803582430)72:0.0065104274,(Ogataea_chonburiensis__KY104393.1__T:0.0343786714,Ogataea_dorogensis__KY104394.1__T:0.0267006661)98:0.0080282483)98:0.0099170425,(Ogataea_paradorogensis__KY104414.1__T:0.0051707248,Ogataea_xyloterini__FJ381696.1__T:0.0077534597)100:0.0162489568)96:0.0025071257,Ogataea_mangiferae__KF585022.1__o:0.0346044799);
+
+CONSENSUS TREE
+--------------
+
+Consensus tree is constructed from 1000 bootstrap trees
+Log-likelihood of consensus tree: -13594.043918
+Robinson-Foulds distance between ML tree and consensus tree: 0
+
+Branches with support >0.000000% are kept (extended consensus)
+Branch lengths are optimized by maximum likelihood on original alignment
+Numbers in parentheses are bootstrap supports (%)
+
++--Ogataea_allantospora__KY104390.1__T
+|
+|                             +--Ogataea_angusta__KY104391.1__T
+|                          +--| (77)
+|                          |  |  +--Ogataea_parapolymorpha__KY104415.1__T
+|                          |  +--| (96)
+|                          |     +--Ogataea_polymorpha__KY104435.1__T
+|                       +--| (100)
+|                       |  +--Ogataea_haglerorum__KY492390.1__T
+|                    +--| (97)
+|                    |  |  +--Ogataea_nakhonphanomensis__FJ914925.1__T
+|                    |  +--| (100)
+|                    |     +--Ogataea_thermomethanolica__KY104445.1__T
+|                 +--| (71)
+|                 |  |  +--Ogataea_philodendri__KY104419.1__T
+|                 |  +--| (100)
+|                 |     +--Ogataea_uvarum__KY971684.1__o
+|              +--| (51)
+|              |  +--Ogataea_phyllophila__KY104421.1__T
+|           +--| (59)
+|           |  |                           +---Ogataea_arabinofermentans__KY101943.1__T
+|           |  |                        +--| (98)
+|           |  |                        |  |     +---Ogataea_ovalis__KY102280.1__T
+|           |  |                        |  |  +--| (78)
+|           |  |                        |  |  |  +---Ogataea_paraovalis__KY213805.1__T
+|           |  |                        |  +--| (99)
+|           |  |                        |     |               +--Ogataea_siamensis__KY104444.1__T
+|           |  |                        |     +---------------| (100)
+|           |  |                        |                     +--Ogataea_sithepensis__FJ196785.1__T
+|           |  |                     +--| (73)
+|           |  |                     |  |      +-----------------------------Ogataea_boidinii__KY101990.1__T
+|           |  |                     |  |  +---| (86)
+|           |  |                     |  |  |   |         +--Ogataea_cecidiorum__KY104392.1__T
+|           |  |                     |  |  |   |      +--| (100)
+|           |  |                     |  |  |   |      |  +--Ogataea_trehalophila__KY104447.1__T
+|           |  |                     |  |  |   |   +--| (99)
+|           |  |                     |  |  |   |   |  +--Ogataea_salicorniae__KY104443.1__T
+|           |  |                     |  |  |   +---| (96)
+|           |  |                     |  |  |       |     +--Ogataea_degrootiae__MG986489.1__T
+|           |  |                     |  |  |       |  +--| (100)
+|           |  |                     |  |  |       |  |  +--Ogataea_methanolica__KY104403.1__T
+|           |  |                     |  |  |       +--| (93)
+|           |  |                     |  |  |          +---R0003
+|           |  |                     |  +--| (62)
+|           |  |                     |     +------------------Ogataea_pinus__OW987782.1__o
+|           |  |                  +--| (73)
+|           |  |                  |  |          +-----Ogataea_nitratoaversa__KY104412.1__T
+|           |  |                  |  |       +--| (83)
+|           |  |                  |  |       |  +----------Ogataea_sonorensis__KY102404.1__T
+|           |  |                  |  |    +--| (82)
+|           |  |                  |  |    |  +--Ogataea_pilisensis__KY104423.1__T
+|           |  |                  |  +----| (100)
+|           |  |                  |       +--Ogataea_piceae__KY102332.1__T
+|           |  |             +----| (99)
+|           |  |             |    |       +---Ogataea_pignaliae__KY104422.1__T
+|           |  |             |    +-------| (100)
+|           |  |             |            +--Ogataea_rishiriensis__KY102366.1__T
+|           |  |         +---| (81)
+|           |  |         |   |     +----Ogataea_kanchanaburiensis__AB734093.1__T
+|           |  |         |   +-----| (100)
+|           |  |         |         |       +---------Ogataea_maris__KY102191.1__T
+|           |  |         |         |  +----| (99)
+|           |  |         |         |  |    +---Ogataea_wickerhamii__KY104449.1__T
+|           |  |         |         +--| (93)
+|           |  |         |            +----Ogataea_populi_albae__KY104440.1__T
+|           |  |      +--| (75)
+|           |  |      |  |              +--Ogataea_corticis__AB440284.1__T
+|           |  |      |  |           +--| (92)
+|           |  |      |  |           |  +--Ogataea_zsoltii__AB440285.1__T
+|           |  |      |  |        +--| (70)
+|           |  |      |  |        |  |  +--Ogataea_minuta__KY102209.1__o
+|           |  |      |  |        |  +--| (94)
+|           |  |      |  |        |     +--Ogataea_saltuana__JF430477.1__T
+|           |  |      |  |     +--| (91)
+|           |  |      |  |     |  |           +--Ogataea_ganodermae__KY104396.1__T
+|           |  |      |  |     |  |        +--| (100)
+|           |  |      |  |     |  |        |  +--Ogataea_ganodermatis__AB440281.1__T
+|           |  |      |  |     |  |     +--| (96)
+|           |  |      |  |     |  |     |  +--Ogataea_neopini__AB440280.1__T
+|           |  |      |  |     |  |  +--| (82)
+|           |  |      |  |     |  |  |  +--Ogataea_pini__AB440282.1__T
+|           |  |      |  |     |  +--| (82)
+|           |  |      |  |     |     |  +--Ogataea_glucozyma__KY104397.1__T
+|           |  |      |  |     |     +--| (86)
+|           |  |      |  |     |        +--Ogataea_henricii__KY104399.1__T
+|           |  |      |  |  +--| (94)
+|           |  |      |  |  |  |       +--Ogataea_falcaomoraisii__KY104395.1__T
+|           |  |      |  |  |  +-------| (100)
+|           |  |      |  |  |          +--Ogataea_ortonii__KY102275.1__T
+|           |  |      |  +--| (99)
+|           |  |      |     |  +----Ogataea_krabiensis__FJ196784.1__T
+|           |  |      |     +--| (100)
+|           |  |      |        +-----Ogataea_nemodendra__KY102228.1__T
+|           |  |  +---| (81)
+|           |  |  |   +---Ogataea_mattraensis__KY102198.1__T
+|           |  +--| (57)
+|           |     |  +---Ogataea_chumphonensis__KY102032.1__T
+|           |     +--| (68)
+|           |        |  +--Ogataea_nonfermentans__MF574035.1__T
+|           |        +--| (76)
+|           |           +-----------------------------------------Ogataea_trehaloabstinens__KY104446.1__T
+|        +--| (85)
+|        |  |     +--Ogataea_deakii__KC252610.1__T
+|        |  |  +--| (95)
+|        |  |  |  +--Ogataea_kolombanensis__KY104401.1__T
+|        |  +--| (100)
+|        |     +--Ogataea_histrianica__HE799677.2__T
+|     +--| (72)
+|     |  +----Ogataea_kodamae__KY104400.1__T
+|  +--| (98)
+|  |  |  +--Ogataea_chonburiensis__KY104393.1__T
+|  |  +--| (98)
+|  |     +--Ogataea_dorogensis__KY104394.1__T
++--| (96)
+|  |  +--Ogataea_paradorogensis__KY104414.1__T
+|  +--| (100)
+|     +--Ogataea_xyloterini__FJ381696.1__T
+|
++--Ogataea_mangiferae__KF585022.1__o
+
+
+Consensus tree in newick format: 
+
+(Ogataea_allantospora__KY104390.1__T:0.0243891520,((((((((((Ogataea_angusta__KY104391.1__T:0.0166128561,(Ogataea_parapolymorpha__KY104415.1__T:0.0117660525,Ogataea_polymorpha__KY104435.1__T:0.0168878490)96:0.0102365407)77:0.0012929371,Ogataea_haglerorum__KY492390.1__T:0.0158097217)100:0.0405978092,(Ogataea_nakhonphanomensis__FJ914925.1__T:0.0180088482,Ogataea_thermomethanolica__KY104445.1__T:0.0102029521)100:0.0581922310)97:0.0141857744,(Ogataea_philodendri__KY104419.1__T:0.0225020994,Ogataea_uvarum__KY971684.1__o:0.0000021733)100:0.0604121227)71:0.0072696521,Ogataea_phyllophila__KY104421.1__T:0.0577429870)51:0.0033105910,((((((((Ogataea_arabinofermentans__KY101943.1__T:0.0749363451,((Ogataea_ovalis__KY102280.1__T:0.0613240432,Ogataea_paraovalis__KY213805.1__T:0.0636801880)78:0.0127869992,(Ogataea_siamensis__KY104444.1__T:0.0084955203,Ogataea_sithepensis__FJ196785.1__T:0.0000022701)100:0.2486673057)99:0.0427294368)98:0.0606315043,((Ogataea_boidinii__KY101990.1__T:0.4697874619,(((Ogataea_cecidiorum__KY104392.1__T:0.0116184843,Ogataea_trehalophila__KY104447.1__T:0.0111442638)100:0.0123690325,Ogataea_salicorniae__KY104443.1__T:0.0100238918)99:0.0258978721,((Ogataea_degrootiae__MG986489.1__T:0.0115706907,Ogataea_methanolica__KY104403.1__T:0.0086918401)100:0.0389319158,R0003:0.0637309756)93:0.0077795354)96:0.0714717446)86:0.0694029809,Ogataea_pinus__OW987782.1__o:0.2996401080)62:0.0222488509)73:0.0254835203,(((Ogataea_nitratoaversa__KY104412.1__T:0.0931659884,Ogataea_sonorensis__KY102404.1__T:0.1790182303)83:0.0136833418,Ogataea_pilisensis__KY104423.1__T:0.0491758845)82:0.0193813066,Ogataea_piceae__KY102332.1__T:0.0384429280)100:0.0875619202)73:0.0201504667,(Ogataea_pignaliae__KY104422.1__T:0.0621096915,Ogataea_rishiriensis__KY102366.1__T:0.0272140729)100:0.1248931344)99:0.0777851945,(Ogataea_kanchanaburiensis__AB734093.1__T:0.0864692146,((Ogataea_maris__KY102191.1__T:0.1579600448,Ogataea_wickerhamii__KY104449.1__T:0.0705346050)99:0.0870917054,Ogataea_populi_albae__KY104440.1__T:0.0865740803)93:0.0341902052)100:0.0977838572)81:0.0689821467,(((((Ogataea_corticis__AB440284.1__T:0.0089368321,Ogataea_zsoltii__AB440285.1__T:0.0016351921)92:0.0060264044,(Ogataea_minuta__KY102209.1__o:0.0092163357,Ogataea_saltuana__JF430477.1__T:0.0066345987)94:0.0107638989)70:0.0028134998,((((Ogataea_ganodermae__KY104396.1__T:0.0000022701,Ogataea_ganodermatis__AB440281.1__T:0.0000022701)100:0.0048302966,Ogataea_neopini__AB440280.1__T:0.0041602781)96:0.0034102968,Ogataea_pini__AB440282.1__T:0.0099096922)82:0.0027019818,(Ogataea_glucozyma__KY104397.1__T:0.0120680017,Ogataea_henricii__KY104399.1__T:0.0155571400)86:0.0067216934)82:0.0056484962)91:0.0219579479,(Ogataea_falcaomoraisii__KY104395.1__T:0.0137317262,Ogataea_ortonii__KY102275.1__T:0.0050408725)100:0.1286183888)94:0.0205313087,(Ogataea_krabiensis__FJ196784.1__T:0.0870878996,Ogataea_nemodendra__KY102228.1__T:0.0946479693)100:0.0506217297)99:0.0251300782)75:0.0501731845,Ogataea_mattraensis__KY102198.1__T:0.0697907331)81:0.0642941222,(Ogataea_chumphonensis__KY102032.1__T:0.0715929705,(Ogataea_nonfermentans__MF574035.1__T:0.0037030077,Ogataea_trehaloabstinens__KY104446.1__T:0.6419694785)76:0.0105268855)68:0.0116229680)57:0.0089191942)59:0.0062100440,((Ogataea_deakii__KC252610.1__T:0.0373506825,Ogataea_kolombanensis__KY104401.1__T:0.0296201924)95:0.0102438455,Ogataea_histrianica__HE799677.2__T:0.0103301262)100:0.0150504076)85:0.0077137026,Ogataea_kodamae__KY104400.1__T:0.0803395938)72:0.0065102541,(Ogataea_chonburiensis__KY104393.1__T:0.0343715143,Ogataea_dorogensis__KY104394.1__T:0.0266945286)98:0.0080265361)98:0.0099160906,(Ogataea_paradorogensis__KY104414.1__T:0.0051679641,Ogataea_xyloterini__FJ381696.1__T:0.0077528376)100:0.0162450484)96:0.0025081920,Ogataea_mangiferae__KF585022.1__o:0.0345996880);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t results/06_marcadores/SF109/arvores/ITS.treefile -m "TVM{1.00059,4.28217,1.91105,0.676347}+F{0.263274,0.182346,0.219034,0.335345}+I{0.347418}+G4{0.705027}" --length 1537
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s results/06_marcadores/SF109/aln/ITS.trim.fa --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s results/06_marcadores/SF109/aln/ITS.trim.fa --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Tue Dec  1 17:51:04 2026
+Total CPU time used: 37.622515 seconds (0h:0m:37s)
+Total wall-clock time used: 9.494174004 seconds (0h:0m:9s)
+

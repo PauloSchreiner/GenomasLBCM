@@ -1,0 +1,22 @@
+EXTRACAO POR HOMOLOGIA - mtSSU de R0003
+============================================================
+
+painel : data/marcadores_tipo/painel_norm/mtSSU.painel.fa
+genoma : /home/paulo/GenomasLBCM/results/05_mitogenoma/SF109/fungus_mt.K115.complete.graph1.1.path_sequence.fasta
+HSPs   : 22
+
+alvo escolhido : 20751_14125-(circular) fita plus
+intervalo      : 44155-44789 (635 nt, margem 50)
+HSPs no grupo  : 22 (bitscore somado 11530)
+melhor hit     : Ogataea_salicorniae__EU018537.1__T 97.51% em 522 nt (E=0.0e+00)
+
+cinco melhores hits do painel:
+  referencia                                        %id     nt         E
+  Ogataea_salicorniae__EU018537.1__T              97.51    522   0.0e+00
+  Ogataea_trehalophila__EU018536.1__T             96.50    457   0.0e+00
+  Ogataea_methanolica__EU018538.1__T              95.31    448   0.0e+00
+  Ogataea_falcaomoraisii__LT854910.1__T           88.50    548   0.0e+00
+  Ogataea_zsoltii__EU018529.1__T                  88.66    538   0.0e+00
+
+-> results/06_marcadores/SF109/R0003_mtSSU.fa (635 nt)
+============================================================
