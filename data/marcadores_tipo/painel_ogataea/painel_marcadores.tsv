@@ -219,7 +219,6 @@ TEF1	tipo	Ogataea wickerhamii	EU014721.1	927	Ogataea wickerhamii strain NRRL YB-
 TEF1	tipo	Ogataea zsoltii	EU014738.1	930	Ogataea zsoltii strain NRRL Y-27601 translation elongation factor 1-alpha gene, partial cds
 TEF1	tipo	[Candida] boidinii	EU014707.1	927	[Candida] boidinii strain NRRL Y-2332 translation elongation factor 1-alpha gene, partial cds
 TEF1	naotipo	Ogataea ovalis	EU014744.1	933	Ogataea ovalis strain NRRL Y-17662 translation elongation factor 1-alpha gene, partial cds
-TEF1	naotipo	Ogataea parapolymorpha	XM_014078385.1	2136	Ogataea parapolymorpha DL-1 elongation factor EF-1 alpha subunit (HPODL_01858), partial mRNA
 mtSSU	tipo	Ogataea dorogensis	EU018522.1	600	Ogataea dorogensis strain NRRL Y-27599 small subunit ribosomal RNA gene, partial sequence; mitochondrial
 mtSSU	tipo	Ogataea falcaomoraisii	LT854910.1	545	Ogataea falcaomoraisii genomic DNA containing small subunit ribosomal RNA gene partial sequence, mitochondrial region, strain CBS 9814
 mtSSU	tipo	Ogataea glucozyma	EU018527.1	554	Ogataea glucozyma strain NRRL YB-2185 small subunit ribosomal RNA gene, partial sequence; mitochondrial
@@ -242,4 +241,3 @@ mtSSU	tipo	Ogataea wickerhamii	EU018516.1	512	Ogataea wickerhamii strain NRRL YB
 mtSSU	tipo	Ogataea zsoltii	EU018529.1	537	Ogataea zsoltii strain NRRL Y-27601 small subunit ribosomal RNA gene, partial sequence; mitochondrial
 mtSSU	tipo	[Candida] boidinii	EU018502.1	484	[Candida] boidinii strain NRRL Y-2332 small subunit ribosomal RNA gene, partial sequence; mitochondrial
 mtSSU	naotipo	Ogataea ovalis	EU018535.1	444	Ogataea ovalis strain NRRL Y-17662 small subunit ribosomal RNA gene, partial sequence; mitochondrial
-mtSSU	naotipo	Ogataea parapolymorpha	XM_014081673.1	1431	Ogataea parapolymorpha DL-1 Mitochondrial ribosomal component of the small subunit (HPODL_02062), partial mRNA

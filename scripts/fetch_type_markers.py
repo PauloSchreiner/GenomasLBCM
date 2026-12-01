@@ -23,6 +23,21 @@ import xml.etree.ElementTree as ET
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
+# Exclusao aplicada a TODOS os marcadores. A comparacao e' contra uma regiao
+# GENOMICA do genoma montado; um mRNA processado e' a molecula errada e alinha
+# cheio de gaps nos limites de exon. O filtro biomol_mrna e' o teste certo -
+# e' tipo de molecula, nao palavra no titulo.
+#
+# Alem disso, "small subunit" no titulo tambem casa PROTEINA. O registro
+# XM_014081673.1, "Mitochondrial ribosomal component of the small subunit
+# (HPODL_02062), partial mRNA", entrou no painel de SSU mitocondrial como se
+# fosse o rRNA: e' uma proteina mitorribossomal codificada no nucleo, outra
+# molecula. Resultado: Ogataea parapolymorpha com ramo de 0,94 na arvore,
+# contra mediana de 0,014.
+EXCLUSAO_GLOBAL = ('NOT biomol_mrna[PROP] '
+                   'NOT "ribosomal protein"[Title] '
+                   'NOT "ribosomal component"[Title]')
+
 # Os quatro marcadores do padrao multigene da literatura de Ogataea
 # (Kurtzman & Robnett 2010; Naumov et al. 2018), mais o ITS, que e o unico
 # que discriminou neste caso.
@@ -166,7 +181,8 @@ def main():
     for nome in quais:
         cfg = MARCADORES[nome]
         lo, hi = cfg["slen"]
-        base = f'"{args.genero}"[Organism] AND {cfg["termos"]} AND {lo}:{hi}[SLEN]'
+        base = (f'"{args.genero}"[Organism] AND {cfg["termos"]} '
+                f'AND {lo}:{hi}[SLEN] {EXCLUSAO_GLOBAL}')
         if cfg.get("nao_termos"):
             base += f' NOT {cfg["nao_termos"]}'
 
