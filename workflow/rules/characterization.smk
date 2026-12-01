@@ -146,22 +146,55 @@ rule mitogenome:
 # ANI genoma-inteiro contra congeneres
 # Complementa os marcadores: ITS e D1/D2 resolvem genero, ANI resolve especie.
 # ------------------------------------------------------------------------------
+def ani_taxa(sample):
+    """Taxon(s) de referencia. Aceita string unica ou lista de especies.
+
+    Lista com UM representante por especie e' preferivel a "N melhores por
+    N50" quando o objetivo e' resolver complexo criptico: com 24 montagens de
+    uma unica especie no genero, o criterio por N50 encheria o painel com ela
+    so, e a comparacao nao discriminaria nada.
+    """
+    v = carac("ani", "por_amostra")[sample]
+    return [v] if isinstance(v, str) else list(v)
+
+
 rule fetch_ani_refs:
     output:
         lista = "data/referencias/{sample}/lista.tsv"
     params:
-        taxon = lambda w: carac("ani", "por_amostra")[w.sample],
-        n = carac("ani", "n_refs"),
+        taxa = lambda w: " ".join(f'"{t}"' for t in ani_taxa(w.sample)),
+        # lista explicita de especies -> 1 por especie basta
+        # taxon unico (genero)        -> usa n_refs
+        n = lambda w: 1 if len(ani_taxa(w.sample)) > 1 else carac("ani", "n_refs"),
         outdir = "data/referencias/{sample}"
     log:
         "results/logs/05_ani_refs_{sample}.log"
     shell:
         """
         exec > {log} 2>&1
-        set -euo pipefail
-        python3 scripts/fetch_reference_genomes.py \\
-            --taxon {params.taxon} --n {params.n} \\
-            --outdir {params.outdir} --lista {output.lista}
+        set -uo pipefail
+        mkdir -p {params.outdir}
+        : > {output.lista}.parcial
+        FALHAS=0
+        for T in {params.taxa}; do
+            echo "=== $T ==="
+            # um taxon que falhe nao derruba o painel inteiro
+            if python3 scripts/fetch_reference_genomes.py \
+                 --taxon "$T" --n {params.n} \
+                 --outdir {params.outdir} --lista {params.outdir}/_tmp.tsv; then
+                tail -n +2 {params.outdir}/_tmp.tsv >> {output.lista}.parcial
+            else
+                echo "[AVISO] taxon '$T' falhou; seguindo com os demais"
+                FALHAS=$((FALHAS+1))
+            fi
+        done
+        rm -f {params.outdir}/_tmp.tsv
+        {{ echo -e "accession\torganismo\tn50_scaffold\tcategoria\tarquivo"; \
+           sort -u {output.lista}.parcial; }} > {output.lista}
+        rm -f {output.lista}.parcial
+        N=$(($(wc -l < {output.lista}) - 1))
+        echo "[OK] $N referencias obtidas ($FALHAS taxa falharam)"
+        [ "$N" -gt 0 ] || {{ echo "[ERRO] nenhuma referencia obtida" >&2; exit 1; }}
         """
 
 

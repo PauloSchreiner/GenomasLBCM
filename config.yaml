@@ -140,6 +140,25 @@ characterization:
     por_amostra:
       SF104: "Metschnikowia"
       SF118: "Wickerhamomyces"
+      # SF109: complexo criptico de Ogataea. Cinco especies nomeadas ficam
+      # dentro de 1% na D1/D2 (trehalophila, cecidiorum, salicorniae,
+      # methanolica) e os hits de 100% sao Pichia sp. NAO descritas - o
+      # marcador nao discrimina. Painel de UM representante por especie, para
+      # nao encher de montagens da mesma (haglerorum sozinha tem 24).
+      # cecidiorum nao entra: 0 genomas publicados.
+      SF109:
+        - "Ogataea trehalophila"
+        - "Ogataea salicorniae"
+        - "Ogataea methanolica"
+        - "Ogataea philodendri"
+        - "Ogataea polymorpha"
+        - "Ogataea parapolymorpha"
+        - "Ogataea haglerorum"
+        - "Ogataea angusta"
+        - "Ogataea sonorensis"
+        - "Ogataea arabinofermentans"
+        - "Ogataea saltuana"
+        - "Ogataea populi-albae"
 
 # most up-to-date biocontainers versions obtained at https://quay.io/search
 containers:
