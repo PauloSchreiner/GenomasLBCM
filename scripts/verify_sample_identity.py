@@ -42,8 +42,59 @@ def read_fasta(path):
     return seqs
 
 
-def melhor_janela(query, genoma, k=31):
-    """Localiza por k-mer e devolve (identidade, posicao, n_mismatches)."""
+def _nw_identidade(a, b, gap=-2, match=1, mis=-1):
+    """Needleman-Wunsch: devolve (identidade%, n_alinhados, n_mismatch, n_gaps).
+
+    Alinhamento COM GAPS e' obrigatorio aqui. Comparacao posicao a posicao
+    (sem gaps) e' ERRADA para este problema: um unico indel desloca o frame e
+    tudo depois passa a divergir, derrubando a identidade de 100% para ~87% e
+    transformando um casamento verdadeiro em falso alarme de troca de amostra.
+    Caso real: a D1/D2 minoritaria de SF072 media 87,25% sem gaps e 100,00%
+    com gaps (556 alinhados, 0 mismatch, 2 gaps).
+    """
+    n, m = len(a), len(b)
+    prev = [gap * j for j in range(m + 1)]
+    ptr = []
+    for i in range(1, n + 1):
+        cur = [gap * i] + [0] * m
+        row = [0] * (m + 1)
+        for j in range(1, m + 1):
+            d = prev[j - 1] + (match if a[i - 1] == b[j - 1] else mis)
+            u = prev[j] + gap
+            l = cur[j - 1] + gap
+            best = max(d, u, l)
+            cur[j] = best
+            row[j] = 0 if best == d else (1 if best == u else 2)
+        ptr.append(row)
+        prev = cur
+    i, j, mt, mm, gp = n, m, 0, 0, 0
+    while i > 0 and j > 0:
+        pa = ptr[i - 1][j]
+        if pa == 0:
+            if a[i - 1] == b[j - 1]:
+                mt += 1
+            else:
+                mm += 1
+            i -= 1
+            j -= 1
+        elif pa == 1:
+            gp += 1
+            i -= 1
+        else:
+            gp += 1
+            j -= 1
+    gp += i + j
+    aln = mt + mm
+    return (100.0 * mt / aln if aln else 0.0), aln, mm, gp
+
+
+def melhor_janela(query, genoma, k=31, margem=40):
+    """Localiza por k-mer e alinha COM GAPS na janela candidata.
+
+    A semeadura por k-mer evita varrer 13 Mb; o alinhamento global roda apenas
+    na janela candidata (algumas centenas de bases), o que e' barato.
+    A janela leva uma margem para acomodar indels nas extremidades.
+    """
     seeds = {}
     for i in range(0, len(query) - k + 1, max(1, k // 2)):
         seeds.setdefault(query[i:i + k], []).append(i)
@@ -55,14 +106,14 @@ def melhor_janela(query, genoma, k=31):
                 ini = i - off
                 if 0 <= ini <= len(genoma) - len(query):
                     candidatos.add(ini)
-    melhor = (0.0, -1, len(query))
+    melhor = (0.0, -1, len(query), 0)
     for ini in candidatos:
-        janela = genoma[ini:ini + len(query)]
-        mm = sum(1 for a, b in zip(query, janela) if a != b)
-        ident = 100.0 * (len(query) - mm) / len(query)
+        lo = max(0, ini - margem)
+        hi = min(len(genoma), ini + len(query) + margem)
+        ident, aln, mm, gp = _nw_identidade(query, genoma[lo:hi])
         if ident > melhor[0]:
-            melhor = (ident, ini, mm)
-    return melhor
+            melhor = (ident, ini, mm, gp)
+    return melhor[0], melhor[1], melhor[2]
 
 
 def main():

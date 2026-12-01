@@ -12,8 +12,8 @@
 |---|---|---|---|
 | **SF104** | Metschnikowiaceae | **o mesmo** | válido |
 | **SF118** | Wickerhamomycetaceae | **o mesmo** | válido |
-| **SF072** | cf. *Papiliotrema* | **o organismo do SF118** | inválido |
-| **SF109** | cf. *Colacogloea* | ***Ogataea* sp.** | inválido |
+| **SF072** | cf. *Papiliotrema* | **SF090** (outro isolado, não SF118) | mistura |
+| **SF109** | cf. *Colacogloea* | ***Ogataea cecidiorum*** | troca de tubo |
 
 Os dois basidiomicetos pretendidos estão ausentes dos dados. Ambos foram
 substituídos por ascomicetos.
@@ -111,6 +111,76 @@ com espécies **já descritas** — não é espécie nova.
 > confiável aqui, e indica Pichiaceae.
 
 ---
+
+## 3.5 Cruzamento com o banco do laboratório (01/12/2026)
+
+O laboratório cruzou os barcodes extraídos contra seu banco próprio (313 D1/D2
+ativas, 8 ITS). O resultado **corrige três conclusões** desta análise e resolve
+duas pendências.
+
+### Correção 1: o minoritário de SF072 é EXATAMENTE o organismo pretendido
+
+Reportado aqui como "87,25% de identidade — pode ser o *Papiliotrema*
+pretendido, ou um terceiro organismo relacionado". **Errado.** Contra o banco a
+identidade é **100,00%**, em 556 bases alinhadas, zero mismatches.
+
+Causa do erro: `verify_sample_identity.py` comparava posição a posição, **sem
+gaps**. Há 2 indels entre as sequências, e um desloca o frame desde o início,
+fazendo tudo depois divergir — 87,25% em vez de 100%. Confirmado por
+alinhamento global independente. **Corrigido**: a função agora alinha com gaps
+na janela candidata.
+
+A consequência era grave: o script podia reportar casamento verdadeiro como
+falha e marcar amostra correta como trocada.
+
+Conclusão revista: **o basidiomiceto pretendido está presente na cultura de
+SF072**, a ~7% da abundância (cobertura 3,3× contra 43×), e é recuperável.
+
+### Correção 2: o dominante de SF072 é SF090, não SF118
+
+Reportado aqui como "é o mesmo organismo do SF118". A D1/D2 é **idêntica** em
+SF118 e SF090 (e 99,65% em SF119), então o marcador não distingue os três.
+
+Resolvido por alinhamento genoma-inteiro (minimap2 asm5) de SF072 contra SF118:
+
+```
+11.760.885 bases alinhadas | identidade 99,9758% | 4.895 diferenças (0,0416%)
+```
+
+Os QV das duas montagens (44,6 e 45,2) prediriam ~0,007% de divergência por
+erro de montagem. O observado é **seis vezes maior** — divergência de linhagem,
+não de erro. **SF118 está descartado como fonte.** Com SF119 excluído pela
+D1/D2, **SF090 é o candidato restante**.
+
+### Correção 3: SF109 é troca de tubo, não sobrecrescimento
+
+Esta análise argumentou que a causa provável era sobrecrescimento por
+contaminante de crescimento rápido, "e não troca de tubos". O contexto de
+bancada inverte isso para SF109:
+
+- o dominante é *Ogataea cecidiorum*, 100% idêntico a **17 isolados** do banco
+- SF109 está cercado de *O. cecidiorum* na **mesma corrida** (2025-10-22):
+  SF105, SF107, SF108, SF110, SF114, SF115
+- não há **nenhum** vestígio de *Colacogloea* nos dados
+
+Vizinhos imediatos de placa sendo exatamente a espécie encontrada é evidência
+mais forte que meu raciocínio por abundância. **Suspeitos: SF107, SF108, SF110.**
+
+Isso também fecha uma pendência do laboratório: a ITS de SF109 havia dado
+*Ogataea* contra uma D1/D2 de *Colacogloea*, atribuído a viés dos primers
+ITS1/ITS4. O genoma mostra que a ITS estava certa — o rótulo da cultura é que
+está errado.
+
+### Os dois casos têm causas DIFERENTES
+
+| | SF072 | SF109 |
+|---|---|---|
+| Organismo pretendido presente? | **sim, a ~7%** | não, nenhum vestígio |
+| Dominante | outro isolado do próprio projeto (SF090) | isolado vizinho de placa |
+| Leitura | **mistura / contaminação cruzada** | **troca de tubo** |
+| Recuperável dos dados? | não, mas recuperável da cultura | não |
+
+Tratar os dois como o mesmo problema foi um erro desta análise.
 
 ## 4. Causa mais provável
 
