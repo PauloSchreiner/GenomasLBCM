@@ -193,7 +193,7 @@ containers:
   # o amplicon de referencia, e um alinhador global comum fragmenta a
   # referencia ao longo da query - o que inflou o span e produziu 30% de
   # identidade onde o valor real e' 99,45%.
-  emboss: "docker://quay.io/biocontainers/emboss:6.6.0--h1b4e1cd_8"
+  emboss: "docker://quay.io/biocontainers/emboss:6.6.0--h0f19ade_14"
   # --- caracterizacao ---
   tidk: "docker://quay.io/biocontainers/tidk:0.3.3--hef77e2b_0"
   fastani: "docker://quay.io/biocontainers/fastani:1.34--hb66fcc3_7"

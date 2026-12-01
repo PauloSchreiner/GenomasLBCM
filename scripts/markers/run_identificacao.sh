@@ -32,7 +32,7 @@ export APPTAINER_CACHEDIR="$PWD/data/containers"
 unset APPTAINER_UNSQUASH
 
 C_BLAST="docker://quay.io/biocontainers/blast:2.16.0--h66d330f_4"
-C_EMBOSS="docker://quay.io/biocontainers/emboss:6.6.0--h1b4e1cd_8"
+C_EMBOSS="docker://quay.io/biocontainers/emboss:6.6.0--h0f19ade_14"
 C_MAFFT="docker://quay.io/biocontainers/mafft:7.525--h031d066_1"
 C_CLIPKIT="docker://quay.io/biocontainers/clipkit:2.7.0--pyhdfd78af_0"
 C_IQTREE="docker://quay.io/biocontainers/iqtree:3.1.4--h8471819_0"
@@ -75,7 +75,8 @@ for MK in $MK_NUC; do
         --marcador "$MK" --amostra "$ROTULO" \
         --out "$OUT/${ROTULO}_${MK}.fa" --report "$OUT/${ROTULO}_${MK}.report.txt" \
         --threads 4 > /dev/null || falhou "extracao de $MK"
-    echo "  $MK: $(grep -c '' < <(grep -v '>' "$OUT/${ROTULO}_${MK}.fa")) linhas"
+    printf "  %-6s %6d nt extraidos\n" "$MK" \
+        "$(grep -v '>' "$OUT/${ROTULO}_${MK}.fa" | tr -d '\n' | wc -c)"
 done
 if [ "$MITO" != none ]; then
     python3 scripts/markers/extract_by_homology.py \
