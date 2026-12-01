@@ -84,7 +84,12 @@ clades: {}
 annotation:
   # Banco do Augustus EXTRAIDO da imagem para local gravavel: o funannotate
   # escreve ali ao treinar especie nova, e o config da imagem e' read-only.
-  augustus_config: "data/dbs/augustus_config"
+  # O nome final do diretorio PRECISA ser 'config': o funannotate so atribui
+  # AUGUSTUS_BASE quando basename(AUGUSTUS_CONFIG_PATH) == "config"
+  # (predict.py linha 250). Com outro nome a variavel fica indefinida e o
+  # treinamento do Augustus estoura com UnboundLocalError - depois de ~1,5 h
+  # de trabalho ja feito.
+  augustus_config: "data/dbs/augustus/config"
   funannotate_db: "data/dbs/funannotate"
   # mascaramento: 'tantan' (default do funannotate, rapido) atende genoma de
   # levedura, que tem pouca repeticao. 'repeatmodeler' e' melhor e muito mais

@@ -28,7 +28,8 @@ export APPTAINER_UNSQUASH=1
 command -v apptainer >/dev/null || { echo "[ERRO] apptainer fora do PATH"; exit 1; }
 
 FUNDB="$PWD/data/dbs/funannotate"
-AUGCFG="$PWD/data/dbs/augustus_config"
+# nome final PRECISA ser 'config' (ver comentario em config.yaml)
+AUGCFG="$PWD/data/dbs/augustus/config"
 IMG=$(python3 -c "import yaml;print(yaml.safe_load(open('config.yaml'))['containers']['funannotate'])")
 
 echo "[INFO] imagem    : $IMG"
@@ -39,6 +40,7 @@ mkdir -p "$FUNDB"
 # config do Augustus precisa ser gravavel -> extrai da imagem se faltar
 if [ ! -d "$AUGCFG/species" ]; then
     echo "[INFO] extraindo config do Augustus da imagem"
+    mkdir -p "$(dirname "$AUGCFG")"
     nice -n 19 apptainer exec --bind "$PWD:$PWD" "$IMG" \
         cp -r /usr/local/config "$AUGCFG" || exit 1
 fi
