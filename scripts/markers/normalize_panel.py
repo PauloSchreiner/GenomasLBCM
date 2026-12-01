@@ -24,6 +24,9 @@ import sys
 MARCADORES = ["LSU", "ITS", "SSU", "TEF1", "mtSSU"]
 RE_BRACKET = re.compile(r"^\[[A-Za-z]+\]\s+")
 RE_NOMINVAL = re.compile(r"\s*\(nom\.\s*inval\.\)\s*$")
+# Epiteto especifico: minusculas, podendo ter hifen (ex. populi-albae).
+# Exclui por construcao "sp.", "cf.", "aff." e codigos de cepa.
+RE_EPITETO = re.compile(r"[a-z][a-z-]+")
 
 
 def ler_fasta(caminho):
@@ -41,12 +44,28 @@ def ler_fasta(caminho):
 
 
 def canonizar(especie, genero):
-    """'[Candida] sonorensis' e 'Ogataea sonorensis' -> 'Ogataea sonorensis'."""
+    """'[Candida] sonorensis' e 'Ogataea sonorensis' -> 'Ogataea sonorensis'.
+
+    Devolve (nome, veio_de_sinonimo) ou (None, _) se nao for binomio valido.
+
+    O teste de binomio tem de vir DEPOIS de remover o colchete e ANTES de
+    reconstruir o nome. Rejeitar so pelo token final deixava passar
+    '[Candida] sp. MYf128', que virava 'Ogataea MYf128' - um codigo de cepa
+    disfarcado de especie. Entraram cinco desses no painel antes da correcao.
+    """
     nome = RE_NOMINVAL.sub("", especie).strip()
-    if RE_BRACKET.match(nome):
-        epiteto = nome.split()[-1]
-        return f"{genero} {epiteto}", True       # True = veio de sinonimo
-    return nome, False
+    de_sinonimo = bool(RE_BRACKET.match(nome))
+    if de_sinonimo:
+        # Remover '[Candida] ' deixa SO o epiteto - nao sobra genero para
+        # descartar. Tratar os dois casos igual rejeitava 'Ogataea boidinii',
+        # 'ortonii', 'ovalis' e outras tres que no GenBank existem apenas sob
+        # o nome antigo.
+        tokens = RE_BRACKET.sub("", nome).split()
+    else:
+        tokens = nome.split()[1:]
+    if not tokens or not RE_EPITETO.fullmatch(tokens[0]):
+        return None, de_sinonimo
+    return f"{genero} {tokens[0]}", de_sinonimo
 
 
 def rotulo(especie, acesso, classe):
@@ -80,7 +99,7 @@ def main():
             if r["marcador"] != mk:
                 continue
             sp, de_sinonimo = canonizar(r["especie"], args.genero)
-            if sp.split()[-1] in ("sp.", "cf.", "aff.") or len(sp.split()) < 2:
+            if sp is None:
                 continue
             s = seqs.get(r["acesso"])
             if not s:

@@ -1,8 +1,4 @@
 marcador	especie	rotulo	acesso	classe	tamanho	de_sinonimo
-LSU	Ogataea MYf128	Ogataea_MYf128__KX079903.1__o	KX079903.1	naotipo	705	sim
-LSU	Ogataea MYf155	Ogataea_MYf155__KX079901.1__o	KX079901.1	naotipo	662	sim
-LSU	Ogataea MYf157	Ogataea_MYf157__KX079899.1__o	KX079899.1	naotipo	681	sim
-LSU	Ogataea UFMG-CM-Y2956	Ogataea_UFMG_CM_Y2956__MG599257.1__o	MG599257.1	naotipo	525	sim
 LSU	Ogataea allantospora	Ogataea_allantospora__KY104390.1__T	KY104390.1	tipo	742	nao
 LSU	Ogataea angusta	Ogataea_angusta__KY108669.1__T	KY108669.1	tipo	903	nao
 LSU	Ogataea arabinofermentans	Ogataea_arabinofermentans__NG_055150.1__T	NG_055150.1	tipo	3233	nao
@@ -61,10 +57,6 @@ LSU	Ogataea uvarum	Ogataea_uvarum__KY971684.1__o	KY971684.1	naotipo	1317	nao
 LSU	Ogataea wickerhamii	Ogataea_wickerhamii__NG_055137.1__T	NG_055137.1	tipo	3230	nao
 LSU	Ogataea xyloterini	Ogataea_xyloterini__FJ381696.1__T	FJ381696.1	tipo	732	nao
 LSU	Ogataea zsoltii	Ogataea_zsoltii__EU011628.1__T	EU011628.1	tipo	3188	nao
-ITS	Ogataea MYf128	Ogataea_MYf128__KX079903.1__o	KX079903.1	naotipo	705	sim
-ITS	Ogataea MYf155	Ogataea_MYf155__KX079901.1__o	KX079901.1	naotipo	662	sim
-ITS	Ogataea MYf157	Ogataea_MYf157__KX079899.1__o	KX079899.1	naotipo	681	sim
-ITS	Ogataea UFMG-CM-Y2956	Ogataea_UFMG_CM_Y2956__MG599257.1__o	MG599257.1	naotipo	525	sim
 ITS	Ogataea allantospora	Ogataea_allantospora__KY104390.1__T	KY104390.1	tipo	742	nao
 ITS	Ogataea angusta	Ogataea_angusta__KY104391.1__T	KY104391.1	tipo	708	nao
 ITS	Ogataea arabinofermentans	Ogataea_arabinofermentans__KY101943.1__T	KY101943.1	tipo	674	sim
@@ -124,8 +116,6 @@ ITS	Ogataea uvarum	Ogataea_uvarum__KY971684.1__o	KY971684.1	naotipo	1317	nao
 ITS	Ogataea wickerhamii	Ogataea_wickerhamii__KY104449.1__T	KY104449.1	tipo	856	nao
 ITS	Ogataea xyloterini	Ogataea_xyloterini__FJ381696.1__T	FJ381696.1	tipo	732	nao
 ITS	Ogataea zsoltii	Ogataea_zsoltii__AB440285.1__T	AB440285.1	tipo	722	nao
-SSU	Ogataea MYf128	Ogataea_MYf128__KX079903.1__o	KX079903.1	naotipo	705	sim
-SSU	Ogataea MYf157	Ogataea_MYf157__KX079899.1__o	KX079899.1	naotipo	681	sim
 SSU	Ogataea allantospora	Ogataea_allantospora__KY104390.1__T	KY104390.1	tipo	742	nao
 SSU	Ogataea angusta	Ogataea_angusta__NG_063356.1__T	NG_063356.1	tipo	1716	nao
 SSU	Ogataea arabinofermentans	Ogataea_arabinofermentans__NG_063338.1__T	NG_063338.1	tipo	1722	nao
