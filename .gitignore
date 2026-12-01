@@ -28,6 +28,11 @@ data/phylogenomics/*/
 !data/barcodes/
 !data/barcodes/*.fa
 
+# EXCEÇÃO: entregas/ guarda sequências curadas e pequenas que foram enviadas a
+# colaboradores. São registro do que foi comunicado — versionar.
+!entregas/
+!entregas/**
+
 # ==============================================================================
 # Estado de runtime (efêmero — não versionar)
 # ==============================================================================
