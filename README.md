@@ -313,6 +313,44 @@ de misturar formatos incompatíveis.
 
 ---
 
+## Verificação de identidade de amostra
+
+A pipeline confere se a montagem contém a D1/D2 obtida por Sanger para aquele
+isolado (`verify_sample_identity`, nos alvos `all` e `assemble`). Sem isso,
+nada liga a atribuição taxonômica — feita sobre o marcador — ao genoma.
+
+**Essa etapa já pagou por si.** Na entrega CT185-013 ela detectou que dois dos
+quatro isolados não eram o organismo barcodeado: um era duplicata de outra
+amostra (Jaccard de 31-meros 80,9%, ou seja o mesmo organismo) e o outro era
+uma *Ogataea* sp. já descrita. Os dois basidiomicetos pretendidos estavam
+ausentes dos dados — provável sobrecrescimento por ascomiceto de crescimento
+rápido em cultura não-pura. Registro completo em
+[`provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md`](provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md).
+
+Uma troca de amostra ou sobrecrescimento **não produz erro algum** na análise:
+a montagem sai boa, o BUSCO pode até sair alto contra a linhagem errada, e a
+espécie errada seria publicada. O custo da verificação é de segundos.
+
+Cadastre as sequências em [`data/barcodes/sanger_d1d2.fa`](data/barcodes/sanger_d1d2.fa),
+com o cabeçalho igual ao nome da amostra. Amostra sem Sanger cadastrada passa
+com aviso de "sem verificação" — ausência de dado não é falha.
+
+### Como ler um BUSCO baixo
+
+BUSCO baixo com montagem boa (contiguidade razoável, tamanho compatível com a
+estimativa de k-meros) aponta para **linhagem errada ou organismo errado**, não
+para montagem ruim. O teste decisivo é rodar o BUSCO contra a linhagem do clado
+oposto: no diagnóstico acima, 11% contra basidiomiceto virou 99% contra
+ascomiceto.
+
+### Como ler a contaminação do Kraken2
+
+O relatório do Kraken2 conta **contigs**, não pares de base, e por isso
+superestima contaminante fragmentado em contigs pequenos. No SF118, 51% dos
+contigs eram *Staphylococcus* mas apenas **10,17% das bases**. Para decidir
+filtragem antes de submeter, pese por base — a coluna 4 da saída do Kraken2 é o
+tamanho do contig, e a coluna 3 é o **taxid numérico**, não o nome do táxon.
+
 ## Reprodutibilidade
 
 Três mecanismos, em camadas:

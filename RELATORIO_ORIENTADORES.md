@@ -34,6 +34,56 @@ Dois isolados são ascomicetos (SF104, SF118) e dois são basidiomicetos
 (SF072, SF109), em linhagens bastante distantes entre si. Os dois últimos têm
 atribuição ainda provisória, indicada pelo "cf.".
 
+## 2b. Achado crítico: dois dos quatro isolados não correspondem ao material pretendido
+
+Esta é a informação mais importante deste relatório.
+
+A análise verificou se cada montagem contém a sequência D1/D2 que o laboratório
+havia obtido por Sanger para aquele isolado — o marcador sobre o qual toda a
+atribuição taxonômica do projeto foi feita. Resultado:
+
+| Isolado | Atribuição por Sanger | Organismo sequenciado | Situação |
+|---|---|---|---|
+| **SF104** | Metschnikowiaceae | **o mesmo** (100% idêntico) | **válido** |
+| **SF118** | Wickerhamomycetaceae | **o mesmo** (100% idêntico) | **válido** |
+| SF072 | cf. *Papiliotrema* | o mesmo organismo do SF118 | inválido |
+| SF109 | cf. *Colacogloea* | *Ogataea* sp., espécie já descrita | inválido |
+
+**Os dois basidiomicetos pretendidos estão ausentes dos dados.** Ambos foram
+substituídos por leveduras ascomicetas.
+
+### Causa mais provável
+
+Sobrecrescimento por contaminante de crescimento rápido, e não troca de tubos.
+*Papiliotrema* e *Colacogloea* são leveduras basidiomicetas de crescimento
+notoriamente lento; os dois substitutos são ascomicetos de crescimento rápido,
+um deles uma *Ogataea* metilotrófica, perfil clássico de contaminante de
+laboratório. Numa cultura não inteiramente pura, o ascomiceto domina a biomassa
+até a extração de DNA. A hipótese explica os dois casos simultaneamente.
+
+### Por que isso foi detectado, e não passou
+
+A verificação de identidade de amostra foi incorporada à análise justamente
+porque uma troca ou sobrecrescimento **não produz erro algum**: as montagens dos
+dois isolados problemáticos saíram de alta qualidade — 99% de completude gênica
+quando avaliadas contra o grupo taxonômico correto. Sem essa checagem, duas
+espécies erradas teriam seguido para descrição formal.
+
+Três linhas independentes de evidência convergem: a sequência marcadora não
+corresponde; a completude gênica é catastrófica contra o grupo esperado e
+excelente contra o oposto; e a comparação genoma-inteiro mostra que SF072 e
+SF118 são o mesmo organismo.
+
+### Consequência
+
+O material disponível para descrição de espécie reduz-se de quatro para **dois**
+genomas. A recuperação de SF072 e SF109 depende de trabalho de bancada —
+re-estriar as culturas originais e caracterizar colônias individuais — e não de
+reprocessamento dos dados, que não pode recuperar um organismo que não foi
+sequenciado.
+
+O registro técnico completo acompanha o código.
+
 ## 3. Qualidade dos dados recebidos
 
 O sequenciamento foi entregue e **verificado**. Todos os oito arquivos conferem
@@ -104,16 +154,32 @@ tamanho real, porque exclui a fração repetitiva que o modelo não consegue
 descrever. Os valores acima devem ser lidos como limite inferior, e a comparação
 com o tamanho da montagem servirá para verificar isso.
 
-### Montagem — em andamento
+### Montagem — concluída
 
-Com o tamanho medido, a profundidade de sequenciamento foi reduzida de 173–217×
-para cerca de 100×, que é o patamar padrão para montagem com leituras curtas.
-Isso corta o tempo de processamento praticamente pela metade sem perda de
-qualidade — relevante porque o recurso computacional é a restrição de prazo.
+As quatro montagens foram realizadas. Com o tamanho do genoma medido por
+k-meros, a profundidade de sequenciamento foi reduzida de 173–217× para cerca
+de 100×, patamar padrão para leituras curtas — o que praticamente dividiu pela
+metade o tempo de processamento sem perda de qualidade.
 
-A montagem do primeiro isolado (SF104) está em execução, deliberadamente antes
-dos demais: permite inspecionar o resultado completo e detectar um parâmetro
-inadequado após uma montagem, e não após quatro.
+Resultados dos **dois isolados válidos**:
+
+| | SF104 | SF118 |
+|---|---|---|
+| Tamanho da montagem | 13,2 Mb | 12,2 Mb |
+| Fragmentos (contigs) | **33** | 419 |
+| N50 | **1,33 Mb** | 286 kb |
+| Completude gênica (BUSCO) | **99,3%** | **98,9%** |
+| Acurácia por base (QV) | 55,8 | 44,6 |
+| Contaminação bacteriana | 0,01% | 10,2% |
+
+O **SF104 é um resultado notável**: 33 fragmentos com N50 de 1,33 Mb a partir de
+leituras curtas aproxima-se de escala cromossômica, e a montagem está
+essencialmente livre de contaminação. O SF118 tem qualidade gênica equivalente,
+porém mais fragmentado e com contaminação bacteriana que precisa ser removida
+antes da submissão a bancos públicos.
+
+Ambos foram confirmados como homozigotos, conforme previsto pela análise de
+k-meros, o que dispensou uma etapa corretiva.
 
 ## 6. Achados relevantes até aqui
 
