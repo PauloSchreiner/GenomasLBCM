@@ -29,6 +29,14 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 MARCADORES = {
     "LSU": {
         "termos": '("large subunit ribosomal RNA"[Title] OR 28S[Title] OR 26S[Title])',
+        # Exclusao obrigatoria: registros de rDNA citam VARIOS marcadores no
+        # titulo ("18S parcial; ITS1 e 5.8S completos; ITS2 parcial; 28S
+        # parcial"), e a busca por titulo os trazia como se fossem LSU. Eram
+        # 17 das 58 entradas, com identidade de 77-82% contra 97-99,7% das LSU
+        # de verdade - divergencia de marcador errado, nao de taxonomia.
+        # Nao se perde especie: quem so tem registro de ITS segue no painel de
+        # ITS, onde pertence, e entra como gap na supermatriz.
+        "nao_termos": '"internal transcribed spacer"[Title]',
         "slen": (250, 4000),
         "descricao": "LSU 26S/28S rRNA (contem o dominio D1/D2)",
     },
@@ -39,6 +47,11 @@ MARCADORES = {
     },
     "SSU": {
         "termos": '("small subunit ribosomal RNA"[Title] OR 18S[Title])',
+        # Mesmo problema da LSU, e mais grave: um registro de ITS carrega
+        # apenas o flanco parcial do 18S. Eram 15 das 53. Foi assim que
+        # Ogataea cecidiorum ganhou um ramo de comprimento 0,555 na arvore,
+        # quando todos os demais ficam entre 0,003 e 0,07.
+        "nao_termos": '"internal transcribed spacer"[Title]',
         "slen": (400, 2500),
         "descricao": "SSU 18S rRNA nuclear",
     },
@@ -154,6 +167,8 @@ def main():
         cfg = MARCADORES[nome]
         lo, hi = cfg["slen"]
         base = f'"{args.genero}"[Organism] AND {cfg["termos"]} AND {lo}:{hi}[SLEN]'
+        if cfg.get("nao_termos"):
+            base += f' NOT {cfg["nao_termos"]}'
 
         for classe, extra in (("tipo", " AND sequence_from_type[filter]"), ("naotipo", "")):
             uids = buscar(base + extra)

@@ -1,16 +1,16 @@
 marcador	classe	especie	acesso	tamanho	titulo
-LSU	tipo	Ogataea allantospora	KY104390.1	742	Ogataea allantospora culture CBS:10576 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea allantospora	KY108668.1	612	Ogataea allantospora culture CBS:10576 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea angusta	KY108669.1	903	Ogataea angusta culture CBS:7073 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea arabinofermentans	NG_055150.1	3233	Ogataea arabinofermentans NRRL YB-2248 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea cecidiorum	KY108670.1	906	Ogataea cecidiorum culture CBS:11522 large subunit ribosomal RNA gene, partial sequence
-LSU	tipo	Ogataea chonburiensis	FJ914924.1	722	Ogataea chonburiensis strain ATCC MYA-4462 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea chonburiensis	NG_042511.1	591	Ogataea chonburiensis ATCC MYA-4462 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea chumphonensis	NG_060803.1	906	Ogataea chumphonensis CBS 12096 28S rRNA gene, partial sequence; from TYPE material
 LSU	tipo	Ogataea corticis	AB440284.1	722	Ogataea corticis genes for 18S rRNA, ITS1, 5.8S rRNA, ITS2, 26S rRNA, partial and complete sequence
-LSU	tipo	Ogataea deakii	KC252610.1	697	Ogataea sp. NCAIM Y.01896 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea deakii	NG_060259.1	566	Ogataea deakii NCAIM Y.01896 28S rRNA gene, partial sequence; from TYPE material
 LSU	tipo	Ogataea degrootiae	NG_068257.1	835	Ogataea degrootiae CBS 15033 28S rRNA gene, partial sequence; from TYPE material
 LSU	tipo	Ogataea dorogensis	NG_055143.1	3234	Ogataea dorogensis NRRL Y-27599 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea falcaomoraisii	KY108672.1	797	Ogataea falcaomoraisii culture CBS:9814 large subunit ribosomal RNA gene, partial sequence
-LSU	tipo	Ogataea ganodermae	KY104396.1	752	Ogataea ganodermae culture CBS:10646 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea ganodermae	KY108673.1	655	Ogataea ganodermae culture CBS:10646 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea ganodermatis	AB440281.1	722	Ogataea ganodermae genes for 18S rRNA, ITS1, 5.8S rRNA, ITS2, 26S rRNA, partial and complete sequence
 LSU	tipo	Ogataea glucozyma	NG_055145.1	3229	Ogataea glucozyma NRRL YB-2185 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea haglerorum	NG_058451.1	584	Ogataea haglerorum CBS 14645 28S rRNA gene, partial sequence; from TYPE material
@@ -18,18 +18,18 @@ LSU	tipo	Ogataea henricii	NG_055144.1	3234	Ogataea henricii NRRL YB-2194 28S rRN
 LSU	tipo	Ogataea histrianica	HE799677.2	1255	Ogataea sp. ZIM 2463 genomic DNA containing ITS1, 5.8S rRNA gene, ITS2 and 28S rRNA gene, strain ZIM 2463, isolate OS1/1
 LSU	tipo	Ogataea kodamae	NG_055140.1	3227	Ogataea kodamae NRRL Y-17234 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea kolombanensis	KY108677.1	859	Ogataea kolombanensis culture CBS:12778 large subunit ribosomal RNA gene, partial sequence
-LSU	tipo	Ogataea krabiensis	FJ196784.1	734	Candida krabiensis strain ATCC MYA-4469 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea krabiensis	NG_042472.1	587	Ogataea krabiensis ATCC MYA-4469 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea maris	NG_055138.1	3237	Ogataea maris NRRL Y-6696 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea methanolica	NG_055152.1	3235	Ogataea methanolica NRRL Y-7685 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea minuta	NG_055141.1	3211	Ogataea minuta NRRL Y-411 28S rRNA, partial sequence; from TYPE material
-LSU	tipo	Ogataea nakhonphanomensis	FJ914925.1	715	Ogataea nakhonphanomensis strain ATCC MYA-4463 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea nakhonphanomensis	NG_042512.1	592	Ogataea nakhonphanomensis ATCC MYA-4463 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea nemodendra	NG_055146.1	3191	Ogataea nemodendra NRRL Y-7779 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea neopini	AB440280.1	722	Ogataea neopini genes for 18S rRNA, ITS1, 5.8S rRNA, ITS2, 26S rRNA, partial and complete sequence
 LSU	tipo	Ogataea nitratoaversa	KY108686.1	875	Ogataea nitratoaversa culture CBS:10796 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea nonfermentans	NG_055142.1	3232	Ogataea nonfermentans NRRL YB-2203 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea ortonii	NG_060821.1	607	Ogataea ortonii CBS 8843 28S rRNA gene, partial sequence; from TYPE material
-LSU	tipo	Ogataea paradorogensis	KY104414.1	1028	Ogataea paradorogensis culture CBS:10978 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-LSU	tipo	Ogataea paraovalis	KY213805.1	751	Ogataea paraovalis strain NYNU 167106 internal transcribed spacer 1, 5.8S ribosomal RNA gene, internal transcribed spacer 2, and 28S ribosomal RNA gene, region
+LSU	tipo	Ogataea paradorogensis	KY108688.1	647	Ogataea paradorogensis culture CBS:10978 large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea paraovalis	NG_079508.1	568	Ogataea paraovalis NYNU 167106 28S rRNA gene, partial sequence; from TYPE material
 LSU	tipo	Ogataea parapolymorpha	KY108689.1	869	Ogataea parapolymorpha culture CBS:12304 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea philodendri	EU011617.1	3230	Ogataea philodendri strain NRRL Y-7210 26S ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea phyllophila	KY108694.1	859	Ogataea phyllophila culture CBS:12095 large subunit ribosomal RNA gene, partial sequence
@@ -42,39 +42,34 @@ LSU	tipo	Ogataea polymorpha	GU397333.1	3265	Ogataea polymorpha strain NRRL Y-544
 LSU	tipo	Ogataea populi-albae	KY108712.1	611	Ogataea populi-albae culture CBS:11363 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea rishiriensis	NG_055089.1	565	Ogataea rishiriensis NBRC 105027 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea salicorniae	NG_243650.1	3218	Ogataea salicorniae NRRL Y-12834 28S rRNA gene, partial sequence; from TYPE material
-LSU	tipo	Ogataea saltuana	JF430477.1	704	Ogataea saltuana strain NCAIM Y.01833 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
-LSU	tipo	Ogataea siamensis	FJ914926.1	725	Ogataea siamensis strain ATCC MYA-4464 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
-LSU	tipo	Ogataea sithepensis	FJ196785.1	766	Candida sithepensis strain ATCC MYA-4470 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea saltuana	NG_055162.1	566	Ogataea saltuana NCAIM Y.01833 28S rRNA, partial sequence; from TYPE material
+LSU	tipo	Ogataea siamensis	NG_042513.1	591	Ogataea siamensis ATCC MYA-4464 28S rRNA, partial sequence; from TYPE material
+LSU	tipo	Ogataea sithepensis	NG_042473.1	587	Ogataea sithepensis ATCC MYA-4470 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea sonorensis	NG_055148.1	3210	Ogataea sonorensis NRRL Y-7800 28S rRNA, partial sequence; from TYPE material
-LSU	tipo	Ogataea thermomethanolica	KY104445.1	732	Ogataea thermomethanolica (nom. inval.) culture CBS:10098 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea thermomethanolica	KY108717.1	650	Ogataea thermomethanolica (nom. inval.) culture CBS:10098 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	Ogataea trehaloabstinens	NG_055139.1	3226	Ogataea trehaloabstinens NRRL Y-27595 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea trehalophila	NG_055151.1	3237	Ogataea trehalophila NRRL Y-6781 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea wickerhamii	NG_055137.1	3230	Ogataea wickerhamii NRRL YB-4943 28S rRNA, partial sequence; from TYPE material
-LSU	tipo	Ogataea xyloterini	FJ381696.1	732	Candida xyloterini strain ATCC 62898 18S small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	Ogataea xyloterini	NG_042476.1	588	Ogataea xyloterini ATCC 62898 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	Ogataea zsoltii	EU011628.1	3188	Ogataea zsoltii strain NRRL Y-27601 26S ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] arabinofermentans	KY106302.1	907	[Candida] arabinofermentans culture CBS:8468 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] boidinii	NG_055130.1	3258	[Candida] boidinii NRRL Y-2332 28S rRNA, partial sequence; from TYPE material
 LSU	tipo	[Candida] chumphonensis	KY106397.1	906	[Candida] chumphonensis culture CBS:12096 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] krabiensis	KY106540.1	518	[Candida] krabiensis culture CBS:10097 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] maris	KY106557.1	886	[Candida] maris culture CBS:5151 large subunit ribosomal RNA gene, partial sequence
-LSU	tipo	[Candida] mattraensis (nom. inval.)	KY102198.1	884	[Candida] mattraensis (nom. inval.) culture CBS:12097 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	[Candida] mattraensis (nom. inval.)	KY106565.1	863	[Candida] mattraensis (nom. inval.) culture CBS:12097 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] nemodendra	KY106597.1	801	[Candida] nemodendra culture CBS:6280 large subunit ribosomal RNA gene, partial sequence
-LSU	tipo	[Candida] ortonii	KY102275.1	757	[Candida] ortonii culture CBS:8843 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	[Candida] ortonii	KY106637.1	607	[Candida] ortonii culture CBS:8843 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] ovalis	KY106642.1	786	[Candida] ovalis culture CBS:7298 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] piceae	KY106691.1	462	[Candida] piceae culture CBS:8701 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] pini	KY106694.1	698	[Candida] pini culture CBS:970 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] rishiriensis	KY106727.1	903	[Candida] rishiriensis culture CBS:11662 large subunit ribosomal RNA gene, partial sequence
-LSU	tipo	[Candida] sithepensis	KY102397.1	781	[Candida] sithepensis culture CBS:10096 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
+LSU	tipo	[Candida] sithepensis	KY106759.1	651	[Candida] sithepensis culture CBS:10096 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] sonorensis	KY106770.1	645	[Candida] sonorensis culture CBS:6792 large subunit ribosomal RNA gene, partial sequence
 LSU	tipo	[Candida] xyloterini	KY106891.1	898	[Candida] xyloterini culture CBS:11547 large subunit ribosomal RNA gene, partial sequence
-LSU	naotipo	Ogataea mangiferae	KF585022.1	1275	Ogataea mangiferae strain UFMG-CMY-253 internal transcribed spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
 LSU	naotipo	Ogataea mattraensis	AB604653.1	566	Candida mattranensis gene for 26S rRNA, partial sequence, strain: LN 17
 LSU	naotipo	Ogataea ovalis	EU011634.1	3230	Ogataea ovalis strain NRRL Y-17662 26S ribosomal RNA gene, partial sequence
-LSU	naotipo	Ogataea uvarum	KY971684.1	1317	Ogataea uvarum clone 130 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-LSU	naotipo	[Candida] sp. MYf128	KX079903.1	705	[Candida] sp. MYf128 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
-LSU	naotipo	[Candida] sp. MYf155	KX079901.1	662	[Candida] sp. MYf155 internal transcribed spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
-LSU	naotipo	[Candida] sp. MYf157	KX079899.1	681	[Candida] sp. MYf157 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
-LSU	naotipo	[Candida] sp. UFMG-CM-Y2956	MG599257.1	525	[Candida] sp. UFMG-CM-Y2956 internal transcribed spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
+LSU	naotipo	[Candida] sp. UFMG-CM-Y2956	MG599248.1	482	[Candida] sp. UFMG-CM-Y2956 large subunit ribosomal RNA gene, partial sequence
 ITS	tipo	Ogataea allantospora	KY104390.1	742	Ogataea allantospora culture CBS:10576 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
 ITS	tipo	Ogataea angusta	KY104391.1	708	Ogataea angusta culture CBS:7073 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
 ITS	tipo	Ogataea cecidiorum	KY104392.1	717	Ogataea cecidiorum culture CBS:11522 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
@@ -148,23 +143,19 @@ ITS	naotipo	[Candida] sp. MYf128	KX079903.1	705	[Candida] sp. MYf128 18S ribosom
 ITS	naotipo	[Candida] sp. MYf155	KX079901.1	662	[Candida] sp. MYf155 internal transcribed spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
 ITS	naotipo	[Candida] sp. MYf157	KX079899.1	681	[Candida] sp. MYf157 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
 ITS	naotipo	[Candida] sp. UFMG-CM-Y2956	MG599257.1	525	[Candida] sp. UFMG-CM-Y2956 internal transcribed spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	Ogataea allantospora	KY104390.1	742	Ogataea allantospora culture CBS:10576 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea angusta	NG_063356.1	1716	Ogataea angusta NRRL Y-2214 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea arabinofermentans	NG_063338.1	1722	Ogataea arabinofermentans NRRL YB-2248 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	Ogataea cecidiorum	KY104392.1	717	Ogataea cecidiorum culture CBS:11522 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
 SSU	tipo	Ogataea chonburiensis	NG_064932.1	1711	Ogataea chonburiensis ATCC MYA-4462 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea corticis	AB440284.1	722	Ogataea corticis genes for 18S rRNA, ITS1, 5.8S rRNA, ITS2, 26S rRNA, partial and complete sequence
 SSU	tipo	Ogataea deakii	NG_064949.1	1645	Ogataea deakii NCAIM Y.01896 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea dorogensis	NG_063332.1	1721	Ogataea dorogensis NRRL Y-27599 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea falcaomoraisii	NG_063088.1	1739	Ogataea falcaomoraisii CBS 9814 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	Ogataea ganodermae	KY104396.1	752	Ogataea ganodermae culture CBS:10646 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea ganodermatis	AB440281.1	722	Ogataea ganodermae genes for 18S rRNA, ITS1, 5.8S rRNA, ITS2, 26S rRNA, partial and complete sequence
 SSU	tipo	Ogataea glucozyma	NG_063334.1	1709	Ogataea glucozyma NRRL YB-2185 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea henricii	NG_063333.1	1709	Ogataea henricii NRRL YB-2194 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea histrianica	NG_064951.1	1644	Ogataea histrianica ZIM 2463 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea kodamae	NG_063329.1	1723	Ogataea kodamae NRRL Y-17234 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea kolombanensis	NG_064950.1	1645	Ogataea kolombanensis ZIM 2322 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	Ogataea krabiensis	FJ196784.1	734	Candida krabiensis strain ATCC MYA-4469 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea maris	NG_063495.1	1760	Ogataea maris JCM 9853 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea methanolica	AB018181.2	1780	Ogataea methanolica gene for 18S rRNA, partial sequence
 SSU	tipo	Ogataea minuta	NG_063330.1	1723	Ogataea minuta NRRL Y-411 18S rRNA gene, partial sequence; from TYPE material
@@ -174,8 +165,6 @@ SSU	tipo	Ogataea neopini	AB440280.1	722	Ogataea neopini genes for 18S rRNA, ITS1
 SSU	tipo	Ogataea nitratoaversa	NG_064935.1	1708	Ogataea nitratoaversa NCAIM Y.01837 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea nonfermentans	NG_063331.1	1723	Ogataea nonfermentans NRRL YB-2203 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea ovalis	NG_063502.1	1758	Ogataea ovalis JCM 9444 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	Ogataea paradorogensis	KY104414.1	1028	Ogataea paradorogensis culture CBS:10978 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	Ogataea parapolymorpha	KY104415.1	735	Ogataea parapolymorpha culture CBS:12304 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea philodendri	NG_065554.1	1704	Ogataea philodendri NRRL Y-7210 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea piceae	NG_063337.1	1721	Ogataea piceae NRRL YB-2107 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea pignaliae	NG_063503.1	1760	Ogataea pignaliae JCM 9836 18S rRNA gene, partial sequence; from TYPE material
@@ -183,36 +172,19 @@ SSU	tipo	Ogataea pilisensis	NG_063336.1	1722	Ogataea pilisensis NRRL Y-27598 18S
 SSU	tipo	Ogataea pini	EU011703.1	1721	Ogataea pini strain NRRL Y-11528 18S ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea pinus	NG_063496.1	1759	Ogataea pinus JCM 9826 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea polymorpha	NG_064931.1	1711	Ogataea polymorpha ATCC 34438 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	Ogataea populi-albae	KY104440.1	839	Ogataea populi-albae culture CBS:11363 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
 SSU	tipo	Ogataea salicorniae	NG_063109.1	1787	Ogataea salicorniae CBS 8071 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	Ogataea saltuana	JF430477.1	704	Ogataea saltuana strain NCAIM Y.01833 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea siamensis	NG_063086.1	1739	Ogataea siamensis CBS 10095 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	Ogataea sithepensis	FJ196785.1	766	Candida sithepensis strain ATCC MYA-4470 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 26S ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea sonorensis	AB054542.1	1758	Ogataea sonorensis gene for 18S rRNA, partial sequence
-SSU	tipo	Ogataea thermomethanolica	KY104445.1	732	Ogataea thermomethanolica (nom. inval.) culture CBS:10098 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
 SSU	tipo	Ogataea trehaloabstinens	NG_063328.1	1724	Ogataea trehaloabstinens NRRL Y-27595 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea trehalophila	NG_063339.1	1724	Ogataea trehalophila NRRL Y-6781 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea wickerhamii	NG_063327.1	1713	Ogataea wickerhamii NRRL YB-4943 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea xyloterini	NG_064929.1	1711	Ogataea xyloterini ATCC 62898 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	Ogataea zsoltii	NG_063335.1	1724	Ogataea zsoltii NRRL Y-27601 18S rRNA gene, partial sequence; from TYPE material
 SSU	tipo	[Candida] boidinii	NG_063501.1	1747	[Candida] boidinii JCM 9604 18S rRNA gene, partial sequence; from TYPE material
-SSU	tipo	[Candida] chumphonensis	KY102032.1	856	[Candida] chumphonensis culture CBS:12096 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	[Candida] krabiensis	KY102173.1	796	[Candida] krabiensis culture CBS:10097 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
-SSU	tipo	[Candida] maris	KY102191.1	778	[Candida] maris culture CBS:5151 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	[Candida] mattraensis (nom. inval.)	KY102198.1	884	[Candida] mattraensis (nom. inval.) culture CBS:12097 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	[Candida] nemodendra	KY102228.1	691	[Candida] nemodendra culture CBS:6280 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
-SSU	tipo	[Candida] ortonii	KY102275.1	757	[Candida] ortonii culture CBS:8843 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	[Candida] ovalis	KY102280.1	868	[Candida] ovalis culture CBS:7298 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
-SSU	tipo	[Candida] piceae	KY102332.1	717	[Candida] piceae culture CBS:8701 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
-SSU	tipo	[Candida] pini	KY102335.1	834	[Candida] pini culture CBS:970 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
-SSU	tipo	[Candida] rishiriensis	KY102366.1	805	[Candida] rishiriensis culture CBS:11662 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	[Candida] sithepensis	KY102397.1	781	[Candida] sithepensis culture CBS:10096 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	tipo	[Candida] sonorensis	KY102404.1	875	[Candida] sonorensis culture CBS:6792 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
-SSU	tipo	[Candida] xyloterini	KY102521.1	732	[Candida] xyloterini culture CBS:11547 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	naotipo	Ogataea uvarum	KY971684.1	1317	Ogataea uvarum clone 130 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and large subunit ribosomal RNA gene, partial sequence
-SSU	naotipo	[Candida] arabinofermentans	KY101941.1	860	[Candida] arabinofermentans culture CBS:8469 small subunit ribosomal RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S ribosomal RNA gene, complete sequence; and internal transcribed spacer 2, partial sequence
-SSU	naotipo	[Candida] sp. MYf128	KX079903.1	705	[Candida] sp. MYf128 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
-SSU	naotipo	[Candida] sp. MYf157	KX079899.1	681	[Candida] sp. MYf157 18S ribosomal RNA gene, partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2, complete sequence; and 28S ribosomal RNA gene, partial sequence
+SSU	naotipo	Ogataea allantospora	OW987334.1	705	Ogataea allantospora genomic DNA sequence contains 18S rRNA gene, ITS1, 5.8S rRNA gene, ITS2, 28S rRNA gene
+SSU	naotipo	Ogataea cecidiorum	FN429983.1	1668	Ogataea cecidiorum partial 18S rRNA gene, strain KBP 3846
+SSU	naotipo	Ogataea parapolymorpha	XR_001314121.1	1792	Ogataea parapolymorpha DL-1 18S ribosomal RNA (HPODL_05381), rRNA
+SSU	naotipo	Ogataea thermomethanolica	FJ914913.1	1711	Ogataea thermomethanolica strain ATCC MYA-4465 18S ribosomal RNA gene, complete sequence
 TEF1	tipo	Ogataea angusta	EU014730.1	927	Ogataea angusta strain NRRL Y-2214 translation elongation factor 1-alpha gene, partial cds
 TEF1	tipo	Ogataea arabinofermentans	EU014745.1	933	Ogataea arabinofermentans strain NRRL YB-2248 translation elongation factor 1-alpha gene, partial cds
 TEF1	tipo	Ogataea cecidiorum	MH463236.1	467	Ogataea cecidiorum translation elongation factor 1-alpha (tef1) gene, partial cds

@@ -138,8 +138,32 @@ done
 # Alinhamentos vao para subdiretorio proprio: o IQ-TREE em modo multi-arquivo
 # tenta ler TUDO no diretorio, inclusive o .snakemake_timestamp, e aborta.
 echo "=============== 3. ALINHAMENTO + TRIMAGEM"
+# O painel entra FILTRADO pelo guarda de conteudo da etapa 2. A busca por
+# titulo no GenBank nao e' confiavel para rDNA - registros citam varios
+# marcadores - e a exclusao textual em fetch_type_markers.py e' a primeira
+# barreira, nao a unica. Uma referencia que nao alinha como bloco contiguo
+# (span_suspeito) nao e' daquele marcador, e no alinhamento ela viraria ramo
+# longo artificial: foi assim que Ogataea cecidiorum apareceu com ramo de
+# 0,555 contra 0,003-0,07 dos demais.
 for MK in $MARCADORES; do
-    cat "$PAINEL/${MK}.painel.fa" > "$ALN/${MK}.in.fa"
+    python3 - "$PAINEL/${MK}.painel.fa" "$OUT/identidade_${MK}.tsv" \
+             > "$ALN/${MK}.in.fa" <<'PYFILTRO' || falhou "filtro do painel de $MK"
+import csv, sys
+painel, tsv = sys.argv[1], sys.argv[2]
+excluir = {r["acesso"] for r in csv.DictReader(open(tsv), delimiter="\t")
+           if r["span_suspeito"] == "sim"}
+manter, n = True, 0
+for linha in open(painel):
+    if linha.startswith(">"):
+        rot = linha[1:].split()[0]
+        acesso = rot.split("__")[1] if "__" in rot else rot
+        manter = acesso not in excluir
+        n += manter
+    if manter:
+        sys.stdout.write(linha)
+print(f"  {n} referencias no alinhamento ({len(excluir)} excluidas pelo guarda)",
+      file=sys.stderr)
+PYFILTRO
     sed "s/^>.*/>${ROTULO}/" "$OUT/${ROTULO}_${MK}.fa" >> "$ALN/${MK}.in.fa"
     mafft --auto --quiet --thread 4 "$ALN/${MK}.in.fa" > "$ALN/${MK}.aln.fa" \
         2>> "$LOGS/mafft.log" || falhou "mafft de $MK (ver $LOGS/mafft.log)"
