@@ -31,6 +31,7 @@ BUSCO_OUTPUTS = [
 include: "rules/assembly.smk"
 include: "rules/annotation.smk"
 include: "rules/phylogenomics.smk"
+include: "rules/characterization.smk"
 
 
 ### RULES ###
@@ -101,6 +102,15 @@ rule phylogenomics:
 # barcodes taxonomicos (ITS + D1/D2) - requer montagem
 # Barato e independente da filogenomica; costuma ser o primeiro resultado util
 # para confirmar a posicao taxonomica de um isolado.
+# caracterizacao pos-montagem: telomeros, mitogenoma e ANI
+# Barata, independente da anotacao, e da' resultado publicavel cedo.
+rule caracterizacao:
+    input:
+        expand("results/qc_reports/telomeros/{sample}_telomeros.txt", sample=SAMPLES),
+        expand("results/qc_reports/ani/{sample}_ani.txt", sample=SAMPLES),
+        expand("results/05_mitogenoma/{sample}", sample=SAMPLES)
+
+
 rule barcodes:
     input:
         expand("results/qc_reports/barcodes/{sample}/{sample}_barcodes.txt",

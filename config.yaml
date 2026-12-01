@@ -117,6 +117,30 @@ annotation:
       augustus_seed: "saccharomyces_cerevisiae_S288C"
       genetic_code: 1
 
+# ==============================================================================
+# Caracterizacao pos-montagem: barata, independente da anotacao, e da' resultado
+# publicavel cedo.
+# ==============================================================================
+characterization:
+  telomero:
+    # janela terminal inspecionada e copias minimas do motivo para contar como
+    # telomero. Com N50 de 1,33 Mb no SF104, saber quais contigs sao
+    # cromossomo completo muda a descricao da montagem no paper.
+    janela: 1000
+    min_copias: 3
+    kmer_min: 5
+    kmer_max: 12
+  mitogenoma:
+    tipo: "fungus_mt"
+  ani:
+    # ANI genoma-inteiro contra congeneres. Nao se aplica ao SF109: nao existe
+    # NENHUM genoma de Colacogloea publicado (verificado: 0 montagens), o que
+    # faz dele o primeiro do genero - mas impede a comparacao.
+    n_refs: 5
+    por_amostra:
+      SF104: "Metschnikowia"
+      SF118: "Wickerhamomyces"
+
 # most up-to-date biocontainers versions obtained at https://quay.io/search
 containers:
   fastp: "docker://quay.io/biocontainers/fastp:1.3.6--h43da1c4_0"
@@ -141,6 +165,10 @@ containers:
   # ASTER traz o astral (ASTRAL-IV) como binario unico, em vez do jar do ASTRAL-III
   aster: "docker://quay.io/biocontainers/aster:1.3--h9f5acd7_1"
   barrnap: "docker://quay.io/biocontainers/barrnap:1.10.6--pl5321hdfd78af_0"
+  # --- caracterizacao ---
+  tidk: "docker://quay.io/biocontainers/tidk:0.3.3--hef77e2b_0"
+  fastani: "docker://quay.io/biocontainers/fastani:1.34--hb66fcc3_7"
+  getorganelle: "docker://quay.io/biocontainers/getorganelle:1.7.7.1--pyhdfd78af_0"
   # --- anotacao (Fase 3) ---
   # funannotate 1.8.9 e' a tag mais recente disponivel em biocontainers; o
   # upstream esta mais adiante. Escolha deliberada: versao fixada e
