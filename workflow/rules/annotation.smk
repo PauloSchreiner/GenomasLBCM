@@ -45,9 +45,20 @@ def annot_cfg(sample, key):
 # funannotate escreve ali ao treinar especie nova.
 FUN_ENV = """
         export FUNANNOTATE_DB="$PWD/{fundb}"
+        # Copia GRAVAVEL do config do Augustus: o funannotate escreve ali ao
+        # treinar especie nova, e o config da imagem e' somente-leitura.
         export AUGUSTUS_CONFIG_PATH="$PWD/{augcfg}"
+        # O container NAO exporta estas variaveis, e o funannotate aborta sem
+        # elas ("$EVM_HOME environmental variable not found"). Descobertas por
+        # glob em vez de caminho fixo, para nao quebrar se a versao do
+        # container mudar. PASAHOME e TRINITYHOME so sao usadas com RNA-seq,
+        # mas defini-las e' inofensivo e evita abortos futuros.
+        export EVM_HOME=$(ls -d /usr/local/opt/evidencemodeler-* 2>/dev/null | head -1)
+        export PASAHOME=$(ls -d /usr/local/opt/pasa-* 2>/dev/null | head -1)
+        export TRINITYHOME=$(ls -d /usr/local/opt/trinity-* 2>/dev/null | head -1)
         export TMPDIR="$PWD/results/03_annotation/tmp"
         mkdir -p "$TMPDIR"
+        echo "[INFO] EVM_HOME=$EVM_HOME"
 """.format(fundb=config["annotation"]["funannotate_db"],
            augcfg=config["annotation"]["augustus_config"])
 
