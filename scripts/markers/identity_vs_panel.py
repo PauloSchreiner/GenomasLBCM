@@ -202,14 +202,14 @@ def main():
         print(f"\r  {args.marcador}: {i}/{len(painel)}", end="", file=sys.stderr)
     print("", file=sys.stderr)
 
-    # Invalidos vao para o fim, nunca removidos: um marcador que nao casa com
-    # a referencia e' informacao, e some-lo escondido daria a impressao de que
+    # Linhas com cobertura parcial vao para o fim, NUNCA sao removidas:
+    # cobertura baixa e' informacao, e sumir com ela daria a impressao de que
     # a especie nao foi testada.
-    linhas.sort(key=lambda l: (l["valido"] != "sim", -float(l["pid_sem_gap"])))
-    n_inv = sum(1 for l in linhas if l["valido"] != "sim")
-    if n_inv:
-        print(f"  {n_inv} de {len(linhas)} com cobertura < {args.min_cob_ref}% "
-              f"da referencia -> marcadas valido=nao", file=sys.stderr)
+    linhas.sort(key=lambda l: (l["cobertura_ok"] != "sim", -float(l["pid_sem_gap"])))
+    n_parcial = sum(1 for l in linhas if l["cobertura_ok"] != "sim")
+    if n_parcial:
+        print(f"  {n_parcial} de {len(linhas)} com cobertura relativa < "
+              f"{args.min_cob_relativa}% -> cobertura_ok=nao", file=sys.stderr)
     with open(args.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, delimiter="\t", fieldnames=list(linhas[0]))
         w.writeheader()
