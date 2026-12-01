@@ -28,6 +28,21 @@ Reporta DUAS identidades, porque elas divergem muito quando ha indel:
 Nenhum dos dois e' "o" numero: um indel de 80 nt no ITS e' informacao
 taxonomica real, e esconde-lo no denominador seria enganoso. A tabela mostra os
 dois lado a lado mais a contagem de gaps.
+
+A coluna ``cobertura_ok`` compara a cobertura obtida da referencia com a
+MAXIMA POSSIVEL dadas as duas extensoes (uma referencia de 1.323 nt nao pode
+ser coberta mais de 52% por um ITS de 683 nt). Ela NAO e' um veredito de
+validade, e sim um aviso de que a comparacao usou menos da referencia do que
+poderia. As duas causas se distinguem pelo padrao:
+
+  * **deficit em TODAS as referencias de um marcador** -> o marcador esta
+    incompleto no genoma. Foi o caso do TEF1 aqui: ele cai na borda do
+    contig NODE_19 e perde ~340 nt, logo so as referencias curtas sao
+    cobertas integralmente.
+  * **deficit em referencias ISOLADAS** -> aquele acesso nao e' do marcador
+    do painel. Acontece porque registros de rDNA citam varios marcadores no
+    titulo ('18S parcial; ITS1 e 5.8S completos; ITS2 parcial') e a busca por
+    titulo os coloca em mais de um painel.
 """
 import argparse
 import csv
@@ -137,9 +152,9 @@ def main():
     ap.add_argument("--marcador", required=True)
     ap.add_argument("--out", required=True, help="TSV de saida")
     ap.add_argument("--aligner", choices=["needle", "mafft"], default="needle")
-    ap.add_argument("--min-cob-ref", type=float, default=80.0,
-                    help="cobertura minima da referencia para a comparacao "
-                         "contar como valida, em %% (default: 80)")
+    ap.add_argument("--min-cob-relativa", type=float, default=80.0,
+                    help="cobertura relativa minima da referencia, em %% do que "
+                         "o tamanho das sequencias permite (default: 80)")
     ap.add_argument("--gapopen", type=float, default=10.0)
     ap.add_argument("--gapextend", type=float, default=0.5)
     ap.add_argument("--mafft-args", default="--auto --quiet")
@@ -161,6 +176,13 @@ def main():
         m = comparar(q_aln, r_aln, len(r_seq))
         if m is None:
             continue
+        # A referencia nunca pode ser coberta alem do que o tamanho da query
+        # permite: uma referencia de 1.323 nt contra um ITS de 683 nt chega no
+        # maximo a 52%. Comparar cob_ref com um limiar fixo trataria esse caso
+        # como erro, quando e' so aritmetica. O que interessa e' a cobertura
+        # RELATIVA ao maximo possivel.
+        cob_max = 100.0 * min(1.0, len(q_seq) / len(r_seq))
+        cob_rel = 100.0 * m["cob_ref"] / cob_max if cob_max else 0.0
         especie, acesso, classe = (r_nome.split("__") + ["", ""])[:3]
         linhas.append({
             "marcador": args.marcador,
@@ -173,13 +195,9 @@ def main():
             "ref_nt": len(r_seq),
             "cob_ref": f"{m['cob_ref']:.1f}",
             "span_suspeito": m["span_suspeito"],
-            # Checagem de MARCADOR, nao de qualidade. Registros de rDNA do
-            # GenBank citam varios marcadores no titulo ('18S parcial; ITS1 e
-            # 5.8S completos; ITS2 parcial'), logo a busca por titulo coloca o
-            # mesmo acesso em mais de um painel. Contra uma regiao recortada no
-            # limite do marcador, a referencia errada cobre pouco - e a
-            # cobertura separa o que o titulo nao separa.
-            "valido": "sim" if m["cob_ref"] >= args.min_cob_ref else "nao",
+            "cob_max": f"{cob_max:.1f}",
+            "cob_relativa": f"{cob_rel:.1f}",
+            "cobertura_ok": "sim" if cob_rel >= args.min_cob_relativa else "nao",
         })
         print(f"\r  {args.marcador}: {i}/{len(painel)}", end="", file=sys.stderr)
     print("", file=sys.stderr)

@@ -153,6 +153,22 @@ def main():
                f"melhor hit     : {melhor['qseqid']} {melhor['pident']:.2f}% "
                f"em {melhor['length']} nt (E={melhor['evalue']:.1e})", ""]
 
+    # Borda de contig: se o intervalo toca a ponta, o marcador pode estar
+    # cortado pela montagem e nao pela biologia. Isso aconteceu com o TEF1
+    # deste projeto - cai no inicio do NODE_19 e perde ~340 nt, o que fez
+    # todas as referencias longas parecerem mal cobertas.
+    if ini <= 1 or fim >= len(contig_seq):
+        qual = []
+        if ini <= 1:
+            qual.append("inicio")
+        if fim >= len(contig_seq):
+            qual.append("fim")
+        linhas += [f"AVISO: o intervalo toca o {' e o '.join(qual)} do contig "
+                   f"(contig tem {len(contig_seq)} nt).",
+                   "       O marcador pode estar TRUNCADO pela montagem. Conferir se",
+                   "       as referencias longas ficam mal cobertas - se todas ficarem,",
+                   "       e' truncamento, nao marcador errado.", ""]
+
     # Cobertura do HSP vs tamanho da referencia: deficit grande em gene
     # codificante e' sinal de intron, nao de marcador faltando.
     ref_len = melhor["qlen"]
