@@ -153,6 +153,7 @@ rule funannotate_predict:
             --busco_seed_species {params.seed} \\
             --busco_db {params.busco_db} \\
             --organism fungus \\
+            --EVM_HOME "$EVM_HOME" \\
             --cpus {threads}
         test -d {output.outdir}/predict_results
         echo "[OK] arquivos gerados:"
