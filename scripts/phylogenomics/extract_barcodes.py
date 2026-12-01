@@ -8,6 +8,12 @@ Saida:
               nova de levedura.
   - its.fa  : regiao entre o fim da SSU (18S) e o inicio da LSU, ou seja
               ITS1 + 5.8S + ITS2.
+  - ssu.fa / lsu.fa : opcionais, as subunidades COMPLETAS como preditas.
+              Servem para comparacao contra painel de material-tipo, onde o
+              recorte precisa ser limitado ao marcador: regioes que se
+              sobrepoem fazem uma referencia de ITS casar com alta cobertura
+              dentro de uma suposta "regiao SSU", e o valor resultante parece
+              valido sem ser.
   - report  : o que foi achado, em que contig, com que tamanho.
 
 IMPORTANTE: o corte da D1/D2 e' POSICIONAL (primeiros N nt da LSU), nao
@@ -177,6 +183,8 @@ def main():
     ap.add_argument("--out-d1d2", required=True)
     ap.add_argument("--out-its", required=True)
     ap.add_argument("--report", required=True)
+    ap.add_argument("--out-ssu", help="FASTA da SSU (18S) completa, opcional")
+    ap.add_argument("--out-lsu", help="FASTA da LSU (26S/28S) completa, opcional")
     ap.add_argument("--d1d2-length", type=int, default=600,
                     help="nt da extremidade 5' da LSU a extrair (default: 600)")
     args = ap.parse_args()
@@ -226,6 +234,29 @@ def main():
             fh.write(f">{args.sample}_ITS len={len(its)}nt\n")
             for i in range(0, len(its), 70):
                 fh.write(its[i:i + 70] + "\n")
+
+    # ---- subunidades completas (opcionais) ---------------------------------
+    for feat, destino, nome in ((ssu, args.out_ssu, "SSU"), (lsu, args.out_lsu, "LSU")):
+        if not destino:
+            continue
+        if feat is None:
+            lines.append(f"{nome:6s}: NAO EXTRAIDO - nenhuma predicao do barrnap.")
+            open(destino, "w").close()
+            continue
+        try:
+            sub = slice_feature(seqs, feat)
+        except (KeyError, ValueError) as e:
+            lines.append(f"{nome:6s}: NAO EXTRAIDO - {e}")
+            open(destino, "w").close()
+            continue
+        with open(destino, "w") as fh:
+            fh.write(f">{args.sample}_{nome} source={feat['contig']}:"
+                     f"{feat['start']}-{feat['end']}({feat['strand']}) "
+                     f"len={len(sub)}nt\n")
+            for i in range(0, len(sub), 70):
+                fh.write(sub[i:i + 70] + "\n")
+        lines.append(f"{nome:6s}: {len(sub)} nt em {feat['contig']} "
+                     f"fita {feat['strand']}")
 
     lines += ["", "Proximo passo: BLAST contra o NCBI nt, ou contra a base do",
               "CBS/Westerdijk, para confirmar a posicao taxonomica.", "=" * 46]

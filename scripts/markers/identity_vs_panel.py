@@ -137,6 +137,9 @@ def main():
     ap.add_argument("--marcador", required=True)
     ap.add_argument("--out", required=True, help="TSV de saida")
     ap.add_argument("--aligner", choices=["needle", "mafft"], default="needle")
+    ap.add_argument("--min-cob-ref", type=float, default=80.0,
+                    help="cobertura minima da referencia para a comparacao "
+                         "contar como valida, em %% (default: 80)")
     ap.add_argument("--gapopen", type=float, default=10.0)
     ap.add_argument("--gapextend", type=float, default=0.5)
     ap.add_argument("--mafft-args", default="--auto --quiet")
@@ -170,11 +173,25 @@ def main():
             "ref_nt": len(r_seq),
             "cob_ref": f"{m['cob_ref']:.1f}",
             "span_suspeito": m["span_suspeito"],
+            # Checagem de MARCADOR, nao de qualidade. Registros de rDNA do
+            # GenBank citam varios marcadores no titulo ('18S parcial; ITS1 e
+            # 5.8S completos; ITS2 parcial'), logo a busca por titulo coloca o
+            # mesmo acesso em mais de um painel. Contra uma regiao recortada no
+            # limite do marcador, a referencia errada cobre pouco - e a
+            # cobertura separa o que o titulo nao separa.
+            "valido": "sim" if m["cob_ref"] >= args.min_cob_ref else "nao",
         })
         print(f"\r  {args.marcador}: {i}/{len(painel)}", end="", file=sys.stderr)
     print("", file=sys.stderr)
 
-    linhas.sort(key=lambda l: -float(l["pid_sem_gap"]))
+    # Invalidos vao para o fim, nunca removidos: um marcador que nao casa com
+    # a referencia e' informacao, e some-lo escondido daria a impressao de que
+    # a especie nao foi testada.
+    linhas.sort(key=lambda l: (l["valido"] != "sim", -float(l["pid_sem_gap"])))
+    n_inv = sum(1 for l in linhas if l["valido"] != "sim")
+    if n_inv:
+        print(f"  {n_inv} de {len(linhas)} com cobertura < {args.min_cob_ref}% "
+              f"da referencia -> marcadas valido=nao", file=sys.stderr)
     with open(args.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, delimiter="\t", fieldnames=list(linhas[0]))
         w.writeheader()

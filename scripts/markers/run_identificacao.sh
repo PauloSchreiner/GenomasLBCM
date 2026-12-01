@@ -36,6 +36,7 @@ C_EMBOSS="docker://quay.io/biocontainers/emboss:6.6.0--h0f19ade_14"
 C_MAFFT="docker://quay.io/biocontainers/mafft:7.525--h031d066_1"
 C_CLIPKIT="docker://quay.io/biocontainers/clipkit:2.7.0--pyhdfd78af_0"
 C_IQTREE="docker://quay.io/biocontainers/iqtree:3.1.4--h8471819_0"
+C_BARRNAP="docker://quay.io/biocontainers/barrnap:1.10.6--pl5321hdfd78af_0"
 
 WRAP="$PWD/.wrappers"; rm -rf "$WRAP"; mkdir -p "$WRAP"
 mkwrap() {   # mkwrap <container> <binario>...
@@ -51,7 +52,20 @@ mkwrap "$C_EMBOSS"  needle
 mkwrap "$C_MAFFT"   mafft
 mkwrap "$C_CLIPKIT" clipkit
 mkwrap "$C_IQTREE"  iqtree3
+mkwrap "$C_BARRNAP" barrnap
 export PATH="$WRAP:$HOME/miniforge3/envs/genomas/bin:$PATH"
+
+LOGS="$PWD/results/logs/06_marcadores"; mkdir -p "$LOGS"
+
+# Pre-baixa as imagens ANTES de qualquer etapa. Sem isso, o primeiro uso de
+# cada container embute um pull dentro da etapa, e um pull que falha vira
+# "ferramenta X falhou" - foi exatamente o que aconteceu com o ClipKIT.
+echo "=============== 0. CONTAINERS"
+for img in "$C_BLAST" "$C_EMBOSS" "$C_MAFFT" "$C_CLIPKIT" "$C_IQTREE" "$C_BARRNAP"; do
+    apptainer exec "$img" true >> "$LOGS/pull.log" 2>&1 \
+        || { echo "[ERRO] nao foi possivel obter $img (ver $LOGS/pull.log)"; exit 1; }
+    echo "  ok $(echo "$img" | sed "s|.*/||")"
+done
 
 PAINEL=data/marcadores_tipo/painel_norm
 NUC="results/02_assembly/${AMOSTRA}/final_assembly.fasta"
@@ -64,20 +78,39 @@ MK_NUC="LSU ITS SSU TEF1"
 
 falhou() { echo "[ERRO] $*" >&2; exit 1; }
 
-# -- 1. extracao por homologia -------------------------------------------------
+# -- 1. extracao dos marcadores ------------------------------------------------
+# DUAS vias, de proposito:
+#
+#   rRNA (SSU, ITS, LSU) -> coordenadas do barrnap. O recorte fica no limite
+#   biologico do marcador. Com recorte por homologia as regioes se sobrepunham
+#   (a "SSU" extraida continha o ITS inteiro), e uma referencia de ITS casava
+#   com 98% de cobertura dentro da suposta regiao SSU - numero errado com cara
+#   de certo, que foi como Ogataea cecidiorum apareceu com o mesmo valor em
+#   dois marcadores.
+#
+#   TEF1 e SSU mitocondrial -> homologia, por falta de alternativa: o TEF1 e'
+#   codificante e o barrnap 1.10.6 nao tem reino mitocondrial.
+#
 # Remove resultado anterior antes de gerar: senao uma etapa que falha deixa o
 # arquivo velho no lugar e ele passa por novo. Isso ja aconteceu neste projeto.
 echo "=============== 1. EXTRACAO"
 rm -f "$OUT"/${ROTULO}_*.fa "$OUT"/identidade_*.tsv
-for MK in $MK_NUC; do
-    python3 scripts/markers/extract_by_homology.py \
-        --painel "$PAINEL/${MK}.painel.fa" --genoma "$NUC" \
-        --marcador "$MK" --amostra "$ROTULO" \
-        --out "$OUT/${ROTULO}_${MK}.fa" --report "$OUT/${ROTULO}_${MK}.report.txt" \
-        --threads 4 > /dev/null || falhou "extracao de $MK"
-    printf "  %-6s %6d nt extraidos\n" "$MK" \
-        "$(grep -v '>' "$OUT/${ROTULO}_${MK}.fa" | tr -d '\n' | wc -c)"
-done
+
+barrnap --kingdom fun --threads 4 "$NUC" > "$OUT/rrna.gff" 2> "$LOGS/barrnap.log" \
+    || falhou "barrnap (ver $LOGS/barrnap.log)"
+python3 scripts/phylogenomics/extract_barcodes.py \
+    --assembly "$NUC" --gff "$OUT/rrna.gff" --sample "$ROTULO" \
+    --out-d1d2 "$OUT/${ROTULO}_D1D2.fa" --out-its "$OUT/${ROTULO}_ITS.fa" \
+    --out-ssu "$OUT/${ROTULO}_SSU.fa" --out-lsu "$OUT/${ROTULO}_LSU.fa" \
+    --report "$OUT/${ROTULO}_rrna.report.txt" > /dev/null \
+    || falhou "extracao do rRNA"
+
+python3 scripts/markers/extract_by_homology.py \
+    --painel "$PAINEL/TEF1.painel.fa" --genoma "$NUC" \
+    --marcador TEF1 --amostra "$ROTULO" \
+    --out "$OUT/${ROTULO}_TEF1.fa" --report "$OUT/${ROTULO}_TEF1.report.txt" \
+    --threads 4 > /dev/null || falhou "extracao do TEF1"
+
 if [ "$MITO" != none ]; then
     python3 scripts/markers/extract_by_homology.py \
         --painel "$PAINEL/mtSSU.painel.fa" --genoma "$MITO" \
@@ -85,6 +118,12 @@ if [ "$MITO" != none ]; then
         --out "$OUT/${ROTULO}_mtSSU.fa" --report "$OUT/${ROTULO}_mtSSU.report.txt" \
         --threads 4 > /dev/null || falhou "extracao do mtSSU"
 fi
+
+for MK in $MARCADORES; do
+    N=$(grep -v '>' "$OUT/${ROTULO}_${MK}.fa" | tr -d '\n' | wc -c)
+    [ "$N" -gt 100 ] || falhou "$MK extraido com apenas $N nt"
+    printf "  %-6s %6d nt\n" "$MK" "$N"
+done
 
 # -- 2. identidade par-a-par ---------------------------------------------------
 echo "=============== 2. IDENTIDADE (needle, semi-global)"
@@ -103,12 +142,12 @@ for MK in $MARCADORES; do
     cat "$PAINEL/${MK}.painel.fa" > "$ALN/${MK}.in.fa"
     sed "s/^>.*/>${ROTULO}/" "$OUT/${ROTULO}_${MK}.fa" >> "$ALN/${MK}.in.fa"
     mafft --auto --quiet --thread 4 "$ALN/${MK}.in.fa" > "$ALN/${MK}.aln.fa" \
-        || falhou "mafft de $MK"
+        2>> "$LOGS/mafft.log" || falhou "mafft de $MK (ver $LOGS/mafft.log)"
     # smart-gap: escolhe o limiar de gap a partir da distribuicao do proprio
     # alinhamento, em vez de um corte fixo que seria arbitrario entre
     # marcadores de conservacao muito diferente (SSU vs ITS).
     clipkit "$ALN/${MK}.aln.fa" -m smart-gap -o "$ALN/${MK}.trim.fa" \
-        > /dev/null 2>&1 || falhou "clipkit de $MK"
+        >> "$LOGS/clipkit.log" 2>&1 || falhou "clipkit de $MK (ver $LOGS/clipkit.log)"
     printf "  %-6s %5d -> %5d colunas\n" "$MK" \
         "$(awk '/^>/{n++;next}{if(n==1)L+=length($0)}END{print L}' "$ALN/${MK}.aln.fa")" \
         "$(awk '/^>/{n++;next}{if(n==1)L+=length($0)}END{print L}' "$ALN/${MK}.trim.fa")"
