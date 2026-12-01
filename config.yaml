@@ -184,6 +184,10 @@ containers:
   # ASTER traz o astral (ASTRAL-IV) como binario unico, em vez do jar do ASTRAL-III
   aster: "docker://quay.io/biocontainers/aster:1.3--h9f5acd7_1"
   barrnap: "docker://quay.io/biocontainers/barrnap:1.10.6--pl5321hdfd78af_0"
+  # BLAST+ para extracao de marcador por homologia. Necessario porque o
+  # barrnap 1.10.6 so tem os reinos bac/arc/fun - nao prediz rRNA
+  # MITOCONDRIAL - e porque o TEF1 e' gene codificante, fora do escopo dele.
+  blast: "docker://quay.io/biocontainers/blast:2.16.0--h66d330f_4"
   # --- caracterizacao ---
   tidk: "docker://quay.io/biocontainers/tidk:0.3.3--hef77e2b_0"
   fastani: "docker://quay.io/biocontainers/fastani:1.34--hb66fcc3_7"

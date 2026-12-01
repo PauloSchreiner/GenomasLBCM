@@ -28,6 +28,13 @@ data/phylogenomics/*/
 !data/barcodes/
 !data/barcodes/*.fa
 
+# EXCEÇÃO: data/marcadores_tipo/ é o painel multi-lócus de material-tipo baixado
+# do GenBank. São poucos MB de sequência curada, e é a REFERÊNCIA contra a qual
+# a identificação taxonômica foi feita — se mudar, a conclusão muda. Versionar
+# é o que torna a identificação auditável.
+!data/marcadores_tipo/
+!data/marcadores_tipo/**
+
 # EXCEÇÃO: entregas/ guarda sequências curadas e pequenas que foram enviadas a
 # colaboradores. São registro do que foi comunicado — versionar.
 !entregas/
@@ -118,3 +125,13 @@ venv/
 .idea/
 *.swp
 .DS_Store
+# ==============================================================================
+# Re-negações finais
+# ==============================================================================
+# Os padrões `*.fa`/`*.faa`/`*.fasta` acima são genéricos e vencem qualquer
+# exceção declarada ANTES deles — a ordem é o que decide. Toda pasta de
+# sequência curada que deva ser versionada precisa ser re-negada AQUI, no fim.
+# Isso já mordeu duas vezes: entregas/ e data/marcadores_tipo/.
+!entregas/**
+!data/barcodes/*.fa
+!data/marcadores_tipo/**

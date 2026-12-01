@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Normaliza o painel de marcadores: funde sinonimos e limpa cabecalhos.
+
+Dois problemas do dado cru do GenBank que quebram a analise se ignorados:
+
+1) SINONIMIA ANAMORFO/TELEOMORFO. O NCBI mantem taxids separados para
+   ``Ogataea X`` e ``[Candida] X`` - o nome entre colchetes marca um binomio
+   reconhecidamente mal posicionado em *Candida*. Sob "um fungo, um nome" sao o
+   MESMO organismo. Mantidos separados, a mesma especie entra duas vezes no
+   painel e a arvore ganha um ramo falso de divergencia zero.
+
+2) CABECALHO. Um acesso cru (``NR_155585.1``) nao e' legivel em arvore nem em
+   tabela de identidade. O rotulo passa a ser ``Especie__ACESSO__T``, onde ``T``
+   marca material-tipo.
+
+Saida: ``<out>/<marcador>.painel.fa`` + ``<out>/painel_normalizado.tsv``
+"""
+import argparse
+import csv
+import os
+import re
+import sys
+
+MARCADORES = ["LSU", "ITS", "SSU", "TEF1", "mtSSU"]
+RE_BRACKET = re.compile(r"^\[[A-Za-z]+\]\s+")
+RE_NOMINVAL = re.compile(r"\s*\(nom\.\s*inval\.\)\s*$")
+
+
+def ler_fasta(caminho):
+    if not os.path.exists(caminho):
+        return {}
+    seqs, nome = {}, None
+    for linha in open(caminho):
+        linha = linha.rstrip("\n")
+        if linha.startswith(">"):
+            nome = linha[1:].split()[0]
+            seqs[nome] = []
+        elif nome:
+            seqs[nome].append(linha.strip())
+    return {k: "".join(v) for k, v in seqs.items()}
+
+
+def canonizar(especie, genero):
+    """'[Candida] sonorensis' e 'Ogataea sonorensis' -> 'Ogataea sonorensis'."""
+    nome = RE_NOMINVAL.sub("", especie).strip()
+    if RE_BRACKET.match(nome):
+        epiteto = nome.split()[-1]
+        return f"{genero} {epiteto}", True       # True = veio de sinonimo
+    return nome, False
+
+
+def rotulo(especie, acesso, classe):
+    sp = re.sub(r"[^A-Za-z0-9]+", "_", especie).strip("_")
+    return f"{sp}__{acesso}__{'T' if classe == 'tipo' else 'o'}"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--painel", required=True, help="diretorio do fetch_type_markers")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--genero", default="Ogataea")
+    args = ap.parse_args()
+    os.makedirs(args.out, exist_ok=True)
+
+    inventario = list(csv.DictReader(
+        open(os.path.join(args.painel, "painel_marcadores.tsv")), delimiter="\t"))
+
+    linhas = []
+    for mk in MARCADORES:
+        # acesso -> sequencia, juntando as duas classes
+        seqs = {}
+        for classe in ("tipo", "naotipo"):
+            for cab, s in ler_fasta(os.path.join(args.painel, f"{mk}.{classe}.fa")).items():
+                seqs[cab.split()[0]] = s
+
+        # agrupa por especie canonica; escolhe UM registro por especie
+        cands = {}
+        for r in inventario:
+            if r["marcador"] != mk:
+                continue
+            sp, de_sinonimo = canonizar(r["especie"], args.genero)
+            if sp.split()[-1] in ("sp.", "cf.", "aff.") or len(sp.split()) < 2:
+                continue
+            s = seqs.get(r["acesso"])
+            if not s:
+                continue
+            # prioridade: material-tipo > nome atual (nao-sinonimo) > mais longa
+            chave = (r["classe"] == "tipo", not de_sinonimo, len(s))
+            if sp not in cands or chave > cands[sp][0]:
+                cands[sp] = (chave, r, s, de_sinonimo)
+
+        destino = os.path.join(args.out, f"{mk}.painel.fa")
+        with open(destino, "w") as fh:
+            for sp, (_, r, s, de_sinonimo) in sorted(cands.items()):
+                rot = rotulo(sp, r["acesso"], r["classe"])
+                fh.write(f">{rot} {sp} {r['classe']}\n")
+                for i in range(0, len(s), 70):
+                    fh.write(s[i:i + 70] + "\n")
+                linhas.append({"marcador": mk, "especie": sp, "rotulo": rot,
+                               "acesso": r["acesso"], "classe": r["classe"],
+                               "tamanho": len(s),
+                               "de_sinonimo": "sim" if de_sinonimo else "nao"})
+        n_t = sum(1 for l in linhas if l["marcador"] == mk and l["classe"] == "tipo")
+        print(f"{mk:6s} {len(cands):3d} especies ({n_t} de material-tipo) -> {destino}",
+              file=sys.stderr)
+
+    tsv = os.path.join(args.out, "painel_normalizado.tsv")
+    with open(tsv, "w", newline="") as fh:
+        w = csv.DictWriter(fh, delimiter="\t", fieldnames=[
+            "marcador", "especie", "rotulo", "acesso", "classe", "tamanho", "de_sinonimo"])
+        w.writeheader()
+        w.writerows(linhas)
+    print(f"\n{len(linhas)} entradas -> {tsv}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
