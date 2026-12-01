@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Identidade do marcador extraido de um genoma contra cada especie do painel.
 
-Faz um alinhamento PAR A PAR (MAFFT) por referencia, em vez de um alinhamento
-multiplo unico. Razao: a regiao extraida por homologia e' deliberadamente um
-SUPERCONJUNTO do marcador - no rDNA os marcadores sao fisicamente contiguos e
-registros do GenBank atravessam as fronteiras, logo nao existe corte limpo. Num
-alinhamento multiplo essa disparidade de comprimento degrada o posicionamento;
-par a par, o excedente vira apenas gap terminal e e' descartado.
+Faz um alinhamento PAR A PAR SEMI-GLOBAL por referencia (EMBOSS `needle`, com
+pontas livres), em vez de um alinhamento multiplo unico. Razao: a regiao
+extraida por homologia e' deliberadamente um SUPERCONJUNTO do marcador - no
+rDNA os marcadores sao fisicamente contiguos e registros do GenBank atravessam
+as fronteiras, logo nao existe corte limpo.
+
+Por que SEMI-GLOBAL e nao o MAFFT: a referencia e' um amplicon curto dentro de
+uma regiao genomica longa (906 nt dentro de 4.271 nt, no caso do LSU). O MAFFT,
+sendo global e heuristico, espalhou residuos isolados da referencia ao longo da
+query e o trecho sobreposto passou de 906 para 3.004 colunas - a identidade com
+gap caiu a 30% onde o valor real e' 99,45%. O `needle` com pontas livres nao
+penaliza o excedente nas extremidades, e as penalidades de gap internas tornam
+a fragmentacao desvantajosa. O guarda `span_suspeito` detecta a recaida.
 
 Reporta DUAS identidades, porque elas divergem muito quando ha indel:
 
@@ -44,15 +51,36 @@ def ler_fasta(caminho):
     return seqs
 
 
-def alinhar_par(a_nome, a_seq, b_nome, b_seq, mafft_args):
+def alinhar_needle(q_seq, r_seq, gapopen, gapextend):
+    """EMBOSS needle com pontas livres (-endweight N, o padrao)."""
+    with tempfile.TemporaryDirectory() as td:
+        a = os.path.join(td, "a.fa")
+        b = os.path.join(td, "b.fa")
+        out = os.path.join(td, "aln.fa")
+        open(a, "w").write(f">A\n{q_seq}\n")
+        open(b, "w").write(f">B\n{r_seq}\n")
+        res = subprocess.run(
+            ["needle", "-asequence", a, "-bsequence", b,
+             "-gapopen", str(gapopen), "-gapextend", str(gapextend),
+             "-endweight", "N", "-aformat3", "fasta",
+             "-outfile", out, "-auto"],
+            capture_output=True, text=True)
+        if res.returncode != 0 or not os.path.exists(out):
+            raise RuntimeError(f"needle falhou: {res.stderr[-400:]}")
+        aln = ler_fasta(out)
+    chaves = list(aln)
+    return aln[chaves[0]].upper(), aln[chaves[1]].upper()
+
+
+def alinhar_mafft(q_seq, r_seq, mafft_args):
+    """Alternativa global. Mantida so para reproduzir a comparacao antiga."""
     with tempfile.TemporaryDirectory() as td:
         entrada = os.path.join(td, "par.fa")
-        with open(entrada, "w") as fh:
-            fh.write(f">A\n{a_seq}\n>B\n{b_seq}\n")
+        open(entrada, "w").write(f">A\n{q_seq}\n>B\n{r_seq}\n")
         res = subprocess.run(["mafft", *mafft_args, entrada],
                              capture_output=True, text=True)
         if res.returncode != 0:
-            raise RuntimeError(f"mafft falhou em {b_nome}: {res.stderr[-400:]}")
+            raise RuntimeError(f"mafft falhou: {res.stderr[-400:]}")
     aln, atual = {}, None
     for linha in res.stdout.splitlines():
         if linha.startswith(">"):
@@ -63,7 +91,7 @@ def alinhar_par(a_nome, a_seq, b_nome, b_seq, mafft_args):
     return "".join(aln["A"]).upper(), "".join(aln["B"]).upper()
 
 
-def comparar(q_aln, r_aln):
+def comparar(q_aln, r_aln, ref_nt):
     """Metricas restritas ao trecho que a REFERENCIA cobre.
 
     Gap terminal da referencia e' falta de dado, nao divergencia: a referencia
@@ -92,6 +120,12 @@ def comparar(q_aln, r_aln):
         "pares": pares, "iguais": iguais, "difere": difere, "gaps": gaps,
         "colunas": colunas,
         "cob_ref": 100.0 * pares / sum(1 for c in r_aln if c != "-"),
+        # Guarda contra fragmentacao da referencia ao longo da query. Um span
+        # muito maior que a propria referencia significa residuos isolados
+        # colocados longe do bloco principal; nesse caso pid_com_gap nao
+        # descreve nada. Foi assim que o backend MAFFT deu 30% onde o valor
+        # real e' 99,45%.
+        "span_suspeito": "sim" if colunas > 1.5 * ref_nt else "nao",
     }
 
 
@@ -102,6 +136,9 @@ def main():
     ap.add_argument("--painel", required=True)
     ap.add_argument("--marcador", required=True)
     ap.add_argument("--out", required=True, help="TSV de saida")
+    ap.add_argument("--aligner", choices=["needle", "mafft"], default="needle")
+    ap.add_argument("--gapopen", type=float, default=10.0)
+    ap.add_argument("--gapextend", type=float, default=0.5)
     ap.add_argument("--mafft-args", default="--auto --quiet")
     args = ap.parse_args()
 
@@ -114,8 +151,11 @@ def main():
 
     linhas = []
     for i, (r_nome, r_seq) in enumerate(sorted(painel.items()), 1):
-        q_aln, r_aln = alinhar_par(q_nome, q_seq, r_nome, r_seq, mafft_args)
-        m = comparar(q_aln, r_aln)
+        if args.aligner == "needle":
+            q_aln, r_aln = alinhar_needle(q_seq, r_seq, args.gapopen, args.gapextend)
+        else:
+            q_aln, r_aln = alinhar_mafft(q_seq, r_seq, mafft_args)
+        m = comparar(q_aln, r_aln, len(r_seq))
         if m is None:
             continue
         especie, acesso, classe = (r_nome.split("__") + ["", ""])[:3]
@@ -129,6 +169,7 @@ def main():
             "pares": m["pares"], "difere": m["difere"], "gaps": m["gaps"],
             "ref_nt": len(r_seq),
             "cob_ref": f"{m['cob_ref']:.1f}",
+            "span_suspeito": m["span_suspeito"],
         })
         print(f"\r  {args.marcador}: {i}/{len(painel)}", end="", file=sys.stderr)
     print("", file=sys.stderr)
