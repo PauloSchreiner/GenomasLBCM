@@ -1,24 +1,276 @@
 # ==============================================================================
-# assembly.smk 
-# contains the rules necessary for annotation. gets called by snakefile
+# annotation.smk
+# Anotacao estrutural e funcional com funannotate. Chamado pelo snakefile.
+#
+# SEM RNA-seq a predicao se apoia em evidencia PROTEICA e em preditores ab
+# initio treinados no proprio genoma. Isso condiciona duas escolhas:
+#
+# 1) SEMENTE DO AUGUSTUS por amostra. Ascomiceto de levedura e' pobre em
+#    intron (~5% dos genes em S. cerevisiae); basidiomiceto e' rico (~5-6 por
+#    gene). Preditor treinado num erra no outro, logo nao se usa uma semente
+#    unica. Definida em config.yaml -> annotation.per_sample.
+#
+# 2) CODIGO GENETICO por amostra. O funannotate 1.8.9 NAO tem opcao de tabela
+#    de traducao e assume o padrao. Isolados do clado CUG-Ser1 usam a tabela
+#    12 (CUG = Ser). Resolvido re-traduzindo o CDS depois da predicao - valido
+#    porque CUG e' codon de sentido nos dois codigos, logo a estrutura dos
+#    genes nao muda, so a traducao.
+#
+# O QC que de fato mede anotacao e' BUSCO em modo PROTEINA sobre o proteoma
+# predito. O BUSCO do modulo de montagem roda em modo genoma e mede a montagem.
 # ==============================================================================
 
-"""
-anotação funcional: 
-eggNOG-mapper para atribuição de GO
-InterProScan para identificação de domínios conservados
-antiSMASH para buscar metabólitos secundários (BGCs)
-dbCAN/HMMER - para buscar CAZymes 
+import os
 
-"""
 
-# placeholder
-rule placeholder_annotation:
+def annot_cfg(sample, key):
+    """Parametro de anotacao: entrada da amostra sobrescreve o default."""
+    a = config["annotation"]
+    por = (a.get("per_sample") or {}).get(sample) or {}
+    if key in por:
+        return por[key]
+    if key in a.get("defaults", {}):
+        return a["defaults"][key]
+    raise ValueError(
+        f"Parametro de anotacao '{key}' nao definido para '{sample}'.\n"
+        f"Defina em config.yaml sob annotation.per_sample.{sample}.{key} "
+        f"ou um default em annotation.defaults.{key}."
+    )
+
+
+# Preambulo comum aos passos do funannotate.
+# FUNANNOTATE_DB e AUGUSTUS_CONFIG_PATH precisam ser exportados DENTRO do
+# container: a imagem nao as define, e o 'setup' aborta com KeyError sem a
+# segunda. O caminho do Augustus e' uma copia GRAVAVEL no host, porque o
+# funannotate escreve ali ao treinar especie nova.
+FUN_ENV = """
+        export FUNANNOTATE_DB="$PWD/{fundb}"
+        export AUGUSTUS_CONFIG_PATH="$PWD/{augcfg}"
+        export TMPDIR="$PWD/results/03_annotation/tmp"
+        mkdir -p "$TMPDIR"
+""".format(fundb=config["annotation"]["funannotate_db"],
+           augcfg=config["annotation"]["augustus_config"])
+
+
+# ------------------------------------------------------------------------------
+# 1) Ordena e renomeia contigs (requisito do NCBI para submissao)
+# ------------------------------------------------------------------------------
+rule funannotate_sort:
     input:
-        "results/02_assembly/{sample}/final_assembly.fasta"
+        assembly = "results/02_assembly/{sample}/final_assembly.fasta"
     output:
-        "results/03_annotation/{sample}/placeholder.txt"
+        sorted = "results/03_annotation/{sample}/01_sorted.fasta"
+    container:
+        config["containers"]["funannotate"]
+    log:
+        "results/logs/04_fun_sort_{sample}.log"
     shell:
         """
-        echo "annotation for {wildcards.sample} !" > {output}
+        exec > {log} 2>&1
+        set -euo pipefail
+""" + FUN_ENV + """
+        funannotate sort -i {input.assembly} -o {output.sorted} -b contig
+        test -s {output.sorted}
+        echo "[OK] contigs ordenados: $(grep -c '^>' {output.sorted})"
         """
+
+
+# ------------------------------------------------------------------------------
+# 2) Mascaramento de repeticoes
+# ------------------------------------------------------------------------------
+rule funannotate_mask:
+    input:
+        sorted = "results/03_annotation/{sample}/01_sorted.fasta"
+    output:
+        masked = "results/03_annotation/{sample}/02_masked.fasta"
+    container:
+        config["containers"]["funannotate"]
+    params:
+        method = config["annotation"]["mask_method"]
+    threads: 6
+    log:
+        "results/logs/04_fun_mask_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+""" + FUN_ENV + """
+        funannotate mask -i {input.sorted} -o {output.masked} \\
+            --method {params.method} --cpus {threads}
+        test -s {output.masked}
+        # fracao mascarada = letras minusculas no FASTA
+        python3 - <<'PY'
+seq = "".join(l.strip() for l in open("{output.masked}") if not l.startswith(">"))
+low = sum(1 for c in seq if c.islower())
+print(f"[OK] mascarado: {{100*low/len(seq):.2f}}% de {{len(seq)}} nt")
+PY
+        """
+
+
+# ------------------------------------------------------------------------------
+# 3) Predicao de genes
+# ------------------------------------------------------------------------------
+rule funannotate_predict:
+    input:
+        masked = "results/03_annotation/{sample}/02_masked.fasta"
+    output:
+        outdir = directory("results/03_annotation/{sample}/03_predict")
+    container:
+        config["containers"]["funannotate"]
+    params:
+        seed = lambda w: annot_cfg(w.sample, "augustus_seed"),
+        busco_db = config["annotation"]["busco_db"],
+        locus = lambda w: f"LBCM{w.sample}_"
+    threads: 6
+    resources:
+        mem_mb = 16000
+    log:
+        "results/logs/04_fun_predict_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+""" + FUN_ENV + """
+        echo "[INFO] semente do Augustus: {params.seed}"
+        # sem --rna_bam nem --transcript_evidence: nao ha RNA-seq. A evidencia
+        # proteica default do funannotate (uniprot/swissprot do banco) e' usada.
+        funannotate predict \\
+            -i {input.masked} \\
+            -o {output.outdir} \\
+            -s {wildcards.sample} \\
+            --name {params.locus} \\
+            --busco_seed_species {params.seed} \\
+            --busco_db {params.busco_db} \\
+            --organism fungus \\
+            --cpus {threads}
+        test -d {output.outdir}/predict_results
+        echo "[OK] arquivos gerados:"
+        ls -1 {output.outdir}/predict_results | sed 's/^/    /'
+        """
+
+
+# ------------------------------------------------------------------------------
+# 4) Normaliza as saidas e traduz o CDS com a tabela da amostra
+# ------------------------------------------------------------------------------
+rule annotation_proteome:
+    input:
+        predict = "results/03_annotation/{sample}/03_predict"
+    output:
+        gff = "results/03_annotation/{sample}/{sample}.gff3",
+        cds = "results/03_annotation/{sample}/{sample}.cds.fa",
+        prot = "results/03_annotation/{sample}/{sample}.proteins.fa",
+        report = "results/03_annotation/{sample}/{sample}_traducao.txt"
+    params:
+        table = lambda w: annot_cfg(w.sample, "genetic_code")
+    log:
+        "results/logs/04_proteome_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        P={input.predict}/predict_results
+
+        # localiza por padrao em vez de nome fixo: o funannotate deriva o nome
+        # dos arquivos da especie passada em -s, e variacoes de versao mudariam
+        # o nome esperado
+        GFF=$(ls $P/*.gff3 | head -1)
+        CDS=$(ls $P/*.cds-transcripts.fa 2>/dev/null | head -1 || ls $P/*cds*.fa | head -1)
+        cp "$GFF" {output.gff}
+        cp "$CDS" {output.cds}
+        echo "[INFO] gff: $GFF"
+        echo "[INFO] cds: $CDS"
+
+        # traducao com a tabela da amostra (12 para CUG-Ser1, 1 para o resto)
+        python3 scripts/translate_cds.py \\
+            --cds {output.cds} --out {output.prot} \\
+            --table {params.table} --report {output.report}
+        echo "[OK] genes: $(grep -c '^>' {output.prot})"
+        """
+
+
+# ------------------------------------------------------------------------------
+# 5) QC DA ANOTACAO: BUSCO em modo proteina sobre o proteoma predito
+# ------------------------------------------------------------------------------
+rule busco_proteome:
+    input:
+        prot = "results/03_annotation/{sample}/{sample}.proteins.fa",
+        lineage_db = lambda w: f"data/dbs/busco/lineages/{samples_df.loc[w.sample, 'busco_lineage']}"
+    output:
+        summary = "results/qc_reports/busco_proteoma/{sample}/resumo.txt"
+    container:
+        config["containers"]["busco"]
+    params:
+        out_path = "results/qc_reports/busco_proteoma"
+    threads: 6
+    log:
+        "results/logs/04_busco_prot_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        export PYTHONUNBUFFERED=1
+        # modo proteina: mede a ANOTACAO. O modo genoma, no modulo de montagem,
+        # mede a montagem - sao perguntas diferentes.
+        busco -i {input.prot} \\
+              -l {input.lineage_db} \\
+              -o {wildcards.sample}_prot \\
+              --out_path {params.out_path} \\
+              --download_path data/dbs/busco \\
+              --offline --opt-out-run-stats --skip_bbtools \\
+              -m proteins -c {threads} -f
+        D={params.out_path}/{wildcards.sample}_prot
+        cp $(ls $D/short_summary.specific.*.txt | head -1) {output.summary}
+        grep -E "C:" {output.summary}
+        # limpeza: a saida do BUSCO e' quase toda intermediario descartavel
+        rm -f  "$D"/logs/*_out.log
+        rm -rf "$D"/tmp "$D"/run_*/hmmer_output "$D"/run_*/busco_sequences
+        """
+
+
+# ------------------------------------------------------------------------------
+# 6) Resumo legivel por amostra
+# ------------------------------------------------------------------------------
+rule annotation_summary:
+    input:
+        prot = "results/03_annotation/{sample}/{sample}.proteins.fa",
+        trad = "results/03_annotation/{sample}/{sample}_traducao.txt",
+        busco = "results/qc_reports/busco_proteoma/{sample}/resumo.txt",
+        masked = "results/03_annotation/{sample}/02_masked.fasta"
+    output:
+        summary = "results/qc_reports/{sample}_annotation_summary.txt"
+    params:
+        seed = lambda w: annot_cfg(w.sample, "augustus_seed"),
+        table = lambda w: annot_cfg(w.sample, "genetic_code")
+    run:
+        import re
+        prot = open(input.prot).read()
+        n_genes = prot.count(">")
+        # tamanho de cada proteina: descarta a linha de cabecalho de cada bloco
+        lens = [len("".join(b.split("\n")[1:])) for b in prot.split(">")[1:]]
+        seq = "".join(l.strip() for l in open(input.masked) if not l.startswith(">"))
+        mask_pct = 100 * sum(1 for c in seq if c.islower()) / max(1, len(seq))
+        busco_line = next((l.strip() for l in open(input.busco) if "C:" in l), "n/d")
+        trad = open(input.trad).read()
+        difere = next((l for l in trad.splitlines() if "DIFEREM" in l), "")
+
+        with open(output.summary, "w") as f:
+            f.write("=" * 54 + "\n")
+            f.write(f" ANOTACAO - {wildcards.sample}\n")
+            f.write("=" * 54 + "\n\n")
+            f.write("[ PARAMETROS ]\n")
+            f.write(f"Semente do Augustus       : {params.seed}\n")
+            f.write(f"Tabela de traducao        : {params.table}")
+            f.write("  (CUG = Ser)\n" if int(params.table) == 12 else "  (padrao)\n")
+            f.write(f"Repeticoes mascaradas     : {mask_pct:.2f}%\n\n")
+            f.write("[ GENES PREDITOS ]\n")
+            f.write(f"Total de genes            : {n_genes}\n")
+            if lens:
+                f.write(f"Tamanho medio da proteina : {sum(lens)/len(lens):.0f} aa\n")
+                f.write(f"Maior proteina            : {max(lens)} aa\n")
+            if difere:
+                f.write(f"{difere.strip()}\n")
+            f.write("\n[ QC DA ANOTACAO (BUSCO modo proteina) ]\n")
+            f.write(f"{busco_line}\n\n")
+            f.write("NOTA: sem RNA-seq, UTRs e splicing alternativo nao sao\n")
+            f.write("recuperaveis, e os limites de intron tem erro residual.\n")
+            f.write("=" * 54 + "\n")

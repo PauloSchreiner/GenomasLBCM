@@ -81,9 +81,12 @@ rule assemble:
 
 
 # annotation (requires assembly)
+# Estrutural (funannotate) + QC por BUSCO modo proteina. A anotacao FUNCIONAL
+# (eggNOG, InterProScan, antiSMASH, dbCAN) depende de bancos adicionais e e'
+# um alvo separado.
 rule annotate:
     input:
-        expand("results/03_annotation/{sample}/placeholder.txt", sample=SAMPLES)
+        expand("results/qc_reports/{sample}_annotation_summary.txt", sample=SAMPLES)
 
 
 # phylogenomics

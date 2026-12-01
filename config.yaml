@@ -77,6 +77,41 @@ clades: {}
   #   busco_lineage: microbotryomycetes_odb12
   #   min_taxa_per_gene: 3   # sobrescreve o default se houver poucas referencias
 
+# ==============================================================================
+# Anotacao (funannotate). Parametros por amostra ficam aqui, nao em samples.tsv,
+# para manter o manifesto estavel.
+# ==============================================================================
+annotation:
+  # Banco do Augustus EXTRAIDO da imagem para local gravavel: o funannotate
+  # escreve ali ao treinar especie nova, e o config da imagem e' read-only.
+  augustus_config: "data/dbs/augustus_config"
+  funannotate_db: "data/dbs/funannotate"
+  # mascaramento: 'tantan' (default do funannotate, rapido) atende genoma de
+  # levedura, que tem pouca repeticao. 'repeatmodeler' e' melhor e muito mais
+  # lento - reavaliar se a fracao repetitiva medida por GenomeScope for alta.
+  mask_method: "tantan"
+  # banco BUSCO INTERNO do funannotate (nomenclatura dele, nao a odb12 da
+  # avaliacao de montagem)
+  busco_db: "saccharomycetes"
+
+  defaults:
+    augustus_seed: "saccharomyces_cerevisiae_S288C"
+    genetic_code: 1
+
+  # Parametros especificos, definidos por evidencia e nao por convencao.
+  per_sample:
+    SF104:
+      # candida_albicans: tambem do clado CUG-Ser1, e foi o melhor hit de
+      # identidade no BLAST da D1/D2 (96%) - semente empiricamente mais proxima
+      augustus_seed: "candida_albicans"
+      # tabela 12 (Alternative Yeast Nuclear): CUG = serina. Metschnikowiaceae
+      # pertence ao clado CUG-Ser1. Anotar com o codigo padrao traduziria todo
+      # CUG como leucina - erro sistematico em todo o proteoma.
+      genetic_code: 12
+    SF118:
+      augustus_seed: "saccharomyces_cerevisiae_S288C"
+      genetic_code: 1
+
 # most up-to-date biocontainers versions obtained at https://quay.io/search
 containers:
   fastp: "docker://quay.io/biocontainers/fastp:1.3.6--h43da1c4_0"
