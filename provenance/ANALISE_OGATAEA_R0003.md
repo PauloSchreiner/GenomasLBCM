@@ -125,6 +125,22 @@ testar 12 espécies, as que têm genoma publicado.
 Painel versionado em `data/marcadores_tipo/`. Versioná-lo é o que torna a
 identificação auditável: se o painel muda, a conclusão muda.
 
+### Teste contra as cepas ainda sem nome
+
+O painel exclui por construção entradas `Ogataea sp.`, `cf.` e `aff.` — elas
+não ancoram nome de espécie. Mas elas respondem a outra pergunta, que importa:
+**esta linhagem já foi isolada por outros e está no GenBank sem nome?**
+
+Das 11 cepas não descritas do gênero com ITS depositado, a mais próxima é
+`PQ149072.1` a **92,25%** — não mais próxima que as descritas (92,62%).
+
+**Não é linhagem conhecida-mas-sem-nome.** Vale lembrar que os melhores hits da
+D1/D2 contra o `core_nt` eram justamente *Pichia* sp. não descritas a 100% — o
+que, somado a isto, mostra de novo que a D1/D2 estava sinalizando um grupo, não
+um organismo.
+
+Dados: `provenance/ogataea_R0003/identidade_ITS_cepas_nao_descritas.tsv`
+
 ### Três armadilhas do GenBank que custaram resultado errado
 
 Documentadas porque qualquer repetição desta análise vai encontrá-las.

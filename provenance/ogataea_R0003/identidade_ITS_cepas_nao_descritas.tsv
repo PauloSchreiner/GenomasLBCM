@@ -1,0 +1,12 @@
+marcador	especie	acesso	tipo	pid_sem_gap	pid_com_gap	pares	difere	gaps	ref_nt	cob_ref	span_suspeito	cob_max	cob_relativa	cobertura_ok
+ITS_nao_descritas	PQ149072.1		nao	92.25	49.32	671	52	584	1243	54.0	nao	54.9	98.2	sim
+ITS_nao_descritas	KC832476.1		nao	91.53	86.63	354	30	20	358	98.9	nao	100.0	98.9	sim
+ITS_nao_descritas	JF923536.1		nao	89.81	75.61	618	63	116	669	92.4	nao	100.0	92.4	sim
+ITS_nao_descritas	JX515971.1		nao	89.11	69.54	597	65	168	686	87.0	nao	99.6	87.4	sim
+ITS_nao_descritas	MH595398.1		nao	88.98	72.33	617	68	142	693	89.0	nao	98.6	90.3	sim
+ITS_nao_descritas	KX079899.1		nao	88.42	66.80	587	68	190	681	86.2	nao	100.0	86.2	sim
+ITS_nao_descritas	KX079901.1		nao	88.42	68.47	587	68	171	662	88.7	nao	100.0	88.7	sim
+ITS_nao_descritas	KX079903.1		nao	88.42	64.79	587	68	214	705	83.3	nao	96.9	85.9	sim
+ITS_nao_descritas	MH595258.1		nao	87.59	76.62	580	72	83	610	95.1	nao	100.0	95.1	sim
+ITS_nao_descritas	JX515969.1		nao	86.78	70.60	628	83	144	717	87.6	nao	95.3	91.9	sim
+ITS_nao_descritas	MG599257.1		nao	85.75	53.90	435	62	257	525	82.9	nao	100.0	82.9	sim
