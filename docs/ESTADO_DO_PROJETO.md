@@ -12,8 +12,8 @@
 | Amostra | Organismo | Montagem | Anotação | Veredito |
 |---|---|---|---|---|
 | **SF104** | o pretendido ✓ | 33 contigs, N50 1,33 Mb, BUSCO 99,3% | **5.353 genes, BUSCO prot 97,5%** | **completo** |
-| **SF118** | o pretendido ✓ | 419 contigs, N50 286 kb, BUSCO 98,9% | **5.718 genes, BUSCO prot 96,9%** | **completo**, filtrar 1,36 Mb de bactéria |
-| SF072 | **SF090** (não SF118) + pretendido a ~7% | 185 contigs, 99,1% vs lineage certa | — | mistura |
+| **SF118** | o pretendido ✓ | **166 contigs** ≥1 kb após filtrar (419 incluía 253 bacterianos), N50 323 kb, BUSCO 98,9% | **5.718 genes, BUSCO prot 96,9%** | **completo**, filtrar 1,36 Mb de bactéria |
+| SF072 | grupo **SF090/SF118/SF119** (genoma não diz qual) + pretendido a ~7% | 185 contigs (181 após filtrar) | — | mistura, **não híbrido** |
 | SF109 | ***Ogataea* sp. R0003** | 143 contigs + **mitogenoma circular 45 kb** | — | troca de tubo; **espécie não descrita, identificada** |
 
 Registros completos:
@@ -39,6 +39,12 @@ Registros completos:
   nenhuma das descritas; grupo-irmão de um clado de 5 espécies com suporte
   100/100. Ver `provenance/ANALISE_OGATAEA_R0003.md`.
 - **Mitogenoma do R0003** — 44.967 bp, circular, 888× (GetOrganelle)
+- **Descontaminação por contig** das 4 (`scripts/descontaminacao/`), validada:
+  zero genes BUSCO em contig removido. Montagens limpas em
+  `results/08_descontaminacao/*_limpo.fasta`
+- **Teste de hibridação de SF072** (`scripts/hibridacao/`) — rejeitado; e o
+  teste derrubou o descarte de SF118 como fonte do dominante. Ver
+  `provenance/HIPOTESE_HIBRIDO_SF072.md`
 - **Bancos baixados**: funannotate 9,5 GB, eggNOG 48 GB, InterProScan 35 GB,
   antiSMASH 7 GB, kraken2 7,6 GB, BUSCO odb12 3,3 GB. Projeto em ~156 GB.
 
@@ -218,3 +224,61 @@ entra por um wrapper no PATH** que chama `apptainer exec`. Ver
 E `APPTAINER_UNSQUASH` fica **desligado** ali: é obrigatório para ferramenta em
 java, mas com ele ligado cada uma das ~240 chamadas de alinhamento re-extrairia
 o SIF inteiro.
+
+---
+
+## 9. Divergência entre montagens, e descontaminação
+
+### NM do minimap2 NÃO é divergência
+
+`NM` é **distância de edição**: um indel de 100 bp conta 100. Entre SF072 e
+SF118 o NM de 4.895 (0,0416%) decompõe em **287 substituições (0,00255%)** mais
+41 eventos de indel — **21% das bases de indel são corridas de `n`**, isto é
+gap de scaffold alinhado contra sequência real, artefato de montagem. Usar o NM
+cru levou a concluir que duas amostras eram linhagens distintas quando a
+divergência de substituição está **2,6× abaixo do piso de erro** das próprias
+montagens (QV 44,56 + 45,19 ⇒ 0,00653%).
+
+**Regra:** para separar linhagem, contar **substituições**, em alinhamentos
+sintênicos longos, e comparar com o piso de erro dado pelos QV. Indel e
+alinhamento curto (repetição) vão em colunas separadas.
+
+### Remontar sem contaminante não melhora a levedura
+
+Medido nas quatro amostras: **nenhum contig ≥10 kb é contaminante**, e contigs
+≥5 kb têm fração bacteriana de 0,0002 — **não há quimera**. Organismos
+divergentes formam componentes desconexos no grafo de de Bruijn; as reads nunca
+se encontraram. Filtrar read a read é **pior**: classificação de 150 bp erra em
+região conservada (rRNA, proteína ribossomal, housekeeping) e abre buracos no
+genoma. Filtrar **contig** usa milhares de bases mais cobertura e GC.
+
+Validação exata da filtragem, melhor que re-rodar BUSCO: cruzar o
+`full_table.tsv` do BUSCO original com a lista de contigs removidos. Em SF104 e
+SF118, **zero** genes BUSCO em contig removido.
+
+### Classificar contig pelo Kraken2
+
+- O **taxid da coluna 3 é o LCA de todos os k-meros** e um punhado de k-meros
+  espúrios o arrasta: o `NODE_3` de SF118, 695 kb de levedura, tem 11 k-meros
+  humanos. Filtrar por LCA descartaria genoma real.
+- Usar a fração dos k-meros **CLASSIFICADOS** (`0:` é a maioria em espécie não
+  descrita). Sobre o total, um contig bacteriano puro de 500 nt aparece com
+  "6% de bactéria" e escapa de qualquer limiar.
+- `"small subunit"` no título **também casa proteína** — um componente
+  mitorribossomal codificado no núcleo entrou como rRNA. Filtrar
+  `biomol_mrna[PROP]`.
+- **Adenovírus humano 5 em três das quatro amostras** (8,6 kb a 15,6× em SF118;
+  4,1 kb a 29,3× em SF072). Contaminante de reagente, não de cultura.
+
+### Cobertura: k-mero do SPAdes ≠ cobertura de base
+
+Os `cov_42.4` dos nomes de contig são **cobertura de k-mero do SPAdes sobre o
+conjunto downsampled**. A cobertura de base das reads limpas de SF072 é
+**210×**. Confundir os dois fez um teto de profundidade de 200× descartar
+metade das variantes e deixar só a fração de baixa cobertura.
+
+### Coordenadas de montagens diferentes colidem
+
+Os nomes `NODE_n` repetem entre montagens. Cruzar janelas em coordenadas do
+alvo do minimap2 com sítios em coordenadas da query dá sobreposição zero e
+parece achado. Rodar o alinhamento com o **mesmo** alvo dos dois lados.
