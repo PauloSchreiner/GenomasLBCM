@@ -1,0 +1,45 @@
+CLASSIFICACAO DE CONTIGS POR CLADO - SF118
+========================================================================
+
+limiar: contig descartado se >= 80% dos k-meros CLASSIFICADOS forem de um clado contaminante,
+        com pelo menos 20 k-meros classificados
+
+categoria                 contigs          bases
+mantido                       946     12,278,917
+Bacteria                     1348      1,074,262
+Metazoa                        22         20,030
+Viruses                         1          8,624
+
+Efeito na montagem:
+
+                                TODOS    SO MANTIDOS
+contigs (total)                 2,317            946
+contigs >=1 kb                    419            166
+bases (total)              13,381,833     12,278,917
+bases >=1 kb               12,152,605     11,805,547
+N50 (>=1 kb)                  295,555        322,636
+maior contig                1,089,321      1,089,321
+
+Leitura:
+
+  NENHUM contig >=10 kb foi classificado como contaminante. O
+  contaminante vive inteiro em contigs pequenos e separados, logo as
+  reads dele nunca se juntaram as da levedura no grafo de de Bruijn.
+  REMONTAR SEM ELAS NAO MUDARIA NENHUM CONTIG DE LEVEDURA - filtrar
+  os contigs e' equivalente, e nao corre o risco de remover read de
+  regiao conservada da propria levedura.
+
+  O N50 muda por aritmetica: o denominador encolhe. Isso melhora a
+  METRICA relatada, nao a montagem.
+
+  253 contigs descartados tem >=1 kb (347,058 bases). Maiores:
+    NODE_75_length_8624_cov_15.620920                        8,624 nt  Viruses 83%
+    NODE_80_length_6596_cov_2.986961                         6,596 nt  Bacteria 90%
+    NODE_94_length_2872_cov_1.489803                         2,872 nt  Bacteria 100%
+    NODE_95_length_2834_cov_1.483859                         2,834 nt  Bacteria 100%
+    NODE_96_length_2832_cov_1.862069                         2,832 nt  Bacteria 87%
+    NODE_98_length_2768_cov_2.415459                         2,768 nt  Bacteria 100%
+    NODE_99_length_2735_cov_1.496990                         2,735 nt  Bacteria 100%
+    NODE_100_length_2728_cov_1.140324                        2,728 nt  Bacteria 91%
+
+========================================================================

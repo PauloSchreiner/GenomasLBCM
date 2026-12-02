@@ -1,0 +1,33 @@
+CLASSIFICACAO DE CONTIGS POR CLADO - SF104
+========================================================================
+
+limiar: contig descartado se >= 80% dos k-meros CLASSIFICADOS forem de um clado contaminante,
+        com pelo menos 20 k-meros classificados
+
+categoria                 contigs          bases
+mantido                        55     13,242,558
+Viruses                         1            510
+
+Efeito na montagem:
+
+                                TODOS    SO MANTIDOS
+contigs (total)                    56             55
+contigs >=1 kb                     33             33
+bases (total)              13,243,068     13,242,558
+bases >=1 kb               13,226,344     13,226,344
+N50 (>=1 kb)                1,329,729      1,329,729
+maior contig                2,637,244      2,637,244
+
+Leitura:
+
+  NENHUM contig >=10 kb foi classificado como contaminante. O
+  contaminante vive inteiro em contigs pequenos e separados, logo as
+  reads dele nunca se juntaram as da levedura no grafo de de Bruijn.
+  REMONTAR SEM ELAS NAO MUDARIA NENHUM CONTIG DE LEVEDURA - filtrar
+  os contigs e' equivalente, e nao corre o risco de remover read de
+  regiao conservada da propria levedura.
+
+  O N50 muda por aritmetica: o denominador encolhe. Isso melhora a
+  METRICA relatada, nao a montagem.
+
+========================================================================

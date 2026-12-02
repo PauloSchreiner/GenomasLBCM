@@ -1,0 +1,52 @@
+ESPECTRO DE FREQUENCIA ALELICA - SF072
+========================================================================
+
+SNPs bialelicos utilizaveis : 1266 (profundidade 84-420x, tipica 210x)
+descartados:
+    profundidade_baixa     1513
+    profundidade_alta      767
+    nao_snp_bialelico      74
+
+na janela heterozigota 0.25-0.75 : 1033 (81.6%)
+  densidade: 80.6 sitios/Mb = 0.0081% do genoma
+concentrados em 0,40-0,60 (assinatura de diploide) : 482 (38.1%)
+concentrados em 0,03-0,15 (assinatura de mistura ~7%) : 17 (1.3%)
+
+Histograma de VAF:
+
+  0.00-0.05       0 |
+  0.05-0.10       2 |
+  0.10-0.15      15 |####
+  0.15-0.20      79 |#######################
+  0.20-0.25     112 |#################################
+  0.25-0.30     166 |#################################################
+  0.30-0.35     183 |######################################################
+  0.35-0.40     160 |################################################
+  0.40-0.45     132 |#######################################
+  0.45-0.50     193 |##########################################################
+  0.50-0.55     113 |#################################
+  0.55-0.60      44 |#############
+  0.60-0.65      17 |#####
+  0.65-0.70      17 |#####
+  0.70-0.75       7 |##
+  0.75-0.80       8 |##
+  0.80-0.85       1 |
+  0.85-0.90       1 |
+  0.90-0.95       0 |
+  0.95-1.00      16 |####
+
+MODA do histograma: 0.45-0.50 (193 sitios)
+
+Leitura:
+
+  Pico em 0,5 -> DIPLOIDE heterozigoto ou HIBRIDO. Os dois
+  subgenomas estao no mesmo nucleo em copia unica cada.
+  Para separar heterozigose intraespecifica de hibridacao,
+  ver a densidade acima e a estrutura em blocos da divergencia.
+
+RESSALVA: este teste nao ve subgenoma que a montagem COLAPSOU. Dois
+subgenomas com menos de ~0,1% de divergencia viram um so contig e nao
+geram sitio heterozigoto. Mas hibrido interespecifico tem divergencia
+de ordens de grandeza acima disso e NAO colapsa - montaria separado,
+e apareceria como duplicacao no BUSCO.
+========================================================================

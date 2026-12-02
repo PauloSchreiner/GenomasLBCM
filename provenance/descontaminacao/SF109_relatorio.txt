@@ -1,0 +1,44 @@
+CLASSIFICACAO DE CONTIGS POR CLADO - SF109
+========================================================================
+
+limiar: contig descartado se >= 80% dos k-meros CLASSIFICADOS forem de um clado contaminante,
+        com pelo menos 20 k-meros classificados
+
+categoria                 contigs          bases
+mantido                       284     14,099,835
+Bacteria                       39         25,029
+Metazoa                         1            888
+
+Efeito na montagem:
+
+                                TODOS    SO MANTIDOS
+contigs (total)                   324            284
+contigs >=1 kb                    143            142
+bases (total)              14,125,752     14,099,835
+bases >=1 kb               14,015,140     14,013,785
+N50 (>=1 kb)                  238,704        238,704
+maior contig                  682,238        682,238
+
+Leitura:
+
+  NENHUM contig >=10 kb foi classificado como contaminante. O
+  contaminante vive inteiro em contigs pequenos e separados, logo as
+  reads dele nunca se juntaram as da levedura no grafo de de Bruijn.
+  REMONTAR SEM ELAS NAO MUDARIA NENHUM CONTIG DE LEVEDURA - filtrar
+  os contigs e' equivalente, e nao corre o risco de remover read de
+  regiao conservada da propria levedura.
+
+  O N50 muda por aritmetica: o denominador encolhe. Isso melhora a
+  METRICA relatada, nao a montagem.
+
+  1 contigs descartados tem >=1 kb (1,355 bases). Maiores:
+    NODE_133_length_1355_cov_1.513302                        1,355 nt  Bacteria 100%
+    NODE_146_length_960_cov_1.165345                           960 nt  Bacteria 100%
+    NODE_152_length_888_cov_1.618989                           888 nt  Metazoa 100%
+    NODE_153_length_848_cov_0.767834                           848 nt  Bacteria 100%
+    NODE_156_length_824_cov_1.236948                           824 nt  Bacteria 100%
+    NODE_158_length_805_cov_1.796703                           805 nt  Bacteria 100%
+    NODE_161_length_777_cov_0.765714                           777 nt  Bacteria 100%
+    NODE_163_length_764_cov_0.732169                           764 nt  Bacteria 100%
+
+========================================================================

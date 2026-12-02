@@ -1,0 +1,38 @@
+ESTRUTURA DA DIVERGENCIA EM JANELAS - SF118 mapeado em SF072 (coords de SF072)
+========================================================================
+
+alinhamentos usados (>= 20000 nt) : 66
+janelas de 10000 nt com cobertura >=80%% : 1123
+bases consideradas : 11,241,269
+
+SUBSTITUICOES : 287  (0.00255% global)
+indels        : 41 eventos, 2513 bp, dos quais 536 bp sao 'n' de gap de scaffold (21%)
+
+A divergencia que conta para separar linhagem e' a de SUBSTITUICAO.
+Indel longo contra gap de scaffold e' artefato de montagem.
+
+media por janela      : 0.26
+variancia             : 18.91
+indice de dispersao   : 73.99   (Poisson = 1,0)
+janelas com zero dif  : 1100 observadas vs 869.7 previstas sob Poisson
+
+Distribuicao de SUBSTITUICOES por janela:
+         0 dif :  1100 janelas |##########################################################
+       1-2 dif :    13 janelas |
+       3-5 dif :     5 janelas |
+      6-10 dif :     1 janelas |
+     11-20 dif :     1 janelas |
+     21-50 dif :     1 janelas |
+       >50 dif :     2 janelas |
+
+Leitura:
+
+  Sobredispersao moderada. Pode ser heterogeneidade de taxa entre
+  regioes (subtelomerico diverge mais que o nucleo do cromossomo),
+  nao necessariamente bloco. Inspecionar as janelas extremas.
+
+RESSALVA: janela sem cobertura nao entra na conta. Se uma linhagem
+perdeu um trecho inteiro, ele aparece como ausencia de alinhamento, nao
+como divergencia alta - conferir a fracao do alvo coberta antes de
+concluir que uma regiao e' conservada.
+========================================================================

@@ -102,6 +102,7 @@ sem revisão manual dos limites.
 | QV de consenso | 44,56 (≈1 erro a cada 29 kb) |
 | Indels corrigidos | 60 |
 | **Contaminação bacteriana** | **10,17% das bases (1,36 Mb)** |
+| Montagem após descontaminar | **166 contigs ≥1 kb**, 11,81 Mb, N50 323 kb |
 
 | Completude | |
 |---|---|
@@ -122,8 +123,21 @@ públicos. O NCBI roda triagem na submissão e rejeita montagem contaminada.
 > A métrica relevante para filtragem é a de bases.
 
 A levedura em si está íntegra: BUSCO 98,9%, identidade confirmada. É filtragem,
-não genoma comprometido. A fragmentação maior (419 contigs) deve-se em parte à
-presença do contaminante.
+não genoma comprometido.
+
+> **Atualização 02/12/2026 — a contagem de 419 contigs era enganosa.** Dos 419
+> contigs ≥1 kb, **253 eram bacterianos**. A montagem de levedura de SF118 tem
+> **166 contigs ≥1 kb**, 11,81 Mb, N50 323 kb — bem melhor do que foi
+> reportado. Validação exata da filtragem: dos 2.302 genes BUSCO, distribuídos
+> em 80 contigs, **nenhum** estava em contig removido.
+>
+> **Remontar sem as reads do contaminante não mudaria nada.** Nenhum contig
+> ≥10 kb é contaminante em nenhuma das quatro amostras, e contigs ≥5 kb têm
+> fração bacteriana de 0,0002 — não há quimera. Organismos divergentes formam
+> componentes desconexos no grafo de de Bruijn: as reads nunca se encontraram.
+> Filtrar read a read seria **pior**, porque classificação de 150 bp erra em
+> região conservada e abriria buracos no genoma da levedura.
+> Ver `provenance/descontaminacao/`.
 
 ### Posição taxonômica
 
@@ -160,17 +174,37 @@ linhagem do clado certo dá 99,1%.
 
 **1. A D1/D2 Sanger de SF072 não corresponde ao organismo dominante.**
 
-**2. O dominante é outro isolado do próprio projeto — e NÃO é SF118.**
-Alinhamento genoma-inteiro (minimap2 asm5) contra SF118:
+**2. O dominante é outro isolado do grupo não descrito — o genoma NÃO diz qual.**
 
-```
-11.760.885 bases alinhadas · identidade 99,9758% · 4.895 diferenças (0,0416%)
-```
+> **CORRIGIDO EM 02/12/2026.** Esta seção afirmava que SF118 estava descartado
+> como fonte, e que SF090 era por eliminação o candidato restante. **As duas
+> afirmações caem.** O argumento usava as 4.895 diferenças do alinhamento
+> genoma-inteiro, que é o **NM do minimap2 — distância de edição**, em que um
+> indel de 100 bp conta 100. Decomposto, aquele número é:
+>
+> | componente | valor |
+> |---|---|
+> | **substituições** | **287 → 0,00255%** |
+> | indels | 41 eventos, 2.513 bp, **21% em corridas de `n`** (gap de scaffold) |
+> | alinhamentos curtos (<20 kb) | 342 kb a 0,2784% — repetição |
+>
+> O piso de erro das duas montagens (QV 44,56 e 45,19) é 0,00653%. **A
+> divergência de substituição é 2,6× ABAIXO desse piso**, e 1.100 de 1.123
+> janelas de 10 kb têm ZERO substituições. O genoma **não distingue** o
+> dominante de SF072 de SF118.
+>
+> Detalhamento: `provenance/HIPOTESE_HIBRIDO_SF072.md`, seção 3.
 
-Os QV das duas montagens (44,56 e 45,19) prediriam ~0,007% de divergência se
-fosse o mesmo DNA. O observado é **seis vezes maior** — divergência de linhagem,
-não erro de montagem. **SF118 descartado.** Com SF119 excluído pela D1/D2,
-**SF090 é o candidato restante.**
+O dominante pertence ao grupo não descrito que inclui **SF090, SF118 e SF119**,
+e a análise de genoma não identifica qual — coerente com a D1/D2 de SF118 ser
+idêntica à de SF090 e 99,65% à de SF119.
+
+Resta divergência **localizada** por checar: o `NODE_19` de SF118 (221 kb)
+alinha com NM de 1.101 (~0,50%), e duas janelas de 10 kb carregam 100
+substituições cada. Pode ser parálogo mal alinhado, região hipervariável, ou
+divergência real num trecho.
+
+**Para a bancada:** não assumir que a contaminação veio de SF090.
 
 **3. O basidiomiceto pretendido ESTÁ presente, como minoria.**
 Região em `NODE_94`, cobertura **3,3×** contra ~43× do dominante (≈7% da
