@@ -32,6 +32,26 @@ def abrir(caminho):
     return gzip.open(caminho, "rt") if caminho.endswith(".gz") else open(caminho)
 
 
+def ler_dps(caminho):
+    """Profundidades de todos os sitios, para dimensionar a janela util."""
+    dps = []
+    for linha in abrir(caminho):
+        if linha.startswith("#"):
+            continue
+        c = linha.rstrip("\n").split("\t")
+        if len(c) < 10:
+            continue
+        fmt = c[8].split(":")
+        if "AD" not in fmt:
+            continue
+        try:
+            ad = [int(x) for x in c[9].split(":")[fmt.index("AD")].split(",")[:2]]
+        except (ValueError, IndexError):
+            continue
+        dps.append(sum(ad))
+    return dps
+
+
 def ler_vcf(caminho, dp_min, dp_max):
     """Devolve VAFs de SNPs bialelicos com profundidade na faixa util.
 
@@ -94,15 +114,42 @@ def main():
     ap.add_argument("--amostra", required=True)
     ap.add_argument("--genoma-mb", type=float, required=True,
                     help="tamanho da montagem em Mb, para densidade por Mb")
-    ap.add_argument("--dp-min", type=int, default=10)
-    ap.add_argument("--dp-max", type=int, default=200)
+    ap.add_argument("--dp-mediana", type=float,
+                    help="profundidade tipica do genoma. Se omitida, usa a "
+                         "mediana das profundidades acima de dp-piso")
+    ap.add_argument("--dp-piso", type=int, default=20,
+                    help="profundidade abaixo da qual o sitio e' ruido, usada "
+                         "apenas para estimar a mediana (default: 20)")
+    ap.add_argument("--dp-lo", type=float, default=0.4,
+                    help="piso da janela, em fracao da mediana (default: 0.4)")
+    ap.add_argument("--dp-hi", type=float, default=2.0,
+                    help="teto da janela, em fracao da mediana (default: 2.0)")
     ap.add_argument("--het-lo", type=float, default=0.25,
                     help="piso da janela considerada heterozigota (default: 0.25)")
     ap.add_argument("--het-hi", type=float, default=0.75)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    vafs, descartes = ler_vcf(args.vcf, args.dp_min, args.dp_max)
+    # A janela de profundidade PRECISA sair do dado. Com teto fixo de 200x
+    # numa amostra de cobertura real ~208x, metade das variantes foi descartada
+    # e sobrou justamente a fracao de BAIXA cobertura - repeticao, contaminante
+    # e minoria. O histograma resultante nao descrevia o genoma.
+    dps = ler_dps(args.vcf)
+    if not dps:
+        sys.exit(f"ERRO: nenhum sitio com AD em {args.vcf}")
+    if args.dp_mediana:
+        mediana = args.dp_mediana
+    else:
+        acima = sorted(d for d in dps if d >= args.dp_piso)
+        if not acima:
+            sys.exit(f"ERRO: nenhum sitio com profundidade >= {args.dp_piso}")
+        mediana = acima[len(acima) // 2]
+    dp_min = max(args.dp_piso, int(args.dp_lo * mediana))
+    dp_max = int(args.dp_hi * mediana)
+    print(f"  profundidade tipica {mediana:.0f}x -> janela util "
+          f"{dp_min}-{dp_max}x", file=sys.stderr)
+
+    vafs, descartes = ler_vcf(args.vcf, dp_min, dp_max)
     if not vafs:
         sys.exit(f"ERRO: nenhum SNP utilizavel em {args.vcf}. Descartes: {dict(descartes)}")
 
@@ -113,7 +160,7 @@ def main():
 
     L = [f"ESPECTRO DE FREQUENCIA ALELICA - {args.amostra}", "=" * 72, "",
          f"SNPs bialelicos utilizaveis : {len(vafs)} "
-         f"(profundidade {args.dp_min}-{args.dp_max}x)",
+         f"(profundidade {dp_min}-{dp_max}x, tipica {mediana:.0f}x)",
          "descartados:"]
     for k, n in descartes.most_common():
         L.append(f"    {k:22s} {n}")
@@ -131,7 +178,14 @@ def main():
     # Veredito mecanico, declarado como tal: a leitura final e' do histograma.
     frac_centro = len(centro) / len(vafs)
     frac_baixo = len(baixo) / len(vafs)
-    L += ["", "Leitura:", ""]
+    # A moda e' o que diagnostica. A versao anterior testava fracoes em janelas
+    # fixas e disse "sem pico intermediario" num histograma cujo pico estava em
+    # 0,20-0,25 - o teste nao olhava onde o pico estava.
+    bins = Counter(min(int(v * 20), 19) for _, _, v, _ in vafs)
+    b_moda = max(bins, key=lambda b: bins[b])
+    moda_lo, moda_hi = b_moda / 20, (b_moda + 1) / 20
+    L += ["", f"MODA do histograma: {moda_lo:.2f}-{moda_hi:.2f} "
+              f"({bins[b_moda]} sitios)", "", "Leitura:", ""]
     if frac_centro > 0.30:
         L.append("  Pico em 0,5 -> DIPLOIDE heterozigoto ou HIBRIDO. Os dois")
         L.append("  subgenomas estao no mesmo nucleo em copia unica cada.")

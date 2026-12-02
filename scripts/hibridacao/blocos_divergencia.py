@@ -14,7 +14,15 @@ e' o que separa duas historias distintas:
     parte de outra. Um F1 e' o caso extremo, com blocos inteiros de cromossomo.
 
 Le o PAF do minimap2 com a tag `cs` (chamar com `-cx asm5 --cs`) e conta
-diferencas por janela nas coordenadas do ALVO.
+SUBSTITUICOES e INDELS **em separado**, por janela, nas coordenadas do ALVO.
+
+Separar nao e' detalhe: entre SF072 e SF118 o NM de 3.943 se reparte em apenas
+**325 substituicoes** (0,00285% do alinhamento) e ~46 eventos de indel somando
+~2,5 kb - e **48% das bases de indel sao corridas de `n`**, isto e' gap de
+scaffold. Gap de scaffold alinhado contra sequencia real produz indel longo que
+e' artefato de montagem, nao divergencia. Somar tudo num numero unico inflou a
+divergencia aparente por mais de uma ordem de grandeza e levou a concluir que
+duas amostras eram linhagens distintas.
 
 O criterio reportado e' o indice de dispersao (variancia/media) das contagens
 por janela. Sob distribuicao uniforme as contagens seguem Poisson e o indice
@@ -32,24 +40,27 @@ RE_CS = re.compile(r"([:*+-])([0-9]+|[a-z]+|[A-Za-z]+)")
 
 
 def percorre_cs(cs, inicio_alvo):
-    """Gera (posicao_no_alvo, tipo) para cada diferenca do operador cs.
+    """Gera (posicao_no_alvo, tipo, tamanho, bases_n) por diferenca do cs.
 
     Operadores: ':N' identidade por N bases, '*xy' substituicao, '+seq'
     insercao na query (nao consome alvo), '-seq' delecao na query (consome).
+
+    Indel e' um EVENTO, nao N diferencas: um indel de 100 bp e' um unico evento
+    mutacional. Contar por base e' o que fez o NM do minimap2 - que e' distancia
+    de edicao, nao contagem de eventos - parecer divergencia de linhagem.
     """
     pos = inicio_alvo
     for op, val in RE_CS.findall(cs):
         if op == ":":
             pos += int(val)
         elif op == "*":
-            yield pos, "sub"
+            yield pos, "sub", 1, 0
             pos += 1
         elif op == "+":
-            yield pos, "ins"          # nao avanca no alvo
+            yield pos, "ins", len(val), val.lower().count("n")
         elif op == "-":
-            for _ in range(len(val)):
-                yield pos, "del"
-                pos += 1
+            yield pos, "del", len(val), val.lower().count("n")
+            pos += len(val)
 
 
 def main():
@@ -65,7 +76,10 @@ def main():
     args = ap.parse_args()
 
     cobertas = defaultdict(int)      # janela -> bases alinhadas
-    difs = defaultdict(int)          # janela -> diferencas
+    difs = defaultdict(int)          # janela -> SUBSTITUICOES
+    indels = defaultdict(int)        # janela -> eventos de indel
+    ind_bp = defaultdict(int)        # janela -> bases de indel
+    ind_n = defaultdict(int)         # janela -> bases de indel que sao 'n'
     n_aln = 0
     for linha in open(args.paf):
         c = linha.rstrip("\n").split("\t")
@@ -81,8 +95,14 @@ def main():
         for p in range(ini, fim, args.janela):
             j = (alvo, p // args.janela)
             cobertas[j] += min(args.janela, fim - p)
-        for pos, _ in percorre_cs(cs, ini):
-            difs[(alvo, pos // args.janela)] += 1
+        for pos, tipo, tam, nn in percorre_cs(cs, ini):
+            j = (alvo, pos // args.janela)
+            if tipo == "sub":
+                difs[j] += 1
+            else:
+                indels[j] += 1
+                ind_bp[j] += tam
+                ind_n[j] += nn
 
     # So janelas com cobertura suficiente: janela de ponta de contig tem pouca
     # base alinhada e a taxa nela e' ruidosa.
@@ -98,13 +118,21 @@ def main():
     zeros_esperado = n * math.exp(-media)
     total_bases = sum(uteis.values())
     total_difs = sum(contagens)
+    tot_ind = sum(indels.get(j, 0) for j in uteis)
+    tot_ind_bp = sum(ind_bp.get(j, 0) for j in uteis)
+    tot_ind_n = sum(ind_n.get(j, 0) for j in uteis)
 
     L = [f"ESTRUTURA DA DIVERGENCIA EM JANELAS - {args.rotulo}", "=" * 72, "",
          f"alinhamentos usados (>= {args.min_aln} nt) : {n_aln}",
          f"janelas de {args.janela} nt com cobertura >=80%% : {n}",
-         f"bases consideradas : {total_bases:,}",
-         f"diferencas : {total_difs}  "
-         f"({100.0*total_difs/total_bases:.4f}% global)", "",
+         f"bases consideradas : {total_bases:,}", "",
+         f"SUBSTITUICOES : {total_difs}  "
+         f"({100.0*total_difs/total_bases:.5f}% global)",
+         f"indels        : {tot_ind} eventos, {tot_ind_bp} bp, "
+         f"dos quais {tot_ind_n} bp sao 'n' de gap de scaffold "
+         f"({100.0*tot_ind_n/tot_ind_bp if tot_ind_bp else 0:.0f}%)", "",
+         "A divergencia que conta para separar linhagem e' a de SUBSTITUICAO.",
+         "Indel longo contra gap de scaffold e' artefato de montagem.", "",
          f"media por janela      : {media:.2f}",
          f"variancia             : {var:.2f}",
          f"indice de dispersao   : {disp:.2f}   (Poisson = 1,0)",
@@ -112,7 +140,7 @@ def main():
          f"previstas sob Poisson", ""]
 
     # distribuicao
-    L.append("Distribuicao de diferencas por janela:")
+    L.append("Distribuicao de SUBSTITUICOES por janela:")
     faixas = [(0, 0), (1, 2), (3, 5), (6, 10), (11, 20), (21, 50), (51, 10**9)]
     for lo, hi in faixas:
         k = sum(1 for x in contagens if lo <= x <= hi)

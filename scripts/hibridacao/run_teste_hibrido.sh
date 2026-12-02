@@ -107,7 +107,10 @@ samtools coverage "$OUT/${AMOSTRA}.bam" > "$OUT/cobertura_por_contig.tsv" \
 # justamente o heterozigoto que se quer medir.
 echo "=============== 2. VARIANTES"
 if [ ! -s "$OUT/${AMOSTRA}.vcf.gz" ]; then
-    bcftools mpileup -f "$ASM" -a AD,DP -q 20 -Q 20 -d 300 \
+    # -d 2000: o teto de profundidade do mpileup precisa ficar BEM acima da
+    # cobertura real, senao sitio de cobertura normal e' truncado e a VAF sai
+    # distorcida. Esta amostra tem ~208x, e o teto de 300 ja cortava.
+    bcftools mpileup -f "$ASM" -a AD,DP -q 20 -Q 20 -d 2000 \
         -Ou "$OUT/${AMOSTRA}.bam" 2> "$LOGS/mpileup_${AMOSTRA}.log" \
       | bcftools call -m -v -Oz -o "$OUT/${AMOSTRA}.vcf.gz" \
         2>> "$LOGS/mpileup_${AMOSTRA}.log" \
@@ -120,8 +123,15 @@ echo "  variantes: $(bcftools view -H "$OUT/${AMOSTRA}.vcf.gz" | wc -l)"
 
 # -- 3. espectro alelico -------------------------------------------------------
 echo "=============== 3. ESPECTRO ALELICO"
+# Profundidade tipica medida nos contigs GRANDES, que sao o genoma de verdade:
+# a mediana sobre todos os contigs seria arrastada pelos pequenos de cobertura
+# baixa, e a janela util sairia errada.
+DP_MED=$(awk 'NR>1 && $3>=50000 {print $7}' "$OUT/cobertura_por_contig.tsv" \
+         | sort -n | awk '{a[NR]=$1} END{if(NR) printf "%.0f", a[int((NR+1)/2)]}')
+echo "  profundidade mediana nos contigs >=50 kb: ${DP_MED:-?}x"
 python3 scripts/hibridacao/espectro_alelico.py \
     --vcf "$OUT/${AMOSTRA}.vcf.gz" --amostra "$AMOSTRA" --genoma-mb "$MB" \
+    ${DP_MED:+--dp-mediana "$DP_MED"} \
     --out "$OUT/espectro_alelico.txt" || falhou "espectro alelico"
 
 # -- 4. blocos de divergencia (opcional) ---------------------------------------
