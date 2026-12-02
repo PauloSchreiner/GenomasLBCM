@@ -7,11 +7,21 @@ real nesta montagem: o `NODE_3` de SF118, com 695 kb e cobertura de levedura,
 tem na string de k-meros `9606:5 ... 9606:3 ... 9606:3` - onze k-meros humanos
 num contig de 695 mil bases. Filtrar por LCA descartaria genoma de verdade.
 
-O criterio aqui e' a FRACAO DE K-MEROS do contig atribuida a cada clado de
-topo. Um contig bacteriano de verdade tem a maioria dos seus k-meros batendo em
-bacteria; um contig de levedura tem ~0,1% de hits dispersos, porque o banco
-padrao do Kraken2 tem cobertura fungica pobre e quase todo k-mero de uma
-levedura nao descrita sai como `0:` (nao classificado).
+O criterio e' a fracao dos k-meros **CLASSIFICADOS** - nao de todos - atribuida
+a um clado contaminante. A distincao importa: num contig bacteriano de 500 nt
+desta montagem, 94% dos k-meros saem como `0:` e so ~6% sao classificados, mas
+**100% dos classificados** sao bacterianos. Medido sobre o total, um contig
+bacteriano puro aparece com "6% de bacteria" e escapa de qualquer limiar
+razoavel - foi o que aconteceu na primeira versao deste script, que nao
+removeu nada.
+
+A fracao alta de `0:` nao e' sinal de levedura: e' sinal de que o banco padrao
+do Kraken2 tem cobertura pobre para qualquer coisa fora dos grandes grupos de
+referencia, inclusive para bacteria em regiao pouco conservada.
+
+Para a razao significar algo, exige-se tambem um minimo de k-meros
+classificados: um contig de levedura com tres k-meros classificados, todos
+humanos por acaso, teria razao 1,0 sem ser humano.
 
 CONTIG NAO CLASSIFICADO FICA. Para uma especie nao descrita, a maior parte do
 genoma cai em `0:`; descartar o nao classificado apagaria o organismo.
@@ -102,9 +112,12 @@ def main():
     ap.add_argument("--out-manter", required=True, help="IDs a manter, um por linha")
     ap.add_argument("--out-remover", required=True)
     ap.add_argument("--report", required=True)
-    ap.add_argument("--limiar", type=float, default=0.30,
-                    help="fracao de k-meros de um clado contaminante para "
-                         "descartar o contig (default: 0.30)")
+    ap.add_argument("--limiar", type=float, default=0.80,
+                    help="fracao dos k-meros CLASSIFICADOS que precisa ser de um "
+                         "clado contaminante para descartar (default: 0.80)")
+    ap.add_argument("--min-kmeros", type=int, default=20,
+                    help="minimo de k-meros classificados para a razao valer "
+                         "(default: 20)")
     args = ap.parse_args()
 
     pai, nome = ler_ktaxonomy(args.ktaxonomy)
@@ -129,15 +142,21 @@ def main():
         if total_k == 0:
             total_k = 1
         fr = {k: v / total_k for k, v in por_clado.items()}
-        pior = max(((k, v) for k, v in fr.items() if k in CONTAMINANTES.values()),
+        n_class = total_k - por_clado["nao_classificado"]
+        # razao entre os CLASSIFICADOS, nao entre todos
+        pior = max(((k, por_clado[k] / n_class if n_class else 0.0)
+                    for k in CONTAMINANTES.values()),
                    key=lambda kv: kv[1], default=("-", 0.0))
-        veredito = "remover" if pior[1] >= args.limiar else "manter"
+        veredito = ("remover"
+                    if pior[1] >= args.limiar and n_class >= args.min_kmeros
+                    else "manter")
         (remover if veredito == "remover" else manter).append(cid)
         chave = pior[0] if veredito == "remover" else "mantido"
         tot[chave][0] += 1
         tot[chave][1] += tam
         linhas.append({
             "contig": cid, "tamanho": tam, "kmeros": total_k,
+            "kmeros_class": n_class,
             "f_nao_class": fr.get("nao_classificado", 0.0),
             "f_fungi": fr.get("Fungi", 0.0),
             "f_bacteria": fr.get("Bacteria", 0.0),
@@ -146,7 +165,7 @@ def main():
             "f_archaea": fr.get("Archaea", 0.0),
             "f_viruses": fr.get("Viruses", 0.0),
             "clado_dominante_contaminante": pior[0],
-            "fracao": pior[1], "veredito": veredito,
+            "fracao_entre_classificados": pior[1], "veredito": veredito,
         })
 
     cols = list(linhas[0]) if linhas else []
@@ -174,8 +193,9 @@ def main():
     g1k_mant = [t for t in mant if t >= 1000]
 
     L = [f"CLASSIFICACAO DE CONTIGS POR CLADO - {args.amostra}", "=" * 72, "",
-         f"limiar: contig descartado se >= {100*args.limiar:.0f}% dos seus k-meros "
-         f"forem de um clado contaminante", "",
+         f"limiar: contig descartado se >= {100*args.limiar:.0f}% dos k-meros "
+         f"CLASSIFICADOS forem de um clado contaminante,",
+         f"        com pelo menos {args.min_kmeros} k-meros classificados", "",
          f"{'categoria':24s} {'contigs':>8s} {'bases':>14s}"]
     for k in sorted(tot, key=lambda k: -tot[k][1]):
         L.append(f"{k:24s} {tot[k][0]:8d} {tot[k][1]:14,d}")
@@ -192,16 +212,30 @@ def main():
     # levedura, ou so engordando a contagem de contigs pequenos?
     rem_g1k = [l["tamanho"] for l in linhas
                if l["veredito"] == "remover" and l["tamanho"] >= 1000]
+    # A pergunta que decide se vale REMONTAR nao e' se o N50 muda - ele muda por
+    # aritmetica, porque o denominador encolhe. E' se existe contig GRANDE
+    # contaminado, ou seja, quimerico. Se o contaminante vive todo em contigs
+    # pequenos e separados, as reads dele nunca se juntaram as da levedura no
+    # grafo de de Bruijn, e remontar sem elas nao mudaria um contig de levedura.
+    grandes_rem = [l for l in linhas
+                   if l["veredito"] == "remover" and l["tamanho"] >= 10000]
     L += ["Leitura:", ""]
-    if n50(g1k_mant) <= n50(g1k_todos) * 1.05:
-        L += ["  O N50 praticamente NAO MUDA ao remover o contaminante. Ou seja, o",
-              "  contaminante nao estava fragmentando o genoma da levedura - estava",
-              "  apenas engordando a contagem de contigs. Remontar sem ele nao",
-              "  melhoraria a montagem da levedura; filtrar os contigs basta."]
+    if not grandes_rem:
+        L += ["  NENHUM contig >=10 kb foi classificado como contaminante. O",
+              "  contaminante vive inteiro em contigs pequenos e separados, logo as",
+              "  reads dele nunca se juntaram as da levedura no grafo de de Bruijn.",
+              "  REMONTAR SEM ELAS NAO MUDARIA NENHUM CONTIG DE LEVEDURA - filtrar",
+              "  os contigs e' equivalente, e nao corre o risco de remover read de",
+              "  regiao conservada da propria levedura.",
+              "",
+              "  O N50 muda por aritmetica: o denominador encolhe. Isso melhora a",
+              "  METRICA relatada, nao a montagem."]
     else:
-        L += ["  O N50 MELHORA ao remover o contaminante, o que merece investigacao:",
-              "  pode indicar contigs quimericos (levedura + contaminante no mesmo",
-              "  contig), e nesse caso remontar tem efeito real."]
+        L += [f"  ATENCAO: {len(grandes_rem)} contigs >=10 kb classificados como",
+              "  contaminante. Contig grande e contaminado levanta suspeita de",
+              "  QUIMERA (levedura e contaminante no mesmo contig), e nesse caso",
+              "  remontar sem as reads do contaminante tem efeito real. Conferir",
+              "  cobertura e GC desses contigs antes de decidir."]
     if rem_g1k:
         L += ["",
               f"  {len(rem_g1k)} contigs descartados tem >=1 kb "
@@ -209,7 +243,8 @@ def main():
         for l in sorted((l for l in linhas if l["veredito"] == "remover"),
                         key=lambda l: -l["tamanho"])[:8]:
             L.append(f"    {l['contig'][:52]:52s} {l['tamanho']:9,d} nt  "
-                     f"{l['clado_dominante_contaminante']} {100*l['fracao']:.0f}%")
+                     f"{l['clado_dominante_contaminante']} "
+                     f"{100*l['fracao_entre_classificados']:.0f}%")
     L += ["", "=" * 72]
     open(args.report, "w").write("\n".join(L) + "\n")
     print("\n".join(L))
