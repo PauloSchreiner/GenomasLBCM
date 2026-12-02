@@ -51,7 +51,18 @@ export PATH="$WRAP:$HOME/miniforge3/envs/genomas/bin:$PATH"
 
 OUT="results/07_hibridacao/${AMOSTRA}"; mkdir -p "$OUT"
 LOGS="results/logs/07_hibridacao"; mkdir -p "$LOGS"
-ASM="results/02_assembly/${AMOSTRA}/final_assembly.fasta"
+# Usa a montagem DESCONTAMINADA quando existe. Nao e' cosmetica: read
+# bacteriana que se desencontra do seu proprio contig vai parar em regiao
+# conservada da levedura e produz variante de frequencia BAIXA - exatamente a
+# faixa do histograma onde vive a assinatura de "mistura". Deixar o
+# contaminante na referencia contaminaria a leitura do teste.
+ASM="results/08_descontaminacao/${AMOSTRA}_limpo.fasta"
+if [ ! -s "$ASM" ]; then
+    echo "[AVISO] sem montagem limpa; usando a montagem bruta."
+    echo "[AVISO] Rodar antes scripts/descontaminacao/ para nao poluir a faixa"
+    echo "[AVISO] de baixa frequencia do espectro alelico."
+    ASM="results/02_assembly/${AMOSTRA}/final_assembly.fasta"
+fi
 R1="results/01_clean_data/${AMOSTRA}_1.fastq.gz"
 R2="results/01_clean_data/${AMOSTRA}_2.fastq.gz"
 
@@ -116,7 +127,8 @@ python3 scripts/hibridacao/espectro_alelico.py \
 # -- 4. blocos de divergencia (opcional) ---------------------------------------
 if [ -n "$REF_BLOCOS" ]; then
     echo "=============== 4. BLOCOS DE DIVERGENCIA vs $REF_BLOCOS"
-    REF="results/02_assembly/${REF_BLOCOS}/final_assembly.fasta"
+    REF="results/08_descontaminacao/${REF_BLOCOS}_limpo.fasta"
+    [ -s "$REF" ] || REF="results/02_assembly/${REF_BLOCOS}/final_assembly.fasta"
     [ -s "$REF" ] || falhou "falta $REF"
     minimap2 -cx asm5 --cs -t 4 "$REF" "$ASM" > "$OUT/vs_${REF_BLOCOS}.paf" \
         2> "$LOGS/minimap2_asm_${AMOSTRA}.log" || falhou "minimap2 asm5"
