@@ -194,6 +194,14 @@ containers:
   # referencia ao longo da query - o que inflou o span e produziu 30% de
   # identidade onde o valor real e' 99,45%.
   emboss: "docker://quay.io/biocontainers/emboss:6.6.0--h0f19ade_14"
+  # --- teste de hibridacao / estrutura de alelos ---
+  # Mapear as reads de volta na PROPRIA montagem e olhar o espectro de
+  # frequencia alelica e' o teste que separa, de uma vez, organismo haploide,
+  # hibrido diploide e mistura de dois organismos: cada um produz um pico em
+  # posicao diferente do histograma.
+  minimap2: "docker://quay.io/biocontainers/minimap2:2.28--he4a0461_3"
+  samtools: "docker://quay.io/biocontainers/samtools:1.21--h50ea8bc_0"
+  bcftools: "docker://quay.io/biocontainers/bcftools:1.21--h3a4d415_1"
   # --- caracterizacao ---
   tidk: "docker://quay.io/biocontainers/tidk:0.3.3--hef77e2b_0"
   fastani: "docker://quay.io/biocontainers/fastani:1.34--hb66fcc3_7"
