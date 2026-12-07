@@ -67,7 +67,28 @@ phylogenomics:
 # Um bloco por clado = uma analise filogenomica independente.
 # Obrigatorio: busco_lineage. Os genomas vao em
 # data/phylogenomics/<clado>/genomes/ com prefixo SAMPLE_/REF_/OUTGROUP_.
-clades: {}
+clades:
+  # Posicionamento do Ogataea sp. R0003 (tubo submetido como SF109) dentro do
+  # genero. 17 taxons: a amostra, 14 referencias e 2 outgroups.
+  #
+  # Ogataea minuta esta no painel porque e' a ESPECIE-TIPO do genero. Sem ela
+  # nao se afirma nada sobre pertencer ou nao a Ogataea sensu stricto - e essa
+  # e' a pergunta que os cinco marcadores nao alcancam, ja que a literatura
+  # reconhece ao menos cinco generos nao descritos dentro de Ogataea.
+  #
+  # DOIS outgroups, ambos de Pichiaceae mas fora de Ogataea (Komagataella
+  # phaffii, Kuraishia capsulata): um outgroup unico e distante atrai
+  # artificialmente o ramo mais divergente do ingroup, e com dois da' para
+  # checar se a raiz e' estavel.
+  #
+  # GCA e GCF do mesmo par NAO entram juntas - sao a mesma montagem em GenBank
+  # e RefSeq, e duas pontas identicas seriam artefato.
+  ogataea:
+    busco_lineage: saccharomycetes_odb12
+    # 14 de 17 (~82%). O default global de 4 foi pensado para clado com poucas
+    # referencias; aqui deixaria entrar gene presente em 23% dos taxons e
+    # encheria a supermatriz de gap.
+    min_taxa_per_gene: 14
   # exemplo:
   # metschnikowiaceae:
   #   busco_lineage: saccharomycetes_odb12
