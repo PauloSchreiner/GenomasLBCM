@@ -14,7 +14,7 @@
 | **SF104** | o pretendido ✓ | 33 contigs, N50 1,33 Mb, BUSCO 99,3% | **5.353 genes, BUSCO prot 97,5%** | **completo** |
 | **SF118** | o pretendido ✓ | **166 contigs** ≥1 kb após filtrar (419 incluía 253 bacterianos), N50 323 kb, BUSCO 98,9% | **5.718 genes, BUSCO prot 96,9%** | **completo**, filtrar 1,36 Mb de bactéria |
 | SF072 | grupo **SF090/SF118/SF119** (genoma não diz qual) + pretendido a ~7% | 185 contigs (181 após filtrar) | — | mistura, **não híbrido** |
-| SF109 | ***Ogataea* sp. R0003** | 143 contigs + **mitogenoma circular 45 kb** | — | troca de tubo; **espécie não descrita, identificada** |
+| SF109 | ***Ogataea* sp. R0003** | 142 contigs ≥1 kb + **mitogenoma circular 45 kb** | **5.426 genes, BUSCO prot 96,6%** | troca de tubo; **espécie não descrita, com filogenômica e anotação** |
 
 Registros completos:
 - `provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md` — como o problema foi
@@ -57,6 +57,7 @@ Registros completos:
 | Filogenômica | `phylogenomics` | **módulo inteiro rodado em dado real** no clado `ogataea`: 17 táxons, 2.295 genes, concatenada + árvores por gene + ASTRAL + gCF. Nada mais pendente |
 | Barcodes | `barcodes` | script validado; a regra nunca rodou pelo Snakemake |
 | Anotação funcional | — | bancos prontos, regras **não escritas** |
+| Anotação estrutural de SF109 | — | **feita**; via de metanol confirmada no proteoma |
 | Secretoma | — | só plano: `docs/PLANO_SECRETOMA.md` |
 
 ## 4. Próximos passos, por retorno
@@ -344,3 +345,45 @@ posterior local.
 
 GenBank e RefSeq do mesmo acesso. Baixar `--n 2` de um táxon costuma trazer o par, e
 mantê-los põe **pontas idênticas** na árvore. Conferir antes de montar o painel.
+
+---
+
+## 11. Código genético: testar, não assumir
+
+A tabela de tradução vinha de argumento taxonômico. O peso é alto: em SF104,
+**3.204 das 5.353 proteínas** diferem entre as tabelas 1 e 12, e um erro ali é
+sistemático em todo o proteoma sem aparecer em nenhuma métrica.
+
+**Teste:** espécies do clado CUG-Ser1 têm um seril-tRNA de anticódon CAG, quimérico.
+Rodar `tRNAscan-SE -E -s <saida>` e, para o tRNA de anticódon CAG, comparar o escore
+do modelo **Leu** contra o do **Ser**.
+
+**A coluna `Type` da saída padrão NÃO serve:** é derivada do anticódon pelo código
+padrão, e anticódon CAG sempre sai como Leu. A primeira versão do teste deu zero em
+todas as amostras, inclusive no controle positivo.
+
+**Sempre incluir controle positivo.** SF104 (Metschnikowiaceae, CUG-Ser1) é o
+controle aqui. Foi ele que revelou que o teste estava vazio — sem ele, "ausente em
+SF109" teria passado por confirmação.
+
+Resultados: SF104 Leu 77,1 / **Ser 86,9** (tabela 12 ✓); SF109 **Leu 74,9** / Ser 61,0
+(tabela 1 ✓); SF118 **Leu 60,2** / Ser 33,4 (tabela 1 ✓).
+Ver `provenance/codigo_genetico/`.
+
+## 12. Testar presença de via metabólica exige controle negativo
+
+A via de utilização de metanol foi testada no proteoma de R0003 por BLAST contra
+referências de *Ogataea*/*Komagataella*. **SF104 e SF118 entraram como controles
+negativos** — e foi o que deu escala ao resultado:
+
+- **AOX (álcool oxidase), a enzima-assinatura: presente só em R0003** (três
+  parálogos, 94,7% / 85,7% / 83,9%, ~663 aa), ausente nas outras duas
+- Os outros seis genes aparecem nas três, porque têm função geral (catalase,
+  detoxificação de formaldeído, peroxissomo) — mas com identidades sistematicamente
+  menores
+
+Sem os controles, "gene presente em R0003" não significaria nada: metade da via
+está em qualquer levedura.
+
+**Ressalva:** presença de gene não é fisiologia. O que o dado sustenta é que a
+maquinaria está lá e íntegra.

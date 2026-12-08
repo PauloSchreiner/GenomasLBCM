@@ -1,0 +1,17 @@
+# BUSCO version is: 6.1.0 
+# The lineage dataset is: saccharomycetes_odb12 (Creation date: 2026-05-22, number of genomes: 75, number of BUSCOs: 2319)
+# Summarized benchmarking in BUSCO notation for file /home/paulo/GenomasLBCM/results/03_annotation/SF109/SF109.proteins.fa
+# BUSCO was run in mode: proteins
+
+	***** Results: *****
+
+	C:96.6%[S:96.3%,D:0.2%],F:0.7%,M:2.7%,n:2319	   
+	2239	Complete BUSCOs (C)			   
+	2234	Complete and single-copy BUSCOs (S)	   
+	5	Complete and duplicated BUSCOs (D)	   
+	17	Fragmented BUSCOs (F)			   
+	63	Missing BUSCOs (M)			   
+	2319	Total BUSCO groups searched		   
+
+Dependencies and versions:
+	hmmsearch: 3.4

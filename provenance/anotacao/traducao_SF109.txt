@@ -1,0 +1,7 @@
+TRADUCAO DE CDS - tabela 1
+==============================================
+CDS traduzidos            : 5426
+CDS com tamanho nao-multiplo de 3 : 15
+Proteinas com stop interno: 0
+Proteinas que DIFEREM da tabela 1: 0  (0.0%)
+==============================================

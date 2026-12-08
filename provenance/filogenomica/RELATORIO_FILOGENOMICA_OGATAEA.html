@@ -426,17 +426,15 @@ cresce mais alto &mdash; o teste separa as duas hist&oacute;rias.</p></div>
 <div><h4>Fermenta&ccedil;&atilde;o de L-arabinose</h4>
 <p>Caracter&iacute;stica de <em class="sp">arabinofermentans</em>, do mesmo clado. Vale no painel
 fisiol&oacute;gico.</p></div>
-<div><h4>Via de metanol no genoma</h4>
-<p>Alcool oxidase (<code>AOX</code>/<code>MOX</code>), dihidroxiacetona sintase
-(<code>DAS</code>), catalase (<code>CTA1</code>) e maquinaria peroxissomal &mdash;
-verific&aacute;veis <em>in silico</em> pela anota&ccedil;&atilde;o, antes da bancada.</p></div>
+<div style="border-left:3px solid var(--mark)"><h4>Via de metanol no genoma
+<span class="tag yes" style="margin-left:6px">confirmada</span></h4>
+<p>A via completa est&aacute; presente, com <strong>tr&ecirc;s par&aacute;logos de AOX</strong>.
+Ver se&ccedil;&atilde;o&nbsp;07.</p></div>
 </div>
 <div class="measure">
-<p class="note">A &uacute;ltima predi&ccedil;&atilde;o &eacute; a mais &uacute;til no curto prazo: a anota&ccedil;&atilde;o estrutural
-do genoma, j&aacute; planejada, pode <strong>testar a hip&oacute;tese de metilotrofia sem bancada</strong>.
-Presen&ccedil;a dos genes n&atilde;o garante a fisiologia, mas aus&ecirc;ncia praticamente a exclui &mdash; e
-seria o resultado mais interessante, porque significaria uma segunda perda independente
-da caracter&iacute;stica dentro do mesmo clado.</p>
+<p class="note">A &uacute;ltima predi&ccedil;&atilde;o <strong>j&aacute; foi testada</strong>, e confirmada:
+a anota&ccedil;&atilde;o estrutural saiu e a via de metanol est&aacute; completa no genoma. Ver a
+se&ccedil;&atilde;o&nbsp;07. As demais seguem para a bancada.</p>
 </div>
 
 <h2><span class="n">06</span> Coalesc&ecirc;ncia e concord&acirc;ncia entre genes</h2>
@@ -570,7 +568,111 @@ apenas o bootstrap transmite mais certeza do que o dado tem.</p>
 conclus&atilde;o &eacute; justamente o de maior concord&acirc;ncia da &aacute;rvore.</p>
 </div>
 
-<h2><span class="n">07</span> M&eacute;todos e log de comandos</h2>
+<h2><span class="n">07</span> Anota&ccedil;&atilde;o, e o teste da predi&ccedil;&atilde;o</h2>
+<div class="measure">
+<p>A anota&ccedil;&atilde;o estrutural do genoma foi feita a partir da montagem descontaminada
+(280 scaffolds, 14,10 Mb), com <strong>tabela de tradu&ccedil;&atilde;o 1</strong> e semente
+<code>debaryomyces_hansenii</code> para o treinamento do Augustus.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>M&eacute;trica</th><th class="num">SF104</th><th class="num">SF118</th>
+<th class="num">R0003</th></tr></thead>
+<tbody>
+<tr><td>Genes preditos</td><td class="num">5.353</td><td class="num">5.718</td>
+    <td class="num">5.426</td></tr>
+<tr><td>BUSCO do proteoma</td><td class="num">97,5%</td><td class="num">96,9%</td>
+    <td class="num">96,6%</td></tr>
+<tr><td>Duplicados</td><td class="num">0,1%</td><td class="num">0,2%</td>
+    <td class="num">0,2%</td></tr>
+<tr><td>Prote&iacute;nas com stop interno</td><td class="num">0</td><td class="num">&mdash;</td>
+    <td class="num">0</td></tr>
+<tr><td>Tabela de tradu&ccedil;&atilde;o</td><td class="num">12</td><td class="num">1</td>
+    <td class="num">1</td></tr>
+</tbody></table></div>
+
+<div class="measure">
+<h3>O c&oacute;digo gen&eacute;tico foi testado no genoma, n&atilde;o assumido</h3>
+<p>A tabela de tradu&ccedil;&atilde;o vinha de argumento taxon&ocirc;mico. Como o peso &eacute; alto &mdash; em
+SF104, 3.204 das 5.353 prote&iacute;nas diferem entre as tabelas 1 e 12 &mdash; testamos no
+pr&oacute;prio genoma: esp&eacute;cies do clado CUG-Ser1 carregam um seril-tRNA de anticodon CAG,
+qu&iacute;merico, que decodifica CUG como serina.</p>
+<p>Modelos de covari&acirc;ncia por isotipo (<code>tRNAscan-SE --isospecific</code>) resolvem,
+porque a coluna de tipo da sa&iacute;da padr&atilde;o &eacute; derivada do anticodon pelo c&oacute;digo padr&atilde;o e
+sempre diz &ldquo;Leu&rdquo;:</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Amostra</th><th>Clado</th><th class="num">escore Leu</th>
+<th class="num">escore Ser</th><th>Veredito</th></tr></thead>
+<tbody>
+<tr><td>SF104</td><td>Metschnikowiaceae &mdash; <strong>controle positivo</strong></td>
+    <td class="num">77,1</td><td class="num"><strong>86,9</strong></td>
+    <td>CUG-Ser1 &rarr; tabela 12 &#10003;</td></tr>
+<tr class="ours"><td>R0003</td><td><em class="sp">Ogataea</em>, Pichiaceae</td>
+    <td class="num"><strong>74,9</strong></td><td class="num">61,0</td>
+    <td>c&oacute;digo padr&atilde;o &rarr; tabela 1 &#10003;</td></tr>
+<tr><td>SF118</td><td>Phaffomycetales</td>
+    <td class="num"><strong>60,2</strong></td><td class="num">33,4</td>
+    <td>c&oacute;digo padr&atilde;o &rarr; tabela 1 &#10003;</td></tr>
+</tbody></table></div>
+
+<div class="measure">
+<p class="note">O controle positivo foi o que validou o teste &mdash; e, antes dele, o que
+revelou que a primeira vers&atilde;o do teste n&atilde;o discriminava nada. Sem SF104 no painel,
+&ldquo;ausente em R0003&rdquo; teria passado por confirma&ccedil;&atilde;o.</p>
+
+<h3>A via de metanol est&aacute; completa &mdash; e a AOX &eacute; exclusiva de R0003</h3>
+<p>A predi&ccedil;&atilde;o da se&ccedil;&atilde;o&nbsp;05 era test&aacute;vel no proteoma. SF104 e SF118, que n&atilde;o s&atilde;o
+metilotr&oacute;ficos, entram como <strong>controles negativos</strong>: sem eles, &ldquo;gene
+presente&rdquo; n&atilde;o teria escala.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Enzima</th><th class="num">R0003</th><th class="num">SF104</th>
+<th class="num">SF118</th></tr></thead>
+<tbody>
+<tr class="ours"><td><strong>AOX &mdash; &aacute;lcool oxidase</strong><br>
+    <span class="hab">enzima-assinatura, espec&iacute;fica de metil&oacute;trofo</span></td>
+    <td class="num"><strong>94,7%</strong></td>
+    <td class="num"><span class="tag no">ausente</span></td>
+    <td class="num"><span class="tag no">ausente</span></td></tr>
+<tr><td>FLD1 &mdash; formalde&iacute;do desidrogenase</td><td class="num">90,0%</td>
+    <td class="num">79,9%</td><td class="num">74,5%</td></tr>
+<tr><td>FDH1 &mdash; formato desidrogenase</td><td class="num">83,2%</td>
+    <td class="num">59,0%</td><td class="num">68,7%</td></tr>
+<tr><td>CTA1 &mdash; catalase</td><td class="num">80,0%</td>
+    <td class="num">66,5%</td><td class="num">60,2%</td></tr>
+<tr><td>DAK &mdash; dihidroxiacetona quinase</td><td class="num">69,1%</td>
+    <td class="num">50,1%</td><td class="num">45,5%</td></tr>
+<tr><td>DAS &mdash; dihidroxiacetona sintase</td><td class="num">66,8%</td>
+    <td class="num">40,9%</td><td class="num">43,1%</td></tr>
+<tr><td>PEX5 &mdash; peroxina</td><td class="num">54,4%</td>
+    <td class="num">41,6%</td><td class="num">43,3%</td></tr>
+</tbody></table></div>
+
+<div class="verdict">
+<p><strong>R0003 tem a via de utiliza&ccedil;&atilde;o de metanol completa, com tr&ecirc;s par&aacute;logos de
+AOX</strong> (94,7%, 85,7% e 83,9% de identidade, todos de ~663 aa). O melhor &eacute; gene
+&iacute;ntegro: 663 aa, inicia em metionina, sem stop interno.</p>
+<p>Fam&iacute;lia g&ecirc;nica expandida, como o <code>AOX1</code>/<code>AOX2</code> de
+<em class="sp">Komagataella phaffii</em> &mdash; n&atilde;o apenas presen&ccedil;a, mas duplica&ccedil;&atilde;o.</p>
+</div>
+
+<div class="measure">
+<p>Os demais genes aparecem nas tr&ecirc;s amostras porque t&ecirc;m fun&ccedil;&otilde;es gerais &mdash; catalase,
+detoxifica&ccedil;&atilde;o de formalde&iacute;do, biog&ecirc;nese de peroxissomo. Mas as identidades em R0003
+s&atilde;o sistematicamente mais altas, compat&iacute;vel com serem as vers&otilde;es dedicadas &agrave; via, e
+n&atilde;o os ort&oacute;logos de fun&ccedil;&atilde;o geral.</p>
+
+<p class="note warn"><strong>Presen&ccedil;a de gene n&atilde;o &eacute; fisiologia.</strong> A via pode estar
+presente e n&atilde;o funcional &mdash; regula&ccedil;&atilde;o quebrada, pseudogeniza&ccedil;&atilde;o parcial. O que o
+dado sustenta &eacute; que <strong>a maquinaria est&aacute; l&aacute; e &iacute;ntegra</strong>, o que torna
+crescimento em metanol a predi&ccedil;&atilde;o de bancada mais prov&aacute;vel &mdash; e um resultado negativo,
+muito mais interessante, porque seria perda de fun&ccedil;&atilde;o com genes preservados.</p>
+</div>
+
+<h2><span class="n">08</span> M&eacute;todos e log de comandos</h2>
 <div class="measure">
 <p>Toda a an&aacute;lise roda pelo Snakemake, em containers Apptainer com vers&atilde;o fixada.
 Os comandos abaixo s&atilde;o as invoca&ccedil;&otilde;es <em>reais</em>, extra&iacute;das dos logs das pr&oacute;prias
@@ -632,14 +734,31 @@ astral -i genetrees.treefile -o astral.treefile -t 4</pre></details>
 <b># O ASTER 1.3 do container NAO tem opcao de posterior local: `-u 2` nao</b>
 <b># existe e termina em segfault. O gCF do IQ-TREE substitui com vantagem.</b></pre></details>
 
-<details><summary>7. Figuras</summary>
+<details><summary>7. Anota&ccedil;&atilde;o, c&oacute;digo gen&eacute;tico e via de metanol</summary>
+<pre><b># anotacao estrutural, partindo da montagem DESCONTAMINADA</b>
+funannotate sort    -i SF109_limpo.fasta -o 01_sorted.fasta -b contig
+funannotate mask    -i 01_sorted.fasta -o 02_masked.fasta -m tantan
+funannotate predict -i 02_masked.fasta -o 03_predict -s SF109 \
+    --busco_seed_species debaryomyces_hansenii --busco_db saccharomycetes \
+    --organism fungus --EVM_HOME "$EVM_HOME" --cpus 6
+python3 scripts/translate_cds.py --cds SF109.cds.fa --out SF109.proteins.fa --table 1
+
+<b># codigo genetico: modelos por ISOTIPO, nao a coluna derivada do anticodon</b>
+tRNAscan-SE -E -o SF109.iso.txt -s SF109.isospecific.txt --thread 2 SF109_limpo.fasta
+
+<b># via de metanol: referencias de Ogataea/Komagataella contra o proteoma,</b>
+<b># com SF104 e SF118 como controles NEGATIVOS</b>
+blastp -query via_metanol_ref.faa -db &lt;proteoma&gt; -evalue 1e-20 \
+       -outfmt "6 qseqid sseqid pident length qlen slen evalue bitscore"</pre></details>
+
+<details><summary>8. Figuras</summary>
 <pre>python3 scripts/phylogenomics/plot_tree_svg.py     --treefile naopart.treefile --out fig1_concatenada.svg     --max-bl 0.42 --titulo "..." --legenda "..."
 
 python3 scripts/phylogenomics/plot_tree_svg.py \
     --treefile concord.cf.tree --out fig2_concordancia.svg \
     --destaque-abaixo 70 --max-bl 0.42 --titulo "..." --legenda "..."</pre></details>
 
-<h2><span class="n">08</span> Ressalvas</h2>
+<h2><span class="n">09</span> Ressalvas</h2>
 <div class="measure">
 <h3>A an&aacute;lise particionada estourou a mem&oacute;ria, e isso mudou o m&eacute;todo</h3>
 <p>A primeira corrida usava uma parti&ccedil;&atilde;o por gene &mdash; 2.295 delas. Consumiu ~6&nbsp;h de CPU
