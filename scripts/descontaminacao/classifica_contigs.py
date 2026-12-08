@@ -46,6 +46,12 @@ CONTAMINANTES = {
 }
 FUNGI = 4751
 
+# Clados que de fato discriminam contaminante de levedura. O denominador da
+# razao usa apenas estes: qualquer outra atribuicao (root, cellular organisms,
+# Eukaryota, Opisthokonta) e' ancestral comum de fungo E dos contaminantes, e
+# portanto nao distingue nada.
+CLADOS_INFORMATIVOS = tuple(CONTAMINANTES.values()) + ("Fungi",)
+
 
 def ler_ktaxonomy(caminho):
     """taxid -> parent. O arquivo e' 'taxid | parent | rank | ... | nome'."""
@@ -116,7 +122,7 @@ def main():
                     help="fracao dos k-meros CLASSIFICADOS que precisa ser de um "
                          "clado contaminante para descartar (default: 0.80)")
     ap.add_argument("--min-kmeros", type=int, default=20,
-                    help="minimo de k-meros classificados para a razao valer "
+                    help="minimo de k-meros INFORMATIVOS para a razao valer "
                          "(default: 20)")
     args = ap.parse_args()
 
@@ -142,13 +148,22 @@ def main():
         if total_k == 0:
             total_k = 1
         fr = {k: v / total_k for k, v in por_clado.items()}
+        # Denominador: SO os k-meros atribuidos a um clado que distingue
+        # contaminante de levedura. k-mero que resolve apenas em `root`,
+        # `cellular organisms` ou `Eukaryota` e' compartilhado por tudo e nao
+        # informa nada - contá-lo dilui a fracao do clado real.
+        #
+        # Foi assim que o NODE_71 de SF072 escapou: 8,8 kb de Escherichia coli
+        # com 856 k-meros classificados, dos quais 618 em `root`. A fracao de
+        # bacteria caia para 18%, abaixo do limiar de 80%, e o contig
+        # sobrevivia a filtragem.
+        informativos = sum(por_clado[k] for k in CLADOS_INFORMATIVOS)
         n_class = total_k - por_clado["nao_classificado"]
-        # razao entre os CLASSIFICADOS, nao entre todos
-        pior = max(((k, por_clado[k] / n_class if n_class else 0.0)
+        pior = max(((k, por_clado[k] / informativos if informativos else 0.0)
                     for k in CONTAMINANTES.values()),
                    key=lambda kv: kv[1], default=("-", 0.0))
         veredito = ("remover"
-                    if pior[1] >= args.limiar and n_class >= args.min_kmeros
+                    if pior[1] >= args.limiar and informativos >= args.min_kmeros
                     else "manter")
         (remover if veredito == "remover" else manter).append(cid)
         chave = pior[0] if veredito == "remover" else "mantido"
@@ -157,6 +172,7 @@ def main():
         linhas.append({
             "contig": cid, "tamanho": tam, "kmeros": total_k,
             "kmeros_class": n_class,
+            "kmeros_informativos": informativos,
             "f_nao_class": fr.get("nao_classificado", 0.0),
             "f_fungi": fr.get("Fungi", 0.0),
             "f_bacteria": fr.get("Bacteria", 0.0),
@@ -194,8 +210,11 @@ def main():
 
     L = [f"CLASSIFICACAO DE CONTIGS POR CLADO - {args.amostra}", "=" * 72, "",
          f"limiar: contig descartado se >= {100*args.limiar:.0f}% dos k-meros "
-         f"CLASSIFICADOS forem de um clado contaminante,",
-         f"        com pelo menos {args.min_kmeros} k-meros classificados", "",
+         f"INFORMATIVOS forem de um clado contaminante,",
+         f"        com pelo menos {args.min_kmeros} k-meros informativos.",
+         "        Informativo = resolve em Bacteria/Archaea/Viruses/Metazoa/",
+         "        Viridiplantae/Fungi. root, 'cellular organisms' e Eukaryota",
+         "        NAO contam: sao ancestrais comuns e nao discriminam.", "",
          f"{'categoria':24s} {'contigs':>8s} {'bases':>14s}"]
     for k in sorted(tot, key=lambda k: -tot[k][1]):
         L.append(f"{k:24s} {tot[k][0]:8d} {tot[k][1]:14,d}")
