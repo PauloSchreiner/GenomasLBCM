@@ -58,6 +58,14 @@ phylogenomics:
   # "MFP" faz selecao de modelo por particao - mais correto, porem MUITO mais
   # lento (com ~1000 particoes pode levar dias). Trocar com consciencia.
   iqtree_model: "LG+F+G4"
+  # Particionar a supermatriz (uma particao por gene) e' mais rigoroso e pode
+  # ser PROIBITIVO. Medido com 17 taxons e 2.295 genes: ~6 h de CPU e estouro
+  # de 24 GB, morto pelo OOM killer na criacao dos valores de bootstrap -
+  # depois de ja ter concluido a busca de ML e o SH-aLRT. A mesma matriz sem
+  # particionar rodou em minutos com 2 cores e devolveu topologia IDENTICA,
+  # com 13 dos 14 nos em 100/100. Ligar so com painel pequeno e com teto de
+  # memoria folgado (GENOMASLBCM_MEMMAX no run_detached.sh).
+  concat_partitioned: false
   ultrafast_bootstrap: 1000
   alrt: 1000
   # nt da extremidade 5' da LSU extraidos como proxy da regiao D1/D2

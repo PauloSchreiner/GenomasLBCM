@@ -338,8 +338,11 @@ rule phylo_tree_concat:
         model = lambda w: phylo_clade_cfg(w.clade, "iqtree_model"),
         ufboot = lambda w: phylo_clade_cfg(w.clade, "ultrafast_bootstrap"),
         alrt = lambda w: phylo_clade_cfg(w.clade, "alrt"),
-        outgroup = lambda w: ",".join(phylo_outgroups(w.clade))
+        outgroup = lambda w: ",".join(phylo_outgroups(w.clade)),
+        particionado = lambda w: phylo_clade_cfg(w.clade, "concat_partitioned")
     threads: 8
+    resources:
+        mem_mb = 20000
     log:
         "results/logs/phylo/iqtree_concat_{clade}.log"
     shell:
@@ -348,7 +351,31 @@ rule phylo_tree_concat:
         set -euo pipefail
         mkdir -p $(dirname {params.prefix})
 
-        iqtree3 -p {input.trim_dir}/aln \
+        # A supermatriz e' construida por script, separando a CONCATENACAO da
+        # decisao de PARTICIONAR. Passar o diretorio direto em -p faria as duas
+        # de uma vez e nao deixaria a segunda opcional.
+        python3 scripts/phylogenomics/concat_alignments.py \
+            --aln-dir {input.trim_dir}/aln \
+            --out-fasta {params.prefix}.super.fa \
+            --out-particoes {params.prefix}.particoes.txt
+
+        # -p (uma particao por gene) e' mais rigoroso e pode ser PROIBITIVO.
+        # Medido aqui com 17 taxons e 2.295 genes: gastou ~6 h de CPU e
+        # estourou 24 GB, morto pelo OOM killer na criacao dos valores de
+        # bootstrap, depois de concluir a busca de ML e o SH-aLRT. A mesma
+        # matriz sem particionar rodou em minutos e deu topologia IDENTICA,
+        # com 13 dos 14 nos em 100/100. Default desligado por isso.
+        if [ "{params.particionado}" = "True" ]; then
+            echo "[INFO] modo PARTICIONADO (uma particao por gene)."
+            echo "[AVISO] custo de memoria cresce com o numero de genes;"
+            echo "[AVISO] com milhares de particoes isto ja estourou 24 GB aqui."
+            MODO="-p {params.prefix}.particoes.txt -s {params.prefix}.super.fa"
+        else
+            echo "[INFO] modo NAO PARTICIONADO (modelo unico na supermatriz)."
+            MODO="-s {params.prefix}.super.fa"
+        fi
+
+        iqtree3 $MODO \
                 -m {params.model} \
                 -B {params.ufboot} \
                 --alrt {params.alrt} \
