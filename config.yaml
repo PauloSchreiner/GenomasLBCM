@@ -145,6 +145,24 @@ annotation:
     SF118:
       augustus_seed: "saccharomyces_cerevisiae_S288C"
       genetic_code: 1
+    SF109:
+      # Ogataea esta em Pichiaceae, FORA do clado CUG-Ser1 (que e'
+      # Debaryomycetaceae, Metschnikowiaceae e Cephaloascaceae), logo CUG =
+      # leucina e a tabela e' a 1 - ao contrario de SF104. A filogenomica deste
+      # projeto reforca: o outgroup escolhido, Komagataella phaffii, e'
+      # organismo industrial anotado com o codigo padrao.
+      # Verificado tambem por ausencia de tRNA-Ser(CAG) - ver
+      # provenance/filogenomica/ e results/qc_reports/trnascan/.
+      genetic_code: 1
+      # Nao existe Ogataea, Hansenula nem Komagataella entre as 108 especies do
+      # Augustus. A semente e' so o ponto de partida para o funannotate TREINAR
+      # um modelo novo a partir dos BUSCOs deste genoma (--busco_seed_species),
+      # logo a escolha e' de baixo impacto; o critério e' o GC. R0003 tem
+      # 35,79% e debaryomyces_hansenii ~36%, contra 38% de S. cerevisiae.
+      # Ser de clado CUG-Ser1 nao contamina a traducao: os parametros do
+      # Augustus descrevem sitio de splice, intron e estatistica de codon, e o
+      # codigo genetico e' aplicado em passo separado.
+      augustus_seed: "debaryomyces_hansenii"
 
 # ==============================================================================
 # Caracterizacao pos-montagem: barata, independente da anotacao, e da' resultado

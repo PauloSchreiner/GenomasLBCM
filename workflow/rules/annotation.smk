@@ -66,9 +66,19 @@ FUN_ENV = """
 # ------------------------------------------------------------------------------
 # 1) Ordena e renomeia contigs (requisito do NCBI para submissao)
 # ------------------------------------------------------------------------------
+# A anotacao parte da montagem DESCONTAMINADA, nao da bruta. Anotar sequencia
+# que vai ser removida na submissao gera gene que depois precisa sair do GFF -
+# retrabalho e risco de inconsistencia entre arquivos. Em SF118 sao 1,1 Mb de
+# bacteria e 38 kb de metazoario.
+def assembly_para_anotar(wildcards):
+    limpa = f"results/08_descontaminacao/{wildcards.sample}_limpo.fasta"
+    return limpa if os.path.exists(limpa) else \
+        f"results/02_assembly/{wildcards.sample}/final_assembly.fasta"
+
+
 rule funannotate_sort:
     input:
-        assembly = "results/02_assembly/{sample}/final_assembly.fasta"
+        assembly = assembly_para_anotar
     output:
         sorted = "results/03_annotation/{sample}/01_sorted.fasta"
     container:
