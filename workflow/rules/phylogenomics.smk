@@ -495,7 +495,14 @@ rule phylo_summary:
                     fh.write(f"  - {t}\n")
             fh.write(f"\nGenes na supermatriz : {used}\n\n")
             fh.write("Arvores:\n")
-            fh.write(f"  concatenada (particionada) : {input.concat}\n")
+            # O rotulo acompanha o modo REALMENTE usado. Fixo em
+            # "(particionada)" ele mentia: o default passou a ser nao
+            # particionado depois do OOM, e o resumo e' o que alguem le para
+            # saber o que foi feito.
+            modo = ("particionada, uma particao por gene"
+                    if phylo_clade_cfg(wildcards.clade, "concat_partitioned")
+                    else "nao particionada, modelo unico")
+            fh.write(f"  concatenada ({modo}) : {input.concat}\n")
             fh.write(f"  coalescencia (ASTRAL)      : {input.astral}\n")
             fh.write("\nNOTA: divergencia entre as duas topologias e' informacao\n")
             fh.write("biologica (ILS, introgressao), nao necessariamente erro.\n")

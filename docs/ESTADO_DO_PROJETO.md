@@ -54,7 +54,7 @@ Registros completos:
 |---|---|---|
 | Identificação multi-lócus | `scripts/markers/run_identificacao.sh` | **rodado em dado real**; é script, não regra Snakemake, porque os parâmetros ainda estavam sendo ajustados |
 | Caracterização (telômeros, mitogenoma, ANI) | `caracterizacao` | testado em fixture, não em dado real exceto o ANI |
-| Filogenômica | `phylogenomics` | BUSCO/extração/MAFFT/ClipKIT validados em dado real; o **IQ-TREE já foi exercitado** pela identificação multi-lócus (particionado, com ModelFinder e bootstrap); **ASTRAL segue nunca exercitado** |
+| Filogenômica | `phylogenomics` | **módulo inteiro rodado em dado real** no clado `ogataea`: 17 táxons, 2.295 genes, concatenada + árvores por gene + ASTRAL + gCF. Nada mais pendente |
 | Barcodes | `barcodes` | script validado; a regra nunca rodou pelo Snakemake |
 | Anotação funcional | — | bancos prontos, regras **não escritas** |
 | Secretoma | — | só plano: `docs/PLANO_SECRETOMA.md` |
@@ -62,6 +62,8 @@ Registros completos:
 ## 4. Próximos passos, por retorno
 
 **Para o *Ogataea* R0003** (ver seção 7 de `ANALISE_OGATAEA_R0003.md`)
+0. ~~Filogenômica~~ — **feita**. Relatório com figuras, ecologia das vizinhas e log
+   de comandos em `provenance/filogenomica/RELATORIO_FILOGENOMICA_OGATAEA.html`
 1. **Primers diagnósticos no ITS** para descobrir de qual isolado veio o
    genoma. É o gargalo: sem designação de cepa nada disso é publicável. O ITS
    é o alvo certo porque é o marcador que discrimina — 92,6% da espécie mais
@@ -282,3 +284,63 @@ metade das variantes e deixar só a fração de baixa cobertura.
 Os nomes `NODE_n` repetem entre montagens. Cruzar janelas em coordenadas do
 alvo do minimap2 com sítios em coordenadas da query dá sobreposição zero e
 parece achado. Rodar o alinhamento com o **mesmo** alvo dos dois lados.
+
+---
+
+## 10. Filogenômica: o que aprendi rodando o módulo
+
+### Bootstrap de 100/100 não é concordância de genes
+
+Na supermatriz de 2.295 genes, 13 dos 14 nós deram 100/100. Mas o **gCF** — fração
+das árvores de gene individuais que recupera cada ramo — varia de **34,5% a 97,6%**,
+com mediana de 71,9%. Os nós do esqueleto do gênero têm metade a dois terços dos
+genes os sustentando.
+
+**Reportar só o bootstrap transmite mais certeza do que o dado tem.** Rodar
+`iqtree3 -t arvore --gcf genetrees --scf 100` custa minutos e é o que mostra isso.
+
+E o gCF refinou uma conclusão: 97,6% dos genes põem R0003 num clado com
+*methanolica*, *salicorniae* e *trehalophila*, mas só 51,9% recuperam o clado das
+três **excluindo** R0003. Logo o robusto é a **pertinência** ao clado; a posição
+exata dentro dele é menos firme do que o 100/100 sugeria.
+
+### `-p` com milhares de partições estoura a memória
+
+Uma partição por gene (2.295) consumiu ~6 h de CPU e foi morta pelo OOM killer em
+24 GB — o teto do nosso cgroup — na última etapa, **depois** de concluir a busca de
+ML e o SH-aLRT. Custo pago inteiro, resultado perdido, e o Snakemake apagou o
+treefile por suspeita de corrupção.
+
+A mesma matriz **sem particionar** rodou em minutos com 2 cores e deu topologia
+idêntica com os mesmos suportes. `concat_partitioned: false` é o default agora.
+
+### Python dentro de regra com `container:` roda DENTRO do container
+
+Reintroduzi essa armadilha ao corrigir o OOM: pus `python3` no bloco `shell:` de uma
+regra com `container:`, e a imagem do IQ-TREE não tem Python —
+`python3: command not found`. O projeto já a tinha documentado para `blast` e
+`emboss`.
+
+**Regra:** script Python precisa de regra **sem** `container:`, ou de wrapper que
+chame a ferramenta de fora. Separar também fez o Snakemake cachear a supermatriz.
+
+### Verificar execução por processo e status, nunca por conteúdo de log
+
+Falhei nisso duas vezes nesta corrida. Às 06:00 li o fim do log do IQ-TREE, vi
+"Creating bootstrap support values" e reportei progresso — o log estava **estático
+desde a falha às 02:12**, e o `.ultima_run_status` dizia `FALHA`. Depois contei
+2.295 linhas no `genetrees.treefile` e reportei as árvores como prontas: era a
+escrita **inicial** de árvores de partida.
+
+**Checar, nesta ordem:** `pgrep` do processo, `mtime` do log, `.ultima_run_status`
+(apagá-lo antes de relançar), e só então o conteúdo.
+
+### ASTER 1.3 não anota suporte
+
+Não tem `-u`; passar a flag dá **segfault**. Usar o gCF/sCF do IQ-TREE em vez da
+posterior local.
+
+### Pares GCA/GCF do NCBI são a mesma montagem
+
+GenBank e RefSeq do mesmo acesso. Baixar `--n 2` de um táxon costuma trazer o par, e
+mantê-los põe **pontas idênticas** na árvore. Conferir antes de montar o painel.

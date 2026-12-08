@@ -82,6 +82,9 @@ def main():
     ap.add_argument("--largura", type=int, default=880)
     ap.add_argument("--sem-comprimento", action="store_true",
                     help="cladograma: ignora comprimento de ramo")
+    ap.add_argument("--destaque-abaixo", type=float,
+                    help="destaca nos cujo PRIMEIRO valor de suporte fique abaixo "
+                         "disto. Para gCF/sCF, onde nenhum valor e' 100")
     ap.add_argument("--max-bl", type=float,
                     help="satura comprimentos acima disto, com marca de quebra. "
                          "Usar quando um outgroup muito longo comprime o resto")
@@ -161,8 +164,16 @@ def main():
         if n.filhos and n.suporte:
             # destaca o que NAO e' suporte maximo: num painel quase todo
             # 100/100, a excecao e' a informacao
-            maximo = n.suporte in ("100/100", "100")
-            cls = "sup" if maximo else "supx"
+            cls = "sup" if n.suporte in ("100/100", "100") else "supx"
+            if args.destaque_abaixo is not None:
+                # modo gCF/sCF: destaca o que esta ABAIXO do limiar. Num painel
+                # de concordancia nenhum valor e' 100, logo o critério de
+                # "nao e' maximo" inverteria o destaque e marcaria tudo.
+                try:
+                    prim = float(str(n.suporte).split("/")[0])
+                    cls = "supx" if prim < args.destaque_abaixo else "sup"
+                except ValueError:
+                    cls = "sup"
             A(f'<text class="{cls}" x="{X(n)+3:.1f}" y="{Y(n)-4:.1f}">{n.suporte}</text>')
         for f in n.filhos:
             desenha(f)

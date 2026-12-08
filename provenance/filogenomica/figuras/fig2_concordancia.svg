@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 525" width="100%" style="max-width:880px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><style>.ln{stroke:var(--tree-line,#334155);stroke-width:1.6;fill:none;stroke-linecap:round}.sup{font-size:10px;fill:var(--tree-sup,#64748b)}.supx{font-size:10px;fill:var(--tree-supx,#b45309);font-weight:600}.lab{font-size:13.5px;fill:var(--tree-fg,#0f172a)}.labi{font-style:italic}.amostra{font-weight:700;fill:var(--tree-hl,#b91c1c)}.og{fill:var(--tree-mut,#64748b);font-size:12.5px}.ttl{font-size:15px;font-weight:650;fill:var(--tree-fg,#0f172a)}.cap{font-size:11.5px;fill:var(--tree-mut,#64748b)}.esc{stroke:var(--tree-line,#334155);stroke-width:1.3}.quebra{stroke:var(--tree-supx,#b45309);stroke-width:1.6}</style></defs>
+<text class="ttl" x="14" y="22">Concordância entre as 2.295 árvores de gene (gCF / sCF)</text>
+<path class="ln" d="M14.0 222.8 V56.5 H268.9"/>
+<path class="quebra" d="M137.5 51.5 l5 10 M143.5 51.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V81.5 H268.9"/>
+<path class="quebra" d="M137.5 76.5 l5 10 M143.5 76.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V389.1 H155.7"/>
+<text class="sup" x="158.7" y="385.1">83.4/49</text>
+<path class="ln" d="M155.7 389.1 V321.6 H277.9"/>
+<text class="sup" x="280.9" y="317.6">80.3/50.1</text>
+<path class="ln" d="M277.9 321.6 V256.3 H317.0"/>
+<text class="supx" x="320.0" y="252.3">58.7/38</text>
+<path class="ln" d="M317.0 256.3 V231.1 H350.5"/>
+<text class="supx" x="353.5" y="227.1">51.9/37.7</text>
+<path class="ln" d="M350.5 231.1 V205.7 H487.7"/>
+<text class="sup" x="490.7" y="201.7">94.5/66.7</text>
+<path class="ln" d="M487.7 205.7 V179.9 H524.1"/>
+<text class="sup" x="527.1" y="175.9">70.2/40.9</text>
+<path class="ln" d="M524.1 179.9 V153.4 H618.1"/>
+<text class="sup" x="621.1" y="149.4">97.4/86.7</text>
+<path class="ln" d="M618.1 153.4 V125.2 H623.6"/>
+<text class="supx" x="626.6" y="121.2">34.5/38.4</text>
+<path class="ln" d="M623.6 125.2 V106.5 H646.4"/>
+<path class="ln" d="M623.6 125.2 V144.0 H635.7"/>
+<text class="sup" x="638.7" y="140.0">71.9/61.6</text>
+<path class="ln" d="M635.7 144.0 V131.5 H641.9"/>
+<path class="ln" d="M635.7 144.0 V156.5 H655.6"/>
+<path class="ln" d="M618.1 153.4 V181.5 H643.8"/>
+<path class="ln" d="M524.1 179.9 V206.5 H643.2"/>
+<path class="ln" d="M487.7 205.7 V231.5 H597.2"/>
+<path class="ln" d="M350.5 231.1 V256.5 H511.2"/>
+<path class="ln" d="M317.0 256.3 V281.5 H537.3"/>
+<path class="ln" d="M277.9 321.6 V387.0 H317.0"/>
+<text class="supx" x="320.0" y="383.0">65.3/45.5</text>
+<path class="ln" d="M317.0 387.0 V342.4 H350.0"/>
+<text class="supx" x="353.0" y="338.4">57.8/42.5</text>
+<path class="ln" d="M350.0 342.4 V306.5 H527.5"/>
+<path class="ln" d="M350.0 342.4 V378.4 H462.7"/>
+<text class="sup" x="465.7" y="374.4">97.6/80.6</text>
+<path class="ln" d="M462.7 378.4 V350.2 H474.8"/>
+<text class="supx" x="477.8" y="346.2">51.9/39.2</text>
+<path class="ln" d="M474.8 350.2 V331.5 H524.8"/>
+<path class="ln" d="M474.8 350.2 V369.0 H500.1"/>
+<text class="sup" x="503.1" y="365.0">91.8/73.1</text>
+<path class="ln" d="M500.1 369.0 V356.5 H518.3"/>
+<path class="ln" d="M500.1 369.0 V381.5 H525.4"/>
+<path class="ln" d="M462.7 378.4 V406.5 H503.5"/>
+<path class="ln" d="M317.0 387.0 V431.5 H548.0"/>
+<path class="ln" d="M155.7 389.1 V456.5 H410.6"/>
+<path class="quebra" d="M279.1 451.5 l5 10 M285.1 451.5 l5 10"/>
+<text class="lab labi og" x="276.9" y="61.0">Komagataella phaffii<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="276.9" y="86.0">Kuraishia capsulata<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="654.4" y="111.0">Ogataea angusta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="649.9" y="136.0">Ogataea parapolymorpha DL 1<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="663.6" y="161.0">Ogataea polymorpha<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.8" y="186.0">Ogataea haglerorum<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.2" y="211.0">Ogataea philodendri<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="605.2" y="236.0">Ogataea minuta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="519.2" y="261.0">Ogataea saltuana<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="545.3" y="286.0">Ogataea populi albae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="535.5" y="311.0">Ogataea arabinofermentans<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="532.8" y="336.0">Ogataea methanolica<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="526.3" y="361.0">Ogataea salicorniae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="533.4" y="386.0">Ogataea trehalophila<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="511.5" y="411.0">Ogataea sp. R0003<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="556.0" y="436.0">Ogataea sonorensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="418.6" y="461.0">Ogataea boidinii<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 491 h60.7 M14 487 v8 M74.7 487 v8"/>
+<text class="cap" x="82.7" y="495">0.1 substituicoes por sitio</text>
+<text class="cap" x="14" y="513">gCF = % das árvores de gene que recuperam o ramo; sCF = concordância por sítio. Laranja: gCF abaixo de 70%. Mesma topologia da Figura 1.</text>
+</svg>
