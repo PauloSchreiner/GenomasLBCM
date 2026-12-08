@@ -326,9 +326,35 @@ rule phylo_trim:
 # O IQ-TREE aceita um DIRETORIO em -p: ele mesmo concatena e monta as particoes,
 # uma por gene. Nao precisa de script de supermatriz.
 # ------------------------------------------------------------------------------
-rule phylo_tree_concat:
+# Construcao da supermatriz em regra SEPARADA, e SEM container, de proposito.
+# O bloco shell de uma regra com `container:` roda DENTRO do container, e a
+# imagem do IQ-TREE nao tem interprete Python - chamar o script de dentro dela
+# falha com `python3: command not found`. Mesma armadilha dos BioContainers de
+# blast e emboss, que tambem nao tem Python.
+rule phylo_supermatrix:
     input:
         trim_dir = f"{PHYLO_OUT}/{{clade}}/trimmed"
+    output:
+        fasta = f"{PHYLO_OUT}/{{clade}}/trees/concat.super.fa",
+        particoes = f"{PHYLO_OUT}/{{clade}}/trees/concat.particoes.txt"
+    log:
+        "results/logs/phylo/supermatriz_{clade}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        mkdir -p $(dirname {output.fasta})
+        python3 scripts/phylogenomics/concat_alignments.py \
+            --aln-dir {input.trim_dir}/aln \
+            --out-fasta {output.fasta} \
+            --out-particoes {output.particoes}
+        """
+
+
+rule phylo_tree_concat:
+    input:
+        fasta = f"{PHYLO_OUT}/{{clade}}/trees/concat.super.fa",
+        particoes = f"{PHYLO_OUT}/{{clade}}/trees/concat.particoes.txt"
     output:
         treefile = f"{PHYLO_OUT}/{{clade}}/trees/concat.treefile"
     container:
@@ -351,14 +377,6 @@ rule phylo_tree_concat:
         set -euo pipefail
         mkdir -p $(dirname {params.prefix})
 
-        # A supermatriz e' construida por script, separando a CONCATENACAO da
-        # decisao de PARTICIONAR. Passar o diretorio direto em -p faria as duas
-        # de uma vez e nao deixaria a segunda opcional.
-        python3 scripts/phylogenomics/concat_alignments.py \
-            --aln-dir {input.trim_dir}/aln \
-            --out-fasta {params.prefix}.super.fa \
-            --out-particoes {params.prefix}.particoes.txt
-
         # -p (uma particao por gene) e' mais rigoroso e pode ser PROIBITIVO.
         # Medido aqui com 17 taxons e 2.295 genes: gastou ~6 h de CPU e
         # estourou 24 GB, morto pelo OOM killer na criacao dos valores de
@@ -369,10 +387,10 @@ rule phylo_tree_concat:
             echo "[INFO] modo PARTICIONADO (uma particao por gene)."
             echo "[AVISO] custo de memoria cresce com o numero de genes;"
             echo "[AVISO] com milhares de particoes isto ja estourou 24 GB aqui."
-            MODO="-p {params.prefix}.particoes.txt -s {params.prefix}.super.fa"
+            MODO="-p {input.particoes} -s {input.fasta}"
         else
             echo "[INFO] modo NAO PARTICIONADO (modelo unico na supermatriz)."
-            MODO="-s {params.prefix}.super.fa"
+            MODO="-s {input.fasta}"
         fi
 
         iqtree3 $MODO \
