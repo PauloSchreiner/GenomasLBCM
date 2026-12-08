@@ -1,0 +1,538 @@
+<title>Ogataea sp. R0003</title>
+<style>
+:root{
+  --ground:#F2F4F1; --panel:#FBFCFA; --ink:#15201C; --ink-soft:#3E4F48;
+  --mut:#6B7D75; --rule:#D5DCD6; --rule-soft:#E6EBE6;
+  --mark:#8C2155; --mark-soft:#F6E9EF;
+  --warn:#8A5D00; --warn-soft:#F7EFDC;
+  --cladeA:#EDF1EC; --cladeB:#E8EFF1;
+  --tree-line:#46574F; --tree-fg:#15201C; --tree-sup:#7E8F87;
+  --tree-supx:#8A5D00; --tree-hl:#8C2155; --tree-mut:#7E8F87;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#121816; --panel:#19211E; --ink:#E8EEEA; --ink-soft:#BFCCC5;
+    --mut:#8C9D95; --rule:#2C3833; --rule-soft:#232C29;
+    --mark:#F0809F; --mark-soft:#2A1620;
+    --warn:#E0AE52; --warn-soft:#2A2214;
+    --cladeA:#1A211E; --cladeB:#172023;
+    --tree-line:#9FB0A8; --tree-fg:#E8EEEA; --tree-sup:#8C9D95;
+    --tree-supx:#E0AE52; --tree-hl:#F0809F; --tree-mut:#8C9D95;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#121816; --panel:#19211E; --ink:#E8EEEA; --ink-soft:#BFCCC5;
+  --mut:#8C9D95; --rule:#2C3833; --rule-soft:#232C29;
+  --mark:#F0809F; --mark-soft:#2A1620;
+  --warn:#E0AE52; --warn-soft:#2A2214;
+  --cladeA:#1A211E; --cladeB:#172023;
+  --tree-line:#9FB0A8; --tree-fg:#E8EEEA; --tree-sup:#8C9D95;
+  --tree-supx:#E0AE52; --tree-hl:#F0809F; --tree-mut:#8C9D95;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px 96px}
+.measure{max-width:68ch}
+
+header{padding:64px 0 36px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut);margin:0 0 18px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,46px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.012em}
+h1 em{font-style:italic}
+.sub{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink-soft);
+  margin:0;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:26px 0 0;padding:0;list-style:none;
+  font-family:var(--mono);font-size:12px;color:var(--mut)}
+
+h2{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.22;
+  margin:60px 0 6px;text-wrap:balance;letter-spacing:-.008em;
+  display:flex;gap:14px;align-items:baseline}
+h2 .n{font-family:var(--mono);font-size:12px;color:var(--mut);font-weight:400;
+  letter-spacing:.08em;flex:0 0 auto;padding-top:5px}
+h3{font-family:var(--sans);font-weight:650;font-size:15px;letter-spacing:.005em;
+  margin:34px 0 4px;color:var(--ink)}
+p{margin:12px 0}
+a{color:var(--mark);text-underline-offset:2px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--mark);outline-offset:3px;border-radius:2px}
+strong{font-weight:650}
+em.sp{font-style:italic}
+
+.lede{font-family:var(--serif);font-size:18.5px;line-height:1.56;color:var(--ink-soft)}
+
+.verdict{margin:26px 0 0;padding:22px 24px;background:var(--panel);
+  border:1px solid var(--rule);border-left:3px solid var(--mark);border-radius:3px}
+.verdict p{margin:0}
+.verdict p + p{margin-top:10px}
+
+figure{margin:30px 0 0;padding:0}
+.plot{background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:20px 18px;overflow-x:auto}
+figcaption{font-size:13.5px;line-height:1.5;color:var(--mut);margin-top:12px;max-width:74ch}
+figcaption b{color:var(--ink-soft);font-weight:650}
+
+.tw{overflow-x:auto;margin:22px 0 0;border:1px solid var(--rule);border-radius:3px;
+  background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top}
+thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--mut);font-weight:500;
+  border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ours{background:var(--mark-soft)}
+tr.ours td{font-weight:650}
+td .hab{color:var(--mut);font-size:13px}
+
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:2px;border:1px solid var(--rule);
+  color:var(--mut);white-space:nowrap}
+.tag.a{background:var(--cladeA)}
+.tag.b{background:var(--cladeB)}
+.tag.no{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.tag.yes{color:var(--ink-soft)}
+
+ul,ol{padding-left:22px;margin:12px 0}
+li{margin:7px 0}
+li::marker{color:var(--mut)}
+
+.pred{display:grid;gap:14px;margin:22px 0 0}
+@media(min-width:720px){.pred{grid-template-columns:1fr 1fr}}
+.pred > div{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:16px 18px}
+.pred h4{margin:0 0 6px;font-size:14.5px;font-weight:650}
+.pred p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.66;
+  background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:16px 18px;overflow-x:auto;color:var(--ink-soft)}
+pre b{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:.88em;background:var(--rule-soft);
+  padding:1px 5px;border-radius:2px}
+pre code{background:none;padding:0;font-size:1em}
+
+details{margin:18px 0 0;border:1px solid var(--rule);border-radius:3px;background:var(--panel)}
+summary{cursor:pointer;padding:13px 18px;font-weight:650;font-size:14.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-family:var(--mono);color:var(--mut)}
+details[open] summary::before{content:"\2212 "}
+details > :not(summary){padding:0 18px 18px}
+details pre{border:none;padding:0;background:none}
+
+.note{border-left:2px solid var(--rule);padding:4px 0 4px 18px;margin:20px 0;
+  color:var(--ink-soft);font-size:15px}
+.note.warn{border-left-color:var(--warn)}
+.pend{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--warn);background:var(--warn-soft);
+  padding:3px 8px;border-radius:2px;margin-left:10px;vertical-align:middle}
+footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--mut)}
+footer a{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">LBCM &middot; UFRGS &middot; Relat&oacute;rio de filogen&ocirc;mica</p>
+  <h1><em>Ogataea</em> sp. R0003</h1>
+  <p class="sub">Posicionamento de uma levedura n&atilde;o descrita no g&ecirc;nero <em>Ogataea</em>,
+  a partir de 2.295 ort&oacute;logos de c&oacute;pia &uacute;nica &mdash; e o que as esp&eacute;cies vizinhas
+  permitem prever sobre ela.</p>
+  <ul class="meta">
+    <li>08/12/2026</li><li>17 t&aacute;xons</li><li>1.324.917 colunas</li>
+    <li>tubo submetido como SF109</li>
+  </ul>
+</header>
+
+<h2><span class="n">01</span> O resultado</h2>
+<div class="measure">
+<p class="lede">A amostra &eacute; uma linhagem distinta, irm&atilde; de um clado de tr&ecirc;s esp&eacute;cies
+descritas, com suporte m&aacute;ximo. A filogen&ocirc;mica confirma o que cinco marcadores j&aacute;
+indicavam &mdash; e acrescenta uma informa&ccedil;&atilde;o que os marcadores n&atilde;o alcan&ccedil;avam.</p>
+
+<div class="verdict">
+<p><strong>R0003 &eacute; grupo-irm&atilde;o de (<em class="sp">O. methanolica</em>,
+(<em class="sp">O. salicorniae</em>, <em class="sp">O. trehalophila</em>)), com
+SH-aLRT 100 / ultrafast bootstrap 100.</strong></p>
+<p>O mesmo posicionamento saiu da an&aacute;lise multi-l&oacute;cus de cinco marcadores (9.115
+colunas) e desta supermatriz de 2.295 genes (1,32 milh&atilde;o de colunas), por caminhos
+metodol&oacute;gicos independentes.</p>
+<p>E a amostra cai no clado que <strong>n&atilde;o cont&eacute;m <em class="sp">O. minuta</em></strong>,
+a esp&eacute;cie-tipo do g&ecirc;nero &mdash; tamb&eacute;m com 100/100.</p>
+</div>
+
+<p>As duas esp&eacute;cies que completavam aquele clado nos marcadores,
+<em class="sp">O. cecidiorum</em> e <em class="sp">O. degrootiae</em>, est&atilde;o ausentes aqui
+por um motivo trivial: n&atilde;o t&ecirc;m genoma publicado. A congru&ecirc;ncia entre as duas
+an&aacute;lises &eacute; portanto sobre os t&aacute;xons que ambas podiam ver.</p>
+</div>
+
+<figure>
+<div class="plot">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 525" width="100%" style="max-width:880px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><style>.ln{stroke:var(--tree-line,#334155);stroke-width:1.6;fill:none;stroke-linecap:round}.sup{font-size:10px;fill:var(--tree-sup,#64748b)}.supx{font-size:10px;fill:var(--tree-supx,#b45309);font-weight:600}.lab{font-size:13.5px;fill:var(--tree-fg,#0f172a)}.labi{font-style:italic}.amostra{font-weight:700;fill:var(--tree-hl,#b91c1c)}.og{fill:var(--tree-mut,#64748b);font-size:12.5px}.ttl{font-size:15px;font-weight:650;fill:var(--tree-fg,#0f172a)}.cap{font-size:11.5px;fill:var(--tree-mut,#64748b)}.esc{stroke:var(--tree-line,#334155);stroke-width:1.3}.quebra{stroke:var(--tree-supx,#b45309);stroke-width:1.6}</style></defs>
+<text class="ttl" x="14" y="22">Ogataea sp. R0003 — supermatriz de 2.295 genes (1.324.917 colunas de aminoácido)</text>
+<path class="ln" d="M14.0 222.8 V56.5 H268.9"/>
+<path class="quebra" d="M137.5 51.5 l5 10 M143.5 51.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V81.5 H268.9"/>
+<path class="quebra" d="M137.5 76.5 l5 10 M143.5 76.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V389.1 H155.7"/>
+<text class="sup" x="158.7" y="385.1">100/100</text>
+<path class="ln" d="M155.7 389.1 V321.6 H277.9"/>
+<text class="sup" x="280.9" y="317.6">100/100</text>
+<path class="ln" d="M277.9 321.6 V256.3 H317.0"/>
+<text class="sup" x="320.0" y="252.3">100/100</text>
+<path class="ln" d="M317.0 256.3 V231.1 H350.5"/>
+<text class="sup" x="353.5" y="227.1">100/100</text>
+<path class="ln" d="M350.5 231.1 V205.7 H487.7"/>
+<text class="sup" x="490.7" y="201.7">100/100</text>
+<path class="ln" d="M487.7 205.7 V179.9 H524.1"/>
+<text class="sup" x="527.1" y="175.9">100/100</text>
+<path class="ln" d="M524.1 179.9 V153.4 H618.1"/>
+<text class="sup" x="621.1" y="149.4">100/100</text>
+<path class="ln" d="M618.1 153.4 V125.2 H623.6"/>
+<text class="supx" x="626.6" y="121.2">98.9/94</text>
+<path class="ln" d="M623.6 125.2 V106.5 H646.4"/>
+<path class="ln" d="M623.6 125.2 V144.0 H635.7"/>
+<text class="sup" x="638.7" y="140.0">100/100</text>
+<path class="ln" d="M635.7 144.0 V131.5 H641.9"/>
+<path class="ln" d="M635.7 144.0 V156.5 H655.6"/>
+<path class="ln" d="M618.1 153.4 V181.5 H643.8"/>
+<path class="ln" d="M524.1 179.9 V206.5 H643.2"/>
+<path class="ln" d="M487.7 205.7 V231.5 H597.2"/>
+<path class="ln" d="M350.5 231.1 V256.5 H511.2"/>
+<path class="ln" d="M317.0 256.3 V281.5 H537.3"/>
+<path class="ln" d="M277.9 321.6 V387.0 H317.0"/>
+<text class="sup" x="320.0" y="383.0">100/100</text>
+<path class="ln" d="M317.0 387.0 V342.4 H350.0"/>
+<text class="sup" x="353.0" y="338.4">100/100</text>
+<path class="ln" d="M350.0 342.4 V306.5 H527.5"/>
+<path class="ln" d="M350.0 342.4 V378.4 H462.7"/>
+<text class="sup" x="465.7" y="374.4">100/100</text>
+<path class="ln" d="M462.7 378.4 V350.2 H474.8"/>
+<text class="sup" x="477.8" y="346.2">100/100</text>
+<path class="ln" d="M474.8 350.2 V331.5 H524.8"/>
+<path class="ln" d="M474.8 350.2 V369.0 H500.1"/>
+<text class="sup" x="503.1" y="365.0">100/100</text>
+<path class="ln" d="M500.1 369.0 V356.5 H518.3"/>
+<path class="ln" d="M500.1 369.0 V381.5 H525.4"/>
+<path class="ln" d="M462.7 378.4 V406.5 H503.5"/>
+<path class="ln" d="M317.0 387.0 V431.5 H548.0"/>
+<path class="ln" d="M155.7 389.1 V456.5 H410.6"/>
+<path class="quebra" d="M279.1 451.5 l5 10 M285.1 451.5 l5 10"/>
+<text class="lab labi og" x="276.9" y="61.0">Komagataella phaffii<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="276.9" y="86.0">Kuraishia capsulata<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="654.4" y="111.0">Ogataea angusta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="649.9" y="136.0">Ogataea parapolymorpha DL 1<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="663.6" y="161.0">Ogataea polymorpha<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.8" y="186.0">Ogataea haglerorum<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.2" y="211.0">Ogataea philodendri<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="605.2" y="236.0">Ogataea minuta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="519.2" y="261.0">Ogataea saltuana<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="545.3" y="286.0">Ogataea populi albae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="535.5" y="311.0">Ogataea arabinofermentans<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="532.8" y="336.0">Ogataea methanolica<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="526.3" y="361.0">Ogataea salicorniae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="533.4" y="386.0">Ogataea trehalophila<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="511.5" y="411.0">Ogataea sp. R0003<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="556.0" y="436.0">Ogataea sonorensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="418.6" y="461.0">Ogataea boidinii<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 491 h60.7 M14 487 v8 M74.7 487 v8"/>
+<text class="cap" x="82.7" y="495">0.1 substituicoes por sitio</text>
+<text class="cap" x="14" y="513">Suporte: SH-aLRT / ultrafast bootstrap. Valores em laranja são os únicos abaixo de 100/100. Ramos dos outgroups truncados (//) para não comprimir o restante.</text>
+</svg>
+</div>
+<figcaption><b>Figura 1.</b> Supermatriz concatenada, 2.295 genes, modelo LG+F+G4,
+enraizada em dois outgroups de Pichiaceae. Suporte como SH-aLRT&nbsp;/&nbsp;ultrafast
+bootstrap, 1.000 r&eacute;plicas cada. <b>Treze dos quatorze n&oacute;s em 100/100;</b> o &uacute;nico
+abaixo disso aparece em laranja e est&aacute; longe da amostra. Ramos dos outgroups truncados
+para n&atilde;o comprimir o restante da escala.</figcaption>
+</figure>
+
+<h2><span class="n">02</span> O painel e a matriz</h2>
+<div class="measure">
+<p>O painel tem 17 t&aacute;xons: a amostra, 14 refer&ecirc;ncias de <em class="sp">Ogataea</em> e dois
+outgroups. Tr&ecirc;s escolhas valem explicitar.</p>
+
+<h3><em class="sp">O. minuta</em> &eacute; indispens&aacute;vel, e n&atilde;o estava no painel original</h3>
+<p>Ela &eacute; a <strong>esp&eacute;cie-tipo do g&ecirc;nero</strong> &mdash; &eacute; ela que define o que
+<em class="sp">Ogataea</em> &eacute;. O painel anterior, montado para o c&aacute;lculo de ANI com um
+representante por esp&eacute;cie, a deixara de fora. Sem ela, nada se afirma sobre pertencer
+ou n&atilde;o a <em class="sp">Ogataea</em> sensu stricto.</p>
+
+<h3>Dois outgroups, n&atilde;o um</h3>
+<p>Um &uacute;nico outgroup distante atrai artificialmente o ramo mais divergente do ingroup.
+Com dois &mdash; <em class="sp">Komagataella phaffii</em> e <em class="sp">Kuraishia
+capsulata</em>, ambos de Pichiaceae mas fora de <em class="sp">Ogataea</em> &mdash; d&aacute; para
+checar se a raiz &eacute; est&aacute;vel. Os dois vieram com completude alta (99,1% e 98,4%), o que
+importa: outgroup com muitos genes faltando enra&iacute;za mal.</p>
+
+<h3>Nenhuma montagem duplicada</h3>
+<p>Os outgroups foram baixados em pares GCA/GCF &mdash; a <em>mesma</em> montagem em GenBank e
+RefSeq. Mantidas as duas, a &aacute;rvore ganharia pontas id&ecirc;nticas, que s&atilde;o artefato e n&atilde;o
+dado. Ficaram apenas as vers&otilde;es curadas.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Etapa</th><th class="num">Valor</th><th>Observa&ccedil;&atilde;o</th></tr></thead>
+<tbody>
+<tr><td>Completude BUSCO, 17 t&aacute;xons</td><td class="num">98,4&ndash;99,3%</td>
+    <td>faixa estreita &mdash; matriz densa</td></tr>
+<tr><td>Duplica&ccedil;&atilde;o BUSCO, m&aacute;ximo</td><td class="num">0,4%</td>
+    <td>nenhuma contamina&ccedil;&atilde;o por levedura de mesma classe</td></tr>
+<tr class="ours"><td>R0003</td><td class="num">C 99,1% &middot; D 0,1%</td>
+    <td>mesmo patamar das refer&ecirc;ncias publicadas</td></tr>
+<tr><td>Ort&oacute;logos candidatos</td><td class="num">2.319</td><td>single-copy em ao menos um t&aacute;xon</td></tr>
+<tr><td>Retidos na matriz</td><td class="num">2.295</td>
+    <td>presentes em &ge;14 dos 17; o filtro cortou 24 genes</td></tr>
+<tr><td>Colunas de amino&aacute;cido</td><td class="num">1.324.917</td><td>ap&oacute;s trimagem ClipKIT</td></tr>
+<tr><td>N&oacute;s em 100/100</td><td class="num">13 de 14</td><td>o restante em 98,9/94</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">03</span> As duas metades do g&ecirc;nero</h2>
+<div class="measure">
+<p>Com a esp&eacute;cie-tipo na &aacute;rvore, <em class="sp">Ogataea</em> se parte em dois clados
+irm&atilde;os, ambos com 100/100, e <em class="sp">O. boidinii</em> fica fora dos dois.</p>
+<p>Isso n&atilde;o &eacute; achado novo em si &mdash; a an&aacute;lise multigene de Kurtzman &amp; Robnett (2010)
+j&aacute; havia recuperado dois subclados dentro do g&ecirc;nero, mas <strong>com suporte fraco</strong>.
+O que a escala gen&ocirc;mica acrescenta &eacute; resolver a mesma divis&atilde;o com suporte m&aacute;ximo.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Clado</th><th>Esp&eacute;cies</th><th>Marca</th></tr></thead>
+<tbody>
+<tr><td><span class="tag a">Clado A</span></td>
+    <td><em class="sp">populi-albae</em>, <em class="sp">saltuana</em>,
+    <strong><em class="sp">minuta</em></strong>, <em class="sp">philodendri</em>,
+    <em class="sp">haglerorum</em>, <em class="sp">angusta</em>,
+    <em class="sp">parapolymorpha</em>, <em class="sp">polymorpha</em></td>
+    <td>cont&eacute;m a <strong>esp&eacute;cie-tipo</strong></td></tr>
+<tr><td><span class="tag b">Clado B</span></td>
+    <td><em class="sp">sonorensis</em>, <em class="sp">arabinofermentans</em>,
+    <strong>R0003</strong>, <em class="sp">methanolica</em>,
+    <em class="sp">salicorniae</em>, <em class="sp">trehalophila</em></td>
+    <td>cont&eacute;m <strong>a nossa amostra</strong></td></tr>
+<tr><td><span class="tag">fora</span></td><td><em class="sp">boidinii</em></td>
+    <td>ramo de 0,545 &mdash; o mais divergente do painel</td></tr>
+</tbody></table></div>
+
+<div class="note warn">
+<p><strong>Isto n&atilde;o faz de R0003 candidata a g&ecirc;nero novo</strong>, e vale ser expl&iacute;cito.
+O ramo pr&oacute;prio dela &eacute; <strong>0,067</strong> &mdash; compar&aacute;vel a
+<em class="sp">methanolica</em> (0,082) e muito menor que
+<em class="sp">arabinofermentans</em> (0,292) ou <em class="sp">sonorensis</em> (0,381).
+R0003 &eacute; uma esp&eacute;cie aninhada entre esp&eacute;cies descritas, n&atilde;o uma linhagem profunda.</p>
+<p>Se o crit&eacute;rio fosse profundidade de diverg&ecirc;ncia, o candidato a &ldquo;n&atilde;o &eacute;
+<em class="sp">Ogataea</em>&rdquo; seria <em class="sp">boidinii</em>. E separar o Clado B em
+g&ecirc;nero pr&oacute;prio reclassificaria tamb&eacute;m <em class="sp">methanolica</em>,
+<em class="sp">salicorniae</em>, <em class="sp">trehalophila</em>,
+<em class="sp">arabinofermentans</em> e <em class="sp">sonorensis</em> &mdash; &eacute; uma decis&atilde;o
+sobre o g&ecirc;nero, n&atilde;o sobre a nossa amostra.</p>
+</div>
+
+<h2><span class="n">04</span> O que se sabe das vizinhas</h2>
+<div class="measure">
+<p>O g&ecirc;nero foi erigido para esp&eacute;cies de <em class="sp">Pichia</em> com ascosporos em forma
+de chap&eacute;u que <strong>assimilam nitrato</strong>, e depois emendado para acomodar esp&eacute;cies de
+ascosporo saturniforme e esp&eacute;cies que <strong>n&atilde;o</strong> assimilam metanol. Os marcadores do
+padr&atilde;o multigene do g&ecirc;nero s&atilde;o LSU, SSU, EF-1&alpha; e SSU mitocondrial &mdash; os mesmos que
+usamos na an&aacute;lise de marcadores.</p>
+<p>Abaixo, o que a literatura registra para as esp&eacute;cies do Clado B e para as duas que os
+marcadores punham junto de R0003 mas n&atilde;o t&ecirc;m genoma.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Esp&eacute;cie</th><th>Substrato de isolamento</th><th>Metanol</th><th>Notas</th></tr></thead>
+<tbody>
+<tr class="ours"><td>R0003</td><td class="hab">desconhecido &mdash; o tubo n&atilde;o &eacute; rastre&aacute;vel</td>
+    <td><span class="tag">a testar</span></td><td>o gargalo &eacute; de bancada, n&atilde;o de an&aacute;lise</td></tr>
+<tr><td><em class="sp">O. methanolica</em></td>
+    <td class="hab">metil&oacute;trofo de refer&ecirc;ncia</td>
+    <td><span class="tag yes">sim</span></td>
+    <td>hospedeiro de bioconvers&atilde;o; tolera <strong>&gt;5% de metanol</strong></td></tr>
+<tr><td><em class="sp">O. salicorniae</em></td>
+    <td class="hab">&aacute;gua salobra de fonte salina, Fran&ccedil;a (CBS 8071<sup>T</sup>)</td>
+    <td><span class="tag no">n&atilde;o</span></td>
+    <td>cresce 19&ndash;25&nbsp;&deg;C; <strong>nada a partir de 35&nbsp;&deg;C</strong></td></tr>
+<tr><td><em class="sp">O. trehalophila</em></td><td class="hab">&mdash;</td>
+    <td><span class="tag yes">sim</span></td><td>irm&atilde; de <em class="sp">salicorniae</em> na &aacute;rvore</td></tr>
+<tr><td><em class="sp">O. arabinofermentans</em></td>
+    <td class="hab">frass de insetos em pinheiro e l&aacute;rice, Alasca</td>
+    <td><span class="tag yes">sim</span></td><td><strong>fermenta L-arabinose</strong> &mdash; incomum</td></tr>
+<tr><td><em class="sp">O. sonorensis</em></td>
+    <td class="hab">necrose de cacto, Deserto de Sonora</td>
+    <td><span class="tag yes">sim</span></td>
+    <td>membro <strong>central</strong> da comunidade de leveduras do cacto</td></tr>
+<tr><td><em class="sp">O. cecidiorum</em><br><span class="hab">sem genoma</span></td>
+    <td class="hab">galhas de vespa-serra em folha de salgueiro, R&uacute;ssia</td>
+    <td><span class="tag yes">sim</span></td>
+    <td>endof&iacute;tica; <strong>94&ndash;100% da comunidade</strong> interna da galha</td></tr>
+<tr><td><em class="sp">O. degrootiae</em><br><span class="hab">sem genoma</span></td>
+    <td class="hab">solo de jardim, Holanda e Irlanda</td>
+    <td><span class="tag">&mdash;</span></td><td>descrita em 2017/2018</td></tr>
+</tbody></table></div>
+
+<div class="measure">
+<h3>O padr&atilde;o que emerge &mdash; e o que o quebra</h3>
+<p>As esp&eacute;cies do Clado B vêm de <strong>microh&aacute;bitats vegetais onde metanol &eacute;
+liberado</strong>: necrose de cacto, frass de inseto em madeira, galha induzida em folha,
+solo. Isso tem explica&ccedil;&atilde;o bioqu&iacute;mica direta &mdash; metanol em planta vem da
+desmetila&ccedil;&atilde;o de pectina, que &eacute; o que ocorre em tecido vegetal ferido ou em
+decomposi&ccedil;&atilde;o. &Eacute; o nicho do g&ecirc;nero.</p>
+<p>Mas <strong>o padr&atilde;o n&atilde;o &eacute; preditivo</strong>, e o contra-exemplo est&aacute; dentro do
+clado-irm&atilde;o imediato de R0003: <em class="sp">O. salicorniae</em> veio de &aacute;gua salobra e
+<strong>n&atilde;o assimila metanol</strong>, sentada ao lado de <em class="sp">methanolica</em> e
+<em class="sp">trehalophila</em>, que assimilam. A caracter&iacute;stica que d&aacute; nome ao grupo &eacute;
+l&aacute;bil justamente onde a nossa amostra cai.</p>
+<p>A consequ&ecirc;ncia pr&aacute;tica &eacute; direta: <strong>metilotrofia em R0003 tem de ser testada,
+n&atilde;o assumida.</strong></p>
+</div>
+
+<h2><span class="n">05</span> O que esperar observar</h2>
+<div class="measure">
+<p>Predi&ccedil;&otilde;es test&aacute;veis que a posi&ccedil;&atilde;o filogen&eacute;tica gera. As duas primeiras s&atilde;o
+diagn&oacute;sticas do g&ecirc;nero; as demais vêm da vizinhan&ccedil;a imediata.</p>
+</div>
+<div class="pred">
+<div><h4>Assimila&ccedil;&atilde;o de nitrato</h4>
+<p>Diagn&oacute;stica do g&ecirc;nero. Se der negativa, a atribui&ccedil;&atilde;o gen&eacute;rica precisa ser
+reexaminada &mdash; apesar da filogenia.</p></div>
+<div><h4>Ascosporo em forma de chap&eacute;u</h4>
+<p>Diagn&oacute;stica, e exige condi&ccedil;&atilde;o de esporula&ccedil;&atilde;o. Forma saturniforme tamb&eacute;m cabe no
+g&ecirc;nero emendado.</p></div>
+<div><h4>Crescimento em metanol</h4>
+<p>Esperado pelo nicho do clado, <strong>mas n&atilde;o predito</strong>: a irm&atilde; imediata
+<em class="sp">salicorniae</em> perdeu a caracter&iacute;stica.</p></div>
+<div><h4>Faixa de temperatura</h4>
+<p><em class="sp">salicorniae</em> para em 30&nbsp;&deg;C. Um isolado brasileiro provavelmente
+cresce mais alto &mdash; o teste separa as duas hist&oacute;rias.</p></div>
+<div><h4>Fermenta&ccedil;&atilde;o de L-arabinose</h4>
+<p>Caracter&iacute;stica de <em class="sp">arabinofermentans</em>, do mesmo clado. Vale no painel
+fisiol&oacute;gico.</p></div>
+<div><h4>Via de metanol no genoma</h4>
+<p>Alcool oxidase (<code>AOX</code>/<code>MOX</code>), dihidroxiacetona sintase
+(<code>DAS</code>), catalase (<code>CTA1</code>) e maquinaria peroxissomal &mdash;
+verific&aacute;veis <em>in silico</em> pela anota&ccedil;&atilde;o, antes da bancada.</p></div>
+</div>
+<div class="measure">
+<p class="note">A &uacute;ltima predi&ccedil;&atilde;o &eacute; a mais &uacute;til no curto prazo: a anota&ccedil;&atilde;o estrutural
+do genoma, j&aacute; planejada, pode <strong>testar a hip&oacute;tese de metilotrofia sem bancada</strong>.
+Presen&ccedil;a dos genes n&atilde;o garante a fisiologia, mas aus&ecirc;ncia praticamente a exclui &mdash; e
+seria o resultado mais interessante, porque significaria uma segunda perda independente
+da caracter&iacute;stica dentro do mesmo clado.</p>
+</div>
+
+<h2><span class="n">06</span> Coalesc&ecirc;ncia <span class="pend">em execu&ccedil;&atilde;o</span></h2>
+<div class="measure">
+<p>A concatena&ccedil;&atilde;o assume uma hist&oacute;ria &uacute;nica para todos os genes. O teste independente &eacute;
+inferir uma &aacute;rvore por gene e combin&aacute;-las por coalesc&ecirc;ncia (ASTRAL), que acomoda conflito
+entre genes. As 2.295 &aacute;rvores individuais est&atilde;o sendo inferidas.</p>
+<p><strong>Discord&acirc;ncia entre as duas abordagens n&atilde;o seria erro, seria resultado</strong> &mdash;
+indicaria que algum n&oacute; &eacute; menos firme do que o suporte da concatena&ccedil;&atilde;o sugere. Esta
+se&ccedil;&atilde;o ser&aacute; preenchida com a compara&ccedil;&atilde;o topol&oacute;gica e os valores de suporte local.</p>
+</div>
+
+<h2><span class="n">07</span> M&eacute;todos e log de comandos</h2>
+<div class="measure">
+<p>Toda a an&aacute;lise roda pelo Snakemake, em containers Apptainer com vers&atilde;o fixada.
+Os comandos abaixo s&atilde;o as invoca&ccedil;&otilde;es <em>reais</em>, extra&iacute;das dos logs das pr&oacute;prias
+ferramentas &mdash; n&atilde;o transcritas &agrave; m&atilde;o.</p>
+</div>
+
+<details open><summary>Vers&otilde;es e refer&ecirc;ncias</summary>
+<pre><b>BUSCO</b>      6.1.0        lineage saccharomycetes_odb12 (2026-05-22, 2.319 BUSCOs)
+<b>MAFFT</b>      7.525
+<b>ClipKIT</b>    2.7.0        modo smart-gap
+<b>IQ-TREE</b>    3.1.4        modelo LG+F+G4
+<b>ASTER</b>      1.3          astral
+<b>minimap2</b>   2.28   <b>EMBOSS</b> 6.6.0   <b>BLAST+</b> 2.16.0</pre></details>
+
+<details><summary>1. Montagem do painel</summary>
+<pre>python3 scripts/fetch_reference_genomes.py --taxon "Ogataea minuta"      --n 2 --outdir data/referencias/ogataea_add
+python3 scripts/fetch_reference_genomes.py --taxon "Candida boidinii"    --n 1 --outdir data/referencias/ogataea_add
+python3 scripts/fetch_reference_genomes.py --taxon "Komagataella phaffii" --n 2 --outdir data/referencias/ogataea_add
+python3 scripts/fetch_reference_genomes.py --taxon "Kuraishia capsulata"  --n 2 --outdir data/referencias/ogataea_add
+
+<b># 17 taxons em data/phylogenomics/ogataea/genomes/, com prefixo de papel.</b>
+<b># A amostra entra da montagem DESCONTAMINADA e rotulada R0003, nao SF109:</b>
+<b># SF109 e' o rotulo de isolado que esta errado.</b>
+gzip -c results/08_descontaminacao/SF109_limpo.fasta &gt; SAMPLE_Ogataea_sp_R0003.fa.gz</pre></details>
+
+<details><summary>2. BUSCO &mdash; 17 t&aacute;xons, mesma lineage</summary>
+<pre>busco -i &lt;taxon&gt;.fna -l data/dbs/busco/lineages/saccharomycetes_odb12       -o &lt;taxon&gt; --out_path results/phylogenomics/ogataea/busco       --download_path data/dbs/busco --offline       --opt-out-run-stats --skip_bbtools -m genome -c 6 -f
+
+<b># Lineage UNICA para todos os taxons e' obrigatorio: com lineages diferentes</b>
+<b># os conjuntos de ortologos nao se cruzam e nao ha matriz conjunta.</b>
+<b># APPTAINER_UNSQUASH=1 e' necessario - o BUSCO 6 chama stats.sh (java), que</b>
+<b># TRAVA lendo o JDK de um SIF montado por squashfuse.</b></pre></details>
+
+<details><summary>3. Ort&oacute;logos, alinhamento e trimagem</summary>
+<pre>python3 scripts/phylogenomics/extract_orthologs.py     --busco-root results/phylogenomics/ogataea/busco     --out-dir    results/phylogenomics/ogataea/orthologs     --min-taxa 14 --min-completeness 50
+<b># [OK] taxons incluidos : 17</b>
+<b># [OK] genes candidatos : 2319</b>
+<b># [OK] genes retidos    : 2295 (presentes em &gt;= 14 taxons)</b>
+
+mafft --auto &lt;gene&gt;.faa &gt; &lt;gene&gt;.aln.fa              <b># por gene</b>
+clipkit &lt;gene&gt;.aln.fa -m smart-gap -o &lt;gene&gt;.faa      <b># por gene</b></pre></details>
+
+<details><summary>4. &Aacute;rvore concatenada</summary>
+<pre><b># A invocacao que PRODUZIU a arvore da Figura 1 (nao particionada):</b>
+iqtree3 -s super.fa -m LG+F+G4 -B 1000 --alrt 1000 -T 2 --seed 42         -o OUTGROUP_Komagataella_phaffii,OUTGROUP_Kuraishia_capsulata         --prefix naopart
+
+<b># A invocacao PARTICIONADA, uma particao por gene, que FALHOU:</b>
+iqtree3 -p results/phylogenomics/ogataea/trimmed/aln -m LG+F+G4 -B 1000         --alrt 1000 -o OUTGROUP_Komagataella_phaffii,OUTGROUP_Kuraishia_capsulata         -T 6 --prefix concat -redo</pre></details>
+
+<details><summary>5. &Aacute;rvores por gene e coalesc&ecirc;ncia</summary>
+<pre>iqtree3 -S results/phylogenomics/ogataea/trimmed/aln -m LG+F+G4 -T 6         --prefix genetrees -redo
+
+astral -i genetrees.treefile -o astral.treefile -t 4</pre></details>
+
+<details><summary>6. Figura</summary>
+<pre>python3 scripts/phylogenomics/plot_tree_svg.py     --treefile naopart.treefile --out fig1_concatenada.svg     --max-bl 0.42 --titulo "..." --legenda "..."</pre></details>
+
+<h2><span class="n">08</span> Ressalvas</h2>
+<div class="measure">
+<h3>A an&aacute;lise particionada estourou a mem&oacute;ria, e isso mudou o m&eacute;todo</h3>
+<p>A primeira corrida usava uma parti&ccedil;&atilde;o por gene &mdash; 2.295 delas. Consumiu ~6&nbsp;h de CPU
+e foi morta pelo <em>OOM killer</em> ao bater 24&nbsp;GB, o teto de mem&oacute;ria do nosso cgroup,
+na &uacute;ltima etapa: depois de concluir a busca de ML e o SH-aLRT. O limite era nosso, n&atilde;o da
+m&aacute;quina &mdash; e o modo de falha foi o correto por desenho, porque morreu o nosso processo e
+n&atilde;o o do vizinho.</p>
+<p>A mesma matriz sem particionar rodou em minutos com 2 cores e devolveu
+<strong>topologia id&ecirc;ntica</strong>, com 13 dos 14 n&oacute;s em 100/100. O m&oacute;dulo passou a tratar
+particionamento como op&ccedil;&atilde;o desligada por padr&atilde;o, com o custo documentado.</p>
+
+<h3>O que esta an&aacute;lise n&atilde;o responde</h3>
+<ul>
+<li><strong>De qual isolado veio o tubo.</strong> Nenhuma an&aacute;lise do genoma responde isso.
+Sem designa&ccedil;&atilde;o de cepa, nada aqui &eacute; public&aacute;vel &mdash; o caminho s&atilde;o primers diagn&oacute;sticos
+no ITS e triagem de col&ocirc;nias.</li>
+<li><strong>Descri&ccedil;&atilde;o formal de esp&eacute;cie.</strong> Exige locos compar&aacute;veis &agrave;s esp&eacute;cies-tipo,
+e a maioria delas s&oacute; tem D1/D2 e ITS; mais caracteriza&ccedil;&atilde;o fenot&iacute;pica e dep&oacute;sito em
+cole&ccedil;&atilde;o.</li>
+<li><strong>Rank gen&eacute;rico.</strong> Ver a ressalva da se&ccedil;&atilde;o&nbsp;03.</li>
+<li><strong>As duas esp&eacute;cies mais relevantes n&atilde;o est&atilde;o na &aacute;rvore.</strong>
+<em class="sp">O. cecidiorum</em> e <em class="sp">O. degrootiae</em> n&atilde;o t&ecirc;m genoma; a
+rela&ccedil;&atilde;o com elas vem apenas dos marcadores.</li>
+</ul>
+</div>
+
+<footer>
+<p><strong>Fontes</strong> &mdash;
+<a href="https://academic.oup.com/femsyr/article/10/3/353/576679">Kurtzman &amp; Robnett, systematics of methanol-assimilating yeasts (FEMS Yeast Res, 2010)</a> &middot;
+<a href="https://link.springer.com/article/10.1007/s10482-010-9433-5"><em>Ogataea cecidiorum</em> sp. nov. (Antonie van Leeuwenhoek, 2010)</a> &middot;
+<a href="https://onlinelibrary.wiley.com/doi/full/10.1002/yea.3807"><em>O. methanolica</em> na bioeconomia do metanol (Yeast, 2022)</a> &middot;
+<a href="https://academic.oup.com/femsyr/article/18/7/foy076/5055143">Leveduras de solo de jardim, com <em>O. degrootiae</em> (FEMS Yeast Res, 2018)</a> &middot;
+<a href="https://journals.asm.org/doi/full/10.1128/mra.00736-21">Genoma de <em>O. degrootiae</em> UCD465 (Microbiol Resour Announc, 2021)</a> &middot;
+<a href="https://academic.oup.com/femsyr/article/3/4/441/682112">A origem da comunidade cacto&ndash;levedura (FEMS Yeast Res, 2003)</a> &middot;
+<a href="https://pubmed.ncbi.nlm.nih.gov/10081583"><em>Candida arabinofermentans</em> sp. nov. (1999)</a> &middot;
+<a href="https://theyeasts.org/page/Yeasts_species_display/912">theyeasts.org &mdash; <em>Ogataea</em></a></p>
+<p>Dados e scripts: <code>provenance/filogenomica/</code>,
+<code>scripts/phylogenomics/</code> &middot; pipeline GenomasLBCM, branch
+<code>refactor/organizacao</code></p>
+</footer>
+</div>
