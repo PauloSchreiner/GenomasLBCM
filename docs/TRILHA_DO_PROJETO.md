@@ -479,23 +479,46 @@ sintoma (`apptainer: command not found`) parece erro de ferramenta.
 
 ## Limitações deste registro
 
-Honestidade sobre o que **não** está reproduzível. Nove medições foram
-calculadas com scripts descartáveis, e os números estão nos documentos mas não
-podem ser recalculados por um comando:
+**Fechado em 09/12/2026.** As nove medições que antes só existiam como número
+em documento passaram a ter comando:
 
-1. comparação de bipartições concatenada × ASTRAL (14/14)
-2. gCF mapeado por clado (a tabela de 34,5% a 97,6%)
-3. os 0,313% de resíduos divergentes do SF104 entre tabelas 1 e 12
-4. os 299 genes em contig contaminante do SF118
-5. a tabela da via do metanol por BLAST
-6. os escores Leu × Ser do tRNA
-7. os estratos de cobertura do SF072
-8. a auditoria dos 58 binômios do painel
-9. a decomposição do NM em substituição × indel × gap de scaffold
+```bash
+bash scripts/proveniencia/registrar.sh
+```
 
-**Os dados de entrada estão versionados** (`provenance/`, 83 arquivos), então os
-números são **conferíveis**; o que falta é o script que os produz. Fechar esse
-buraco é um trabalho de ~1 h e está pendente de decisão.
+Dispara três coisas que respondem perguntas diferentes:
+
+| Pergunta | Script | Saída |
+|---|---|---|
+| com que **versão** de que ferramenta | `make_provenance_report.py` | `provenance/RELATORIO_REPRODUTIBILIDADE.md` |
+| com que **comando** | `proveniencia/coleta_comandos.py` | `provenance/COMANDOS.md` |
+| de que **cálculo** veio cada número | `medicoes/recalcula_medicoes.py` | `provenance/medicoes/MEDICOES.md` |
+
+São três scripts e não um porque os dois primeiros apenas **leem** estado
+(segundos, sem dependência) e o terceiro **computa** sobre os dados (precisa
+das saídas da pipeline). Modos de falha distintos. Mas um comando os dispara, e
+há um ganho em rodarem juntos: as invocações do script de medições são
+capturadas pelo coletor de comandos.
+
+Rodar **na máquina onde a pipeline rodou** — `results/` e `.snakemake/` vivem
+lá e nenhum dos dois é versionado. Depois commitar `provenance/`, que é o que
+tira o registro da máquina.
+
+### Por que o coletor de comandos combina três fontes
+
+Nenhuma basta sozinha:
+
+1. **Linha que a ferramenta auto-reporta** — exata, mas só SPAdes e IQ-TREE
+   fazem. funannotate e BUSCO não.
+2. **Blocos de job do log do Snakemake** — trazem regra, curingas, entradas e
+   saídas de *todo* job, mas **não o comando resolvido**: o Snakemake só o
+   imprime com `-p`, que não foi usado nas corridas antigas.
+3. **O molde `shell:` da regra versionada** — com as substituições da fonte 2,
+   reconstrói a invocação.
+
+**Correção de futuro, e é uma flag:** o `run_detached.sh` passa a chamar
+`snakemake -p`, que imprime o comando resolvido de cada job no log da corrida.
+O script resolve para trás; a flag resolve para frente.
 
 Outras lacunas conhecidas:
 
