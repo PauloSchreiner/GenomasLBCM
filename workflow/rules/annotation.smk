@@ -264,8 +264,18 @@ rule funannotate_annotate:
         echo "[INFO] especie: {params.especie} | isolado: {params.isolado}"
         echo "[INFO] tabela de traducao da amostra: {params.tabela}"
 
+        # --gff/--fasta em vez de -i: com `-i <pasta do predict>` o funannotate
+        # IGNORA o -o e escreve annotate_results/ dentro da propria pasta de
+        # entrada, que e' output de OUTRA regra. A execucao termina dizendo
+        # "completed successfully" e a regra falha no test do diretorio
+        # declarado - o que esconde a causa real.
+        GFF=$(ls {input.predict}/predict_results/*.gff3 | head -1)
+        FA=$(ls {input.predict}/predict_results/*.scaffolds.fa | head -1)
+        echo "[INFO] gff  : $GFF"
+        echo "[INFO] fasta: $FA"
+
         funannotate annotate \
-            -i {input.predict} \
+            --gff "$GFF" --fasta "$FA" \
             -o {output.outdir} \
             -s "{params.especie}" \
             --isolate "{params.isolado}" \
