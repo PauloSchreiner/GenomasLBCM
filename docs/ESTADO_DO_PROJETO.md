@@ -16,6 +16,12 @@
 | SF072 | grupo **SF090/SF118/SF119** (genoma não diz qual) + pretendido a ~7% | 185 contigs (181 após filtrar) | — | mistura, **não híbrido** |
 | SF109 | ***Ogataea* sp. R0003** | 142 contigs ≥1 kb + **mitogenoma circular 45 kb** | **5.426 genes, BUSCO prot 96,6%** | troca de tubo; **espécie não descrita, com filogenômica e anotação** |
 
+> **Para entender o projeto, e não só retomá-lo:** leia
+> `docs/TRILHA_DO_PROJETO.md`. É a história em ordem cronológica, com o comando
+> que reproduz cada passo, os erros cometidos em cada fase e a ordem em que os
+> outros documentos fazem sentido. Este arquivo aqui é o ponto de retomada
+> operacional; aquele é a trilha de aprendizado.
+
 Registros completos:
 - `provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md` — como o problema foi
   detectado, evidências, correções
