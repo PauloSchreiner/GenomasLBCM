@@ -1,6 +1,4 @@
-tRNAscanID	Anticodon_predicted_isotype	Ala	Arg	Asn	Asp	Cys	Gln	Glu	Gly	His	Ile	Leu	Lys	Met	Phe	Pro	SeC	Ser	Thr	Trp	Tyr	Val	iMet
-NODE_4_length_1329729_cov_44.374161.trna24	Leu	-7.2	12.9	-999	-999	25.9	-999	-999	-999	32.1	24.0	77.1	-999	-8.4	-999	-14.3	-999	86.9	6.5	5.7	13.2	-3.7	-999
-tRNAscanID	Anticodon_predicted_isotype	Ala	Arg	Asn	Asp	Cys	Gln	Glu	Gly	His	Ile	Leu	Lys	Met	Phe	Pro	SeC	Ser	Thr	Trp	Tyr	Val	iMet
-NODE_45_length_118328_cov_42.656248.trna3	Leu	30.0	32.2	10.8	-3.9	40.8	33.7	-999	25.7	47.2	55.6	74.9	15.7	10.0	-999	0.8	-999	61.0	44.9	19.3	23.4	21.4	-999
-tRNAscanID	Anticodon_predicted_isotype	Ala	Arg	Asn	Asp	Cys	Gln	Glu	Gly	His	Ile	Leu	Lys	Met	Phe	Pro	SeC	Ser	Thr	Trp	Tyr	Val	iMet
-NODE_29_length_126788_cov_46.497786.trna2	Leu	30.8	35.0	-11.6	3.4	13.7	35.5	-999	34.7	47.8	25.8	60.2	-999	9.5	-16.7	6.0	-999	33.4	35.1	23.0	12.2	23.7	-999
+amostra	tRNAscanID	isotipo_pelo_anticodon	escore_Leu	escore_Ser
+SF104	NODE_4_length_1329729_cov_44.374161.trna24	Leu	77.1	86.9
+SF109	NODE_45_length_118328_cov_42.656248.trna3	Leu	74.9	61.0
+SF118	NODE_29_length_126788_cov_46.497786.trna2	Leu	60.2	33.4

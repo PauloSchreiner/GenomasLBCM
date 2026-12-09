@@ -26,6 +26,10 @@
 set -uo pipefail
 cd "$HOME/GenomasLBCM" || exit 1
 
+# -p faz o Snakemake imprimir o comando RESOLVIDO de cada job no log da
+# corrida. Sem isso o comando real nao e' registrado em lugar nenhum: fica
+# apenas o molde na regra, e as invocacoes so sobrevivem para as ferramentas
+# que as auto-reportam (SPAdes, IQ-TREE). Custa algumas linhas de log.
 CORES="${GENOMASLBCM_CORES:-6}"
 MEM_MAX="${GENOMASLBCM_MEMMAX:-24G}"
 
@@ -56,11 +60,11 @@ if systemd-run --user --scope -q -p CPUQuota=1% true 2>/dev/null; then
     systemd-run --user --scope -q \
         -p CPUQuota=${QUOTA}% \
         -p MemoryMax="${MEM_MAX}" \
-        nice -n 19 snakemake "$@"
+        nice -n 19 snakemake -p "$@"
     RC=$?
 else
     echo "[AVISO] systemd-run indisponivel: seguindo so com nice (sem teto rigido)"
-    nice -n 19 snakemake "$@"
+    nice -n 19 snakemake -p "$@"
     RC=$?
 fi
 
