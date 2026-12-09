@@ -282,7 +282,26 @@ rule funannotate_annotate:
             --busco_db {params.busco_db} \
             --cpus {threads}
 
-        test -d {output.outdir}/annotate_results
+        # O funannotate DERIVA a pasta de saida da localizacao do GFF e ignora
+        # o -o nos dois modos (-i e --gff/--fasta). Entao nao se luta contra
+        # isso: localiza-se annotate_results/ onde ele caiu e move-se para o
+        # diretorio declarado. Sem isto a regra falha depois de a ferramenta
+        # dizer "completed successfully", o que esconde a causa.
+        mkdir -p {output.outdir}
+        if [ ! -d {output.outdir}/annotate_results ]; then
+            ORIG=$(dirname "$GFF")/../annotate_results
+            if [ -d "$ORIG" ]; then
+                echo "[INFO] movendo $ORIG -> {output.outdir}/"
+                mv "$ORIG" {output.outdir}/
+                MISC=$(dirname "$GFF")/../annotate_misc
+                [ -d "$MISC" ] && mv "$MISC" {output.outdir}/ || true
+            fi
+        fi
+        test -d {output.outdir}/annotate_results || {{
+            echo "[ERRO] annotate_results nao encontrado. Procurando:"
+            find results/03_annotation/{wildcards.sample} -maxdepth 3 -name annotate_results
+            exit 1
+        }}
 
         if [ "{params.tabela}" != "1" ]; then
             AVISO={output.outdir}/LEIA-ME_TRADUCAO.txt
