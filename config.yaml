@@ -131,10 +131,22 @@ annotation:
   defaults:
     augustus_seed: "saccharomyces_cerevisiae_S288C"
     genetic_code: 1
+    # Nome que vai para o registro GenBank. CONSERVADOR de proposito: afirmar
+    # genero que o dado nao sustenta estraga a submissao, e o campo e' facil de
+    # corrigir depois. Conferir antes de submeter.
+    species: "Saccharomycetales sp."
+    # vazio cai para o nome da amostra
+    isolate: ""
 
   # Parametros especificos, definidos por evidencia e nao por convencao.
   per_sample:
     SF104:
+      # Familia NAO firmada pelos nossos dados: a D1/D2 bate 96% com Candida
+      # albicans (Debaryomycetaceae) e 88-89% com Yamadazyma. O que esta
+      # estabelecido e' a pertinencia ao clado CUG-Ser1, nao o genero - logo o
+      # nome fica em nivel de ordem.
+      species: "Saccharomycetales sp."
+      isolate: "SF104"
       # candida_albicans: tambem do clado CUG-Ser1, e foi o melhor hit de
       # identidade no BLAST da D1/D2 (96%) - semente empiricamente mais proxima
       augustus_seed: "candida_albicans"
@@ -143,9 +155,19 @@ annotation:
       # CUG como leucina - erro sistematico em todo o proteoma.
       genetic_code: 12
     SF118:
+      # D1/D2 100% a Pichia sp. NRRL Y-17803 (nao descrita) e 95% a
+      # Wickerhamomyces bovis - familia consistente, genero nao.
+      species: "Wickerhamomyces sp."
+      isolate: "SF118"
       augustus_seed: "saccharomyces_cerevisiae_S288C"
       genetic_code: 1
     SF109:
+      # Genero estabelecido pela filogenomica deste projeto: 2.295 genes, 17
+      # taxons, 100/100 e gCF de 97,6% no ramo que contem a amostra.
+      # O isolado e' R0003, o codigo do fornecedor - NAO SF109, que e' o rotulo
+      # de isolado errado (ver provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md).
+      species: "Ogataea sp."
+      isolate: "R0003"
       # Ogataea esta em Pichiaceae, FORA do clado CUG-Ser1 (que e'
       # Debaryomycetaceae, Metschnikowiaceae e Cephaloascaceae), logo CUG =
       # leucina e a tabela e' a 1 - ao contrario de SF104. A filogenomica deste

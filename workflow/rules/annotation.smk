@@ -211,6 +211,103 @@ rule annotation_proteome:
 
 
 # ------------------------------------------------------------------------------
+# 5) ANOTACAO FUNCIONAL basica (funannotate annotate)
+#
+# Atribui Pfam, CAZy, MEROPS, SwissProt, GO e produto a cada gene, e gera os
+# arquivos de submissao (.gbk, .tbl, .sqn).
+#
+# ATENCAO AO CODIGO GENETICO. O funannotate NAO tem opcao de tabela de
+# traducao - nem em `predict`, nem em `annotate` - e trabalha sempre em tabela
+# 1. Para amostra de tabela 12 isso tem duas consequencias de peso bem
+# diferente:
+#
+#   a) As BUSCAS funcionais correm sobre a traducao de tabela 1. Medido em
+#      SF104: 59,9% das proteinas diferem, mas apenas **0,313% dos residuos**
+#      (9.113 de 2.909.745), mediana de 2 CUGs por proteina afetada. Deteccao
+#      de dominio por HMM e homologia por diamond toleram essa taxa, logo a
+#      anotacao resultante e' substancialmente correta.
+#
+#   b) O .gbk e o .tbl saem com a traducao ERRADA. Esses sao justamente os
+#      arquivos de submissao, e submeter assim publicaria 3.204 proteinas
+#      incorretas. O proteoma correto e' {sample}.proteins.fa, gerado pela
+#      regra annotation_proteome com a tabela da amostra.
+#
+# A regra avisa em voz alta quando genetic_code != 1 e grava uma sentinela no
+# diretorio de saida, para o aviso nao depender de alguem ter lido o log.
+# ------------------------------------------------------------------------------
+rule funannotate_annotate:
+    input:
+        predict = "results/03_annotation/{sample}/03_predict",
+        # Dependencia explicita do proteoma correto: garante que ele exista
+        # antes de qualquer uso a jusante, e deixa a relacao visivel no DAG.
+        prot = "results/03_annotation/{sample}/{sample}.proteins.fa"
+    output:
+        outdir = directory("results/03_annotation/{sample}/04_annotate")
+    container:
+        config["containers"]["funannotate"]
+    params:
+        especie = lambda w: annot_cfg(w.sample, "species"),
+        # default vazio no config -> cai para o nome da amostra
+        isolado = lambda w: annot_cfg(w.sample, "isolate") or w.sample,
+        busco_db = config["annotation"]["busco_db"],
+        tabela = lambda w: annot_cfg(w.sample, "genetic_code")
+    threads: 6
+    resources:
+        mem_mb = 12000
+    log:
+        "results/logs/04_fun_annotate_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+""" + FUN_ENV + """
+        echo "[INFO] especie: {params.especie} | isolado: {params.isolado}"
+        echo "[INFO] tabela de traducao da amostra: {params.tabela}"
+
+        funannotate annotate \
+            -i {input.predict} \
+            -o {output.outdir} \
+            -s "{params.especie}" \
+            --isolate "{params.isolado}" \
+            --busco_db {params.busco_db} \
+            --cpus {threads}
+
+        test -d {output.outdir}/annotate_results
+
+        if [ "{params.tabela}" != "1" ]; then
+            AVISO={output.outdir}/LEIA-ME_TRADUCAO.txt
+            {{
+              echo "AVISO - NAO SUBMETER O .gbk/.tbl DESTE DIRETORIO COMO ESTA"
+              echo
+              echo "Esta amostra usa a tabela de traducao {params.tabela}, mas o"
+              echo "funannotate nao tem opcao de codigo genetico e trabalha sempre"
+              echo "em tabela 1. Logo:"
+              echo
+              echo "  - as BUSCAS funcionais (Pfam, CAZy, MEROPS, SwissProt) correm"
+              echo "    sobre a traducao de tabela 1. Em SF104 isso afeta 0,313% dos"
+              echo "    residuos, taxa que HMM e diamond toleram - a anotacao"
+              echo "    resultante e' substancialmente correta;"
+              echo
+              echo "  - o .gbk e o .tbl carregam a traducao ERRADA. Submeter assim"
+              echo "    publicaria proteinas incorretas."
+              echo
+              echo "O proteoma CORRETO e':"
+              echo "  results/03_annotation/{wildcards.sample}/{wildcards.sample}.proteins.fa"
+              echo
+              echo "Antes de submeter, substituir as traducoes no .tbl pelas desse"
+              echo "arquivo, ou regerar o .sqn com table2asn passando -J/-c e as"
+              echo "proteinas corretas."
+            }} > "$AVISO"
+            echo "[AVISO] tabela {params.tabela}: gravado $AVISO"
+            cat "$AVISO"
+        fi
+
+        echo "[OK] arquivos gerados:"
+        ls -1 {output.outdir}/annotate_results | sed 's/^/    /'
+        """
+
+
+# ------------------------------------------------------------------------------
 # 5) QC DA ANOTACAO: BUSCO em modo proteina sobre o proteoma predito
 # ------------------------------------------------------------------------------
 rule busco_proteome:

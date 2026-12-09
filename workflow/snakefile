@@ -90,6 +90,15 @@ rule annotate:
         expand("results/qc_reports/{sample}_annotation_summary.txt", sample=SAMPLES)
 
 
+# anotacao funcional basica (funannotate annotate): Pfam, CAZy, MEROPS,
+# SwissProt, GO e produto por gene, mais os arquivos de submissao.
+# Separada de 'annotate' porque e' mais caro e porque a estrutural ja entrega
+# resultado utilizavel sozinha.
+rule anotacao_funcional:
+    input:
+        expand("results/03_annotation/{sample}/04_annotate", sample=SAMPLES)
+
+
 # phylogenomics
 # Um alvo por clado configurado em config.yaml ('clades'). Com 'clades' vazio
 # nao ha nada a fazer - configure os clados e popule
