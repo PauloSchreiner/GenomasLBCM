@@ -91,6 +91,37 @@ clades:
   #
   # GCA e GCF do mesmo par NAO entram juntas - sao a mesma montagem em GenBank
   # e RefSeq, e duas pontas identicas seriam artefato.
+  # ---- SF104: Debaryomycetaceae ----------------------------------------
+  # Painel escolhido pelas especies que a identidade contra material-tipo
+  # apontou, nao por "N melhores por N50". Marcadores apontam generos
+  # DIFERENTES - o ITS da Hyphopichia pseudoburtonii (93,33%), a LSU da
+  # Isabelozyma heimii (96,55%) - e nenhum chega a 98%. A LSU a 96,55% e'
+  # profunda: a do R0003 era 99,67% e ele ainda assim estava dentro do genero.
+  # Logo esta arvore testa a hipotese de GENERO novo, nao so de especie.
+  #
+  # Outgroups de Metschnikowiaceae, familia irma dentro do clado CUG-Ser1:
+  # perto o bastante para alinhar, fora de Debaryomycetaceae.
+  debaryomycetaceae:
+    busco_lineage: saccharomycetes_odb12
+    min_taxa_per_gene: 18     # 18 de 22 (~82%)
+
+  # ---- SF118: Phaffomycetales -------------------------------------------
+  # Mais proximo de Taiozyma bovis (LSU 97,99%), e 'Taiozyma bovis' e
+  # 'Wickerhamomyces bovis' sao o MESMO organismo sob dois nomes - por isso os
+  # dois apareciam na tabela de identidade. So um genoma entrou no painel.
+  #
+  # ATENCAO AOS ROTULOS: o NCBI devolve nomes antigos para parte do painel.
+  # Hansenula anomala = Wickerhamomyces anomalus; Hansenula ciferrii =
+  # W. ciferrii; Petasospora fabianii = Cyberlindnera fabianii; Williopsis
+  # jadinii = C. jadinii; Williopsis maclurae = C. maclurae. Sao sinonimos, nao
+  # duplicatas - mas a arvore vai exibir o nome antigo.
+  #
+  # Outgroups FORA de Phaffomycetales: Saccharomyces (Saccharomycetaceae) e
+  # Komagataella (Pichiaceae).
+  phaffomycetales:
+    busco_lineage: saccharomycetes_odb12
+    min_taxa_per_gene: 13     # 13 de 16 (~81%)
+
   ogataea:
     busco_lineage: saccharomycetes_odb12
     # 14 de 17 (~82%). O default global de 4 foi pensado para clado com poucas
