@@ -105,7 +105,34 @@ Regras novas em `workflow/rules/annotation.smk`:
 Parâmetros em `config.yaml` sob `secretome:`, com o método de TM selecionável
 para que a troca entre as opções (a)/(b)/(c) não exija editar regras.
 
-## 5. O que precisa de você
+## 5. Decisões — RESOLVIDAS em 16/12/2026
+
+**1. Preditor de transmembrana: opção (a), DeepTMHMM — e sem cadastro.**
+
+A barreira que justificava a opção (b) **deixou de existir**. O DeepTMHMM2 saiu em
+outubro de 2026 e não exige cadastro nem chave:
+
+```bash
+pip install git+https://github.com/fteufel/DeepTMHMM2.git
+```
+
+Instala o CLI `dtm2`, baixa os pesos do GitHub na primeira execução (cache em
+`~/.cache/deeptmhmm2/`) e aceita `--model-dir` para uso offline. Livre para uso
+acadêmico; só uso comercial precisa de licença.
+
+> **Ressalva de reprodutibilidade:** instalar por pip dentro do env conda quebra o
+> padrão de "tudo em container" do projeto. A implementação deve construir um
+> container pequeno com o **commit fixado** e os pesos embutidos, senão a análise
+> deixa de ser reproduzível quando o repositório upstream mudar.
+
+**2. Âncora GPI: fora do secretoma principal.**
+
+Proteínas de parede celular **não** entram no número principal, que fica comparável
+com a literatura. Se o preditor estiver disponível, reportar à parte como anexo.
+Motivo: os trabalhos divergem sobre incluir ou não, e um número principal
+comparável vale mais que um número mais completo e incomparável.
+
+## 5b. O que ainda precisa de você
 
 1. **Decidir a opção de TM.** Se aceitar fazer o cadastro acadêmico do
    DeepTMHMM, vamos pela (a) e a acurácia é a melhor disponível. Se preferir
