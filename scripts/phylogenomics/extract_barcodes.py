@@ -88,6 +88,44 @@ def best(feats, kind):
     return max(cands, key=lambda f: f["len"]) if cands else None
 
 
+def melhor_par_rdna(feats, gap_min=100, gap_max=2000):
+    """SSU e LSU no MESMO contig - o que e' preciso para extrair o ITS.
+
+    Escolher a SSU mais longa e a LSU mais longa SEPARADAMENTE quebra quando o
+    array de rDNA fragmenta entre contigs: cada uma cai num contig diferente e o
+    ITS fica inextraivel, ainda que exista inteiro num contig que contenha as
+    duas pontas.
+
+    Foi o que ocorreu em SF118: a SSU mais longa (1.283 nt) esta num contig,
+    enquanto a LSU esta noutro que tambem carrega 128 nt de SSU na ponta e o ITS
+    completo entre as duas. O ITS saiu com ZERO nt - silenciosamente, porque
+    "nao ha SSU e LSU no mesmo contig" e' um motivo plausivel de falha.
+
+    Devolve (ssu, lsu) do melhor contig que tenha as duas com espacamento
+    compativel com um ITS, ou (None, None).
+    """
+    por_contig = {}
+    for f in feats:
+        if f["kind"] in ("SSU", "LSU"):
+            por_contig.setdefault(f["contig"], []).append(f)
+    melhores = []
+    for contig, fs in por_contig.items():
+        ssus = [f for f in fs if f["kind"] == "SSU"]
+        lsus = [f for f in fs if f["kind"] == "LSU"]
+        for a in ssus:
+            for b in lsus:
+                # o ITS fica ENTRE as duas, em qualquer ordem de coordenada
+                gap = (b["start"] - a["end"] - 1 if b["start"] > a["end"]
+                       else a["start"] - b["end"] - 1)
+                if gap_min <= gap <= gap_max:
+                    melhores.append((a["len"] + b["len"], gap, a, b))
+    if not melhores:
+        return None, None
+    # desempate pelo maior total de rRNA predito: e' a predicao mais completa
+    _, _, ssu, lsu = max(melhores, key=lambda z: z[0])
+    return ssu, lsu
+
+
 def slice_feature(seqs, feat):
     """Sequencia de uma feature, ja orientada no sentido do gene.
 
@@ -111,7 +149,7 @@ def slice_feature(seqs, feat):
     return revcomp(sub) if feat["strand"] == "-" else sub
 
 
-def extract_its(seqs, ssu, lsu):
+def extract_its(seqs, ssu, lsu, margem=0):
     """Extrai a regiao ITS (ITS1 + 5.8S + ITS2) entre a SSU e a LSU.
 
     Devolve (sequencia_ou_None, linhas_de_relatorio). Cada motivo de falha e'
@@ -151,19 +189,27 @@ def extract_its(seqs, ssu, lsu):
         return None, [f"ITS   : NAO EXTRAIDO - span {lo}-{hi} passa do fim do "
                       f"contig ({len(contig_seq)} nt)."]
 
-    its = contig_seq[lo:hi]
+    # Margem para dentro do rRNA flanqueador. Dois motivos: as fronteiras do HMM
+    # do barrnap sangram para dentro do espacador, comprimindo o ITS aparente; e
+    # os registros de ITS do GenBank quase sempre incluem 18S e 28S parciais,
+    # porque os primers ITS1/ITS4 assentam dentro deles. Sem margem, a nossa
+    # sequencia e a de referencia nao sao a mesma regiao.
+    lo_m, hi_m = max(0, lo - margem), min(len(contig_seq), hi + margem)
+    its = contig_seq[lo_m:hi_m]
     if ssu["strand"] == "-":
         its = revcomp(its)
 
-    msgs = [f"ITS   : {len(its)} nt (ITS1 + 5.8S + ITS2)",
+    msgs = [f"ITS   : {len(its)} nt"
+            + (f" (espacador {hi - lo} nt + {margem} nt de margem em cada ponta)"
+               if margem else " (ITS1 + 5.8S + ITS2)"),
             f"        contig {lsu['contig']} fita {ssu['strand']} "
-            f"span {lo + 1}-{hi}"]
+            f"span {lo_m + 1}-{hi_m}"]
     # ITS1+5.8S+ITS2 em levedura fica tipicamente entre 400 e 900 nt. Como o
     # 5.8S sozinho tem ~160 nt, um valor abaixo de 400 indica que as fronteiras
     # do HMM do barrnap invadiram o ITS - a sequencia serve para BLAST, mas nao
     # para deposito formal sem revisao manual dos limites. Medido no SF104: 330
     # nt, com LSU predita de 3149 nt contra ~3400 esperados.
-    if len(its) < 400:
+    if (hi - lo) < 400:
         msgs.append(f"        AVISO: {len(its)} nt e' curto para ITS1+5.8S+ITS2")
         msgs.append("        (esperado 400-900). Provavelmente as fronteiras do")
         msgs.append("        barrnap invadiram o ITS - serve para BLAST, nao")
@@ -185,6 +231,12 @@ def main():
     ap.add_argument("--report", required=True)
     ap.add_argument("--out-ssu", help="FASTA da SSU (18S) completa, opcional")
     ap.add_argument("--out-lsu", help="FASTA da LSU (26S/28S) completa, opcional")
+    ap.add_argument("--its-margem", type=int, default=0,
+                    help="nt de rRNA flanqueador a incluir em cada ponta do ITS. "
+                         "Os limites do barrnap sangram para dentro do espacador, "
+                         "e os registros de ITS do GenBank incluem 18S e 28S "
+                         "parciais - margem torna os dois comparaveis. "
+                         "(default: 0)")
     ap.add_argument("--d1d2-length", type=int, default=600,
                     help="nt da extremidade 5' da LSU a extrair (default: 600)")
     args = ap.parse_args()
@@ -200,6 +252,12 @@ def main():
     lines.append("")
 
     lsu, ssu = best(feats, "LSU"), best(feats, "SSU")
+    # Para o ITS, o que vale e' o par CO-LOCALIZADO, nao o mais longo de cada.
+    ssu_par, lsu_par = melhor_par_rdna(feats)
+    if ssu_par is not None and (ssu_par is not ssu or lsu_par is not lsu):
+        lines.append(f"ITS   : usando o par SSU/LSU co-localizado em "
+                     f"{ssu_par['contig']}, que nao e' o par das predicoes mais")
+        lines.append("        longas - o array de rDNA esta fragmentado entre contigs.")
 
     # ---- D1/D2: extremidade 5' da LSU --------------------------------------
     with open(args.out_d1d2, "w") as fh:
@@ -227,7 +285,8 @@ def main():
                 lines.append("        a predicao provavelmente esta truncada.")
 
     # ---- ITS: entre o fim da SSU e o inicio da LSU -------------------------
-    its, its_msgs = extract_its(seqs, ssu, lsu)
+    its, its_msgs = extract_its(seqs, ssu_par or ssu, lsu_par or lsu,
+                                margem=args.its_margem)
     lines += its_msgs
     with open(args.out_its, "w") as fh:
         if its:
