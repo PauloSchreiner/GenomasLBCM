@@ -55,6 +55,23 @@ def canonizar(especie, genero):
     """
     nome = RE_NOMINVAL.sub("", especie).strip()
     de_sinonimo = bool(RE_BRACKET.match(nome))
+
+    # Sem genero canonico, PRESERVA o binomio do proprio registro. Isso vale
+    # quando a busca foi por familia, ordem ou clado - caso em que reconstruir
+    # o nome produziria lixo como "CUG-Ser1 clade albicans". A fusao de
+    # sinonimia anamorfo/teleomorfo so e' possivel quando se sabe para qual
+    # genero fundir, logo so acontece em busca por genero.
+    if genero is None:
+        tokens = (RE_BRACKET.sub("", nome).split() if de_sinonimo
+                  else nome.split()[1:])
+        if not tokens or not RE_EPITETO.fullmatch(tokens[0]):
+            return None, de_sinonimo
+        gen_orig = (RE_BRACKET.match(nome).group(0).strip() if de_sinonimo
+                    else nome.split()[0])
+        # mantem o colchete: '[Candida] X' e 'Candida X' sao entradas distintas
+        # no NCBI e, sem genero alvo, nao ha base para decidir que sao a mesma
+        return f"{gen_orig} {tokens[0]}", de_sinonimo
+
     if de_sinonimo:
         # Remover '[Candida] ' deixa SO o epiteto - nao sobra genero para
         # descartar. Tratar os dois casos igual rejeitava 'Ogataea boidinii',
@@ -78,7 +95,11 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--painel", required=True, help="diretorio do fetch_type_markers")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--genero", default="Ogataea")
+    ap.add_argument("--genero", default=None,
+                    help="genero CANONICO para o qual fundir a sinonimia "
+                         "anamorfo/teleomorfo. Omitir quando o painel vier de "
+                         "busca por familia, ordem ou clado: ali nao ha genero "
+                         "alvo, e o binomio de cada registro e' preservado")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
