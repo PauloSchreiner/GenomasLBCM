@@ -1,0 +1,8 @@
+Unknown_CT185-013R0001_1.fq.gz: OK
+Unknown_CT185-013R0001_2.fq.gz: OK
+Unknown_CT185-013R0002_1.fq.gz: OK
+Unknown_CT185-013R0002_2.fq.gz: OK
+Unknown_CT185-013R0003_1.fq.gz: OK
+Unknown_CT185-013R0003_2.fq.gz: OK
+Unknown_CT185-013R0004_1.fq.gz: OK
+Unknown_CT185-013R0004_2.fq.gz: OK

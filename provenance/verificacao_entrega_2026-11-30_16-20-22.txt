@@ -1,0 +1,32 @@
+Verificacao de integridade da entrega
+Data : 2026-11-30 16:20:22
+Busca: data/raw
+======================================================================
+
+--- data/raw/CT185-013/Data/data_md5.txt
+    algoritmo detectado: md5sum
+    Unknown_CT185-013R0001_good_1.fq.gz: OK
+    Unknown_CT185-013R0001_good_2.fq.gz: OK
+    Unknown_CT185-013R0002_good_1.fq.gz: OK
+    Unknown_CT185-013R0002_good_2.fq.gz: OK
+    Unknown_CT185-013R0003_good_1.fq.gz: OK
+    Unknown_CT185-013R0003_good_2.fq.gz: OK
+    Unknown_CT185-013R0004_good_1.fq.gz: OK
+    Unknown_CT185-013R0004_good_2.fq.gz: OK
+    => 8 OK, 0 com falha
+
+--- data/raw/CT185-013/Data/rawdata/data_md5.txt
+    algoritmo detectado: md5sum
+    Unknown_CT185-013R0001_1.fq.gz: OK
+    Unknown_CT185-013R0001_2.fq.gz: OK
+    Unknown_CT185-013R0002_1.fq.gz: OK
+    Unknown_CT185-013R0002_2.fq.gz: OK
+    Unknown_CT185-013R0003_1.fq.gz: OK
+    Unknown_CT185-013R0003_2.fq.gz: OK
+    Unknown_CT185-013R0004_1.fq.gz: OK
+    Unknown_CT185-013R0004_2.fq.gz: OK
+    => 8 OK, 0 com falha
+
+======================================================================
+RESULTADO: nenhuma falha de integridade detectada.
+======================================================================

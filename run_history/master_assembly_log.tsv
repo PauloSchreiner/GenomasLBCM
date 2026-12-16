@@ -1,0 +1,17 @@
+Sample	Run_Timestamp	Host_Remove	Host_Removed_Reads	Downsample_To	Spades_Mode	Kmers	Min_Contig	Reads_Raw	Reads_Clean	Q30_Pct	Insert_Size	Polca_SNPs	Polca_Indels	Unclassified_Pct	Top_Hit_1	Top_Hit_2	Total_Length_bp	Contigs_>1k	Largest_Contig	N50	L50	GC_Pct	BUSCO_C	BUSCO_S	BUSCO_D	BUSCO_F	BUSCO_M
+boidinii	2026-09-02_14-00-28	yes	1288	none	--isolate	auto	500	2267168	1614040	100.00	353	0	0	23.19%	Homo (58.04%)	Homo sapiens (58.04%)	19104001	640	326552	53764	114	30.76	98.0	97.8	0.2	0.3	1.7
+kudriavzevii	2026-09-02_14-00-28	no	N/A	none	--isolate	auto	500	3460226	2340988	100.00	366	0	0	0.26%	Pichia (99.49%)	Pichia kudriavzevii (99.49%)	9979209	986	146653	18279	171	38.28	84.4	84.2	0.2	8.6	7.0
+mrakii	2026-09-02_14-00-28	no	N/A	none	--isolate	auto	500	1690268	956016	100.00	391	0	0	52.72%	Kluyveromyces (4.62%)	Homo (4.62%)	12380319	289	235439	93449	45	42.36	97.9	97.7	0.2	0.4	1.7
+pseudolambica	2026-09-02_14-00-28	no	N/A	none	--isolate	auto	500	10409040	10408452	100.00	118	0	0	86.98%	Homo (4.91%)	Homo sapiens (4.91%)	11347385	4626	301700	1709	2018	28.54	47.9	44.9	3.0	28.4	23.7
+boidinii	2026-09-02_14-00-28	yes	1288	none	--isolate	auto	500	2267168	1614040	100.00	353	0	0	23.19%	Homo (58.04%)	Homo sapiens (58.04%)	19104001	640	326552	53764	114	30.76	98.0	97.8	0.2	0.3	1.7
+kudriavzevii	2026-09-02_14-00-28	no	N/A	none	--isolate	auto	500	3460226	2340988	100.00	366	0	0	0.26%	Pichia (99.49%)	Pichia kudriavzevii (99.49%)	9979209	986	146653	18279	171	38.28	84.4	84.2	0.2	8.6	7.0
+mrakii	2026-09-02_14-00-28	no	N/A	none	--isolate	auto	500	1690268	956016	100.00	391	0	0	52.72%	Kluyveromyces (4.62%)	Homo (4.62%)	12380319	289	235439	93449	45	42.36	97.9	97.7	0.2	0.4	1.7
+pseudolambica	2026-09-02_14-00-28	no	N/A	none	--isolate	auto	500	10409040	10408452	100.00	118	0	0	86.98%	Homo (4.91%)	Homo sapiens (4.91%)	11347385	4626	301700	1709	2018	28.54	47.9	44.9	3.0	28.4	23.7
+blastobotrys_peoriensis	2026-09-02_16-43-42	no	N/A	2500000	--isolate	auto	500	1116062	1035298	90.30	368	0	0	26.11%	Homo (10.18%)	Homo sapiens (10.18%)	14101211	217	473382	113706	41	51.84	88.1	87.8	0.3	1.5	10.4
+suhomyces_sequanensis	2026-09-02_16-43-42	no	N/A	none	--isolate	auto	500	18021212	17779690	92.38	167	0	0	55.98%	Homo (24.32%)	Homo sapiens (24.32%)	15225577	190	814855	223875	20	31.40	99.5	99.3	0.2	0.2	0.3
+boidinii	2026-09-02_14-00-28	yes	1288	none	--isolate	auto	500	2267168	1614040	100.00	353	0	0	23.19%	Homo (58.04%)	Homo sapiens (58.04%)	19104001	640	326552	53764	114	30.76	98.0	97.8	0.2	0.3	1.7
+kudriavzevii	2026-09-09_14-35-16	yes	3322	none	--isolate	auto	500	3460226	2340988	100.00	366	0	0	0.26%	Pichia (99.49%)	Pichia kudriavzevii (99.49%)	9976373	983	146653	18279	171	38.28	84.4	84.2	0.2	8.6	7.0
+mrakii	2026-09-14_08-51-49	yes	1516	none	--isolate	auto	500	1690268	956016	100.00	391	0	0	52.72%	Kluyveromyces (4.62%)	Homo (4.62%)	12380319	289	235439	93449	45	42.36	97.9	97.7	0.2	0.4	1.7
+pseudolambica	2026-09-09_14-38-58	yes	14428	none	--isolate	auto	500	10409040	10408452	100.00	118	0	0	83.64%	Homo (6.24%)	Homo sapiens (6.24%)	11767720	3458	302569	3507	905	28.55	61.1	58.6	2.5	20.8	18.1
+blastobotrys_peoriensis	2026-09-09_14-35-54	yes	1144	2500000	--isolate	auto	500	1116062	1035298	90.30	368	0	0	26.96%	Homo (10.43%)	Homo sapiens (10.43%)	14100913	220	473382	113706	42	51.84	88.0	87.7	0.3	1.5	10.5
+suhomyces_sequanensis	2026-09-14_09-04-43	yes	33340	none	--isolate	auto	500	18021212	17779690	92.38	167	0	0	56.42%	Homo (23.74%)	Homo sapiens (23.74%)	15225644	190	814855	223875	20	31.40	99.5	99.3	0.2	0.2	0.3

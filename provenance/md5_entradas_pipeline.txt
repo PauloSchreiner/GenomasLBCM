@@ -1,0 +1,8 @@
+1383feca59a7df39b4f37912b5b82f06  data/raw/SF072_1.fq.gz
+78f58cbac7f39c701acc263e55871e33  data/raw/SF072_2.fq.gz
+923e05227d5c6f317d20efed0fba8d99  data/raw/SF104_1.fq.gz
+8740d25de1585a4ab0aff15f8e918b96  data/raw/SF104_2.fq.gz
+2e8b9bd104b7e0dc62101b78151936f4  data/raw/SF109_1.fq.gz
+e12ec70c727a37034c60dd6ab321564a  data/raw/SF109_2.fq.gz
+7c624b1d01ed3e57c08158790f1ca955  data/raw/SF118_1.fq.gz
+d6af6abfcf82c5390b1d2cf3dc4eb70d  data/raw/SF118_2.fq.gz
