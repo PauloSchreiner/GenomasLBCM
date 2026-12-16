@@ -1,0 +1,39 @@
+BARCODES TAXONOMICOS - SF118
+==============================================
+
+Features de rRNA preditas pelo barrnap: 22
+  LSU    28S_rRNA     NODE_83_length_5484_cov_2636.743481:722-4139(+) 3418 nt
+  SSU    18S_rRNA     NODE_109_length_2163_cov_2919.213327:881-2163(+) 1283 nt
+  SSU    18S_rRNA     NODE_1748_length_552_cov_2882.473684:1-552(+) 552 nt
+  SSU    18S_rRNA     NODE_2049_length_521_cov_1.020270:93-521(+) 429 nt
+  SSU    18S_rRNA     NODE_83_length_5484_cov_2636.743481:1-128(+) 128 nt
+  5S_rRNA 5S_rRNA      NODE_13_length_295396_cov_46.258676:290481-290601(-) 121 nt
+  5S_rRNA 5S_rRNA      NODE_1_length_1089321_cov_40.176685:937829-937949(-) 121 nt
+  5S_rRNA 5S_rRNA      NODE_22_length_171901_cov_41.016622:75900-76020(-) 121 nt
+  5S_rRNA 5S_rRNA      NODE_2_length_854589_cov_45.427521:674976-675096(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_33_length_95597_cov_44.840117:82250-82370(-) 121 nt
+  5S_rRNA 5S_rRNA      NODE_35_length_89801_cov_49.317318:40194-40314(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_37_length_70135_cov_45.156799:752-872(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_54_length_34764_cov_47.541471:20427-20547(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_56_length_32806_cov_46.932842:6014-6134(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_5_length_475483_cov_46.563508:199828-199948(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_5_length_475483_cov_46.563508:388165-388285(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_6_length_463614_cov_45.291131:335789-335909(-) 121 nt
+  5S_rRNA 5S_rRNA      NODE_88_length_3284_cov_104.044278:900-1020(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_8_length_375275_cov_43.208263:215133-215253(-) 121 nt
+  5S_rRNA 5S_rRNA      NODE_9_length_356627_cov_42.928995:8230-8350(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_9_length_356627_cov_42.928995:287787-287907(+) 121 nt
+  5S_rRNA 5S_rRNA      NODE_167_length_1526_cov_2878.792961:1449-1526(+) 78 nt
+
+ITS   : usando o par SSU/LSU co-localizado em NODE_83_length_5484_cov_2636.743481, que nao e' o par das predicoes mais
+        longas - o array de rDNA esta fragmentado entre contigs.
+D1/D2 : 600 nt (de uma LSU de 3418 nt)
+        contig NODE_83_length_5484_cov_2636.743481 fita +
+ITS   : 871 nt (espacador 593 nt + 150 nt de margem em cada ponta)
+        contig NODE_83_length_5484_cov_2636.743481 fita + span 1-871
+SSU   : 1283 nt em NODE_109_length_2163_cov_2919.213327 fita +
+LSU   : 3418 nt em NODE_83_length_5484_cov_2636.743481 fita +
+
+Proximo passo: BLAST contra o NCBI nt, ou contra a base do
+CBS/Westerdijk, para confirmar a posicao taxonomica.
+==============================================

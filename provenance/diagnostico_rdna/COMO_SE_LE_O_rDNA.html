@@ -1,0 +1,477 @@
+<title>Lendo o rDNA pelas coordenadas</title>
+<style>
+:root{
+  --ground:#F3F5F7; --panel:#FAFBFC; --fg:#131A21; --fg2:#3A4752;
+  --mut:#5E6E7A; --rule:#D3DBE1; --rule2:#E4EAEE;
+  --acc:#A85A06; --acc-bg:#FBF0E2;
+  --ref:#15607A; --ref-bg:#E7F0F3;
+  --bad:#9B2226; --bad-bg:#FBEAEA;
+  --trk:#D9E0E6; --ssu:#15607A; --lsu:#1F7D94; --s5:#8899A4; --its:#A85A06;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#11161B; --panel:#171E24; --fg:#E6ECF0; --fg2:#BCC8D0;
+  --mut:#8A9AA6; --rule:#28333B; --rule2:#1F282F;
+  --acc:#E8A24D; --acc-bg:#2A2013;
+  --ref:#58B2CC; --ref-bg:#12242B;
+  --bad:#E98A8D; --bad-bg:#2A1517;
+  --trk:#273138; --ssu:#2E7F9B; --lsu:#3C9BB4; --s5:#5E717D; --its:#B9700F;
+}}
+:root[data-theme="dark"]{
+  --ground:#11161B; --panel:#171E24; --fg:#E6ECF0; --fg2:#BCC8D0;
+  --mut:#8A9AA6; --rule:#28333B; --rule2:#1F282F;
+  --acc:#E8A24D; --acc-bg:#2A2013;
+  --ref:#58B2CC; --ref-bg:#12242B;
+  --bad:#E98A8D; --bad-bg:#2A1517;
+  --trk:#273138; --ssu:#2E7F9B; --lsu:#3C9BB4; --s5:#5E717D; --its:#B9700F;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--fg);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.w{max-width:980px;margin:0 auto;padding:0 26px 90px}
+.m{max-width:66ch}
+
+header{padding:58px 0 30px;border-bottom:1px solid var(--rule)}
+.eye{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--mut);margin:0 0 16px}
+h1{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.08;
+  margin:0 0 12px;text-wrap:balance}
+.sub{font-size:18px;line-height:1.5;color:var(--fg2);margin:0;max-width:58ch}
+
+h2{font-size:22px;font-weight:700;letter-spacing:-.012em;margin:54px 0 4px;
+  text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--mono);font-size:11.5px;color:var(--mut);font-weight:500;
+  letter-spacing:.09em;flex:0 0 auto}
+h3{font-size:15px;font-weight:700;margin:30px 0 2px}
+p{margin:11px 0}
+a{color:var(--ref)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+code{font-family:var(--mono);font-size:.87em;background:var(--rule2);padding:1px 5px;
+  border-radius:2px}
+strong{font-weight:680}
+em.sp{font-style:italic}
+
+.box{margin:22px 0 0;padding:18px 20px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:3px;border-left:3px solid var(--ref)}
+.box.acc{border-left-color:var(--acc)}
+.box.bad{border-left-color:var(--bad)}
+.box p{margin:0}
+.box p+p{margin-top:9px}
+.box h4{margin:0 0 7px;font-size:14px;font-weight:700;letter-spacing:.01em}
+
+figure{margin:26px 0 0}
+.plot{background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:18px 16px;overflow-x:auto}
+figcaption{font-size:13px;line-height:1.5;color:var(--mut);margin-top:11px;max-width:74ch}
+figcaption b{color:var(--fg2);font-weight:680}
+
+.tw{overflow-x:auto;margin:20px 0 0;border:1px solid var(--rule);border-radius:3px;
+  background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 13px;border-bottom:1px solid var(--rule2);vertical-align:top}
+thead th{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--mut);font-weight:500;border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
+  font-family:var(--mono)}
+td.mono{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+tr.hl{background:var(--acc-bg)}
+
+pre{margin:16px 0 0;font-family:var(--mono);font-size:12.5px;line-height:1.62;
+  background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:15px 17px;overflow-x:auto;color:var(--fg2)}
+pre b{color:var(--fg);font-weight:650}
+pre .c{color:var(--mut)}
+pre .a{color:var(--acc);font-weight:650}
+
+ol,ul{padding-left:21px;margin:11px 0}
+li{margin:6px 0}
+li::marker{color:var(--mut)}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 0 42px;margin:0 0 18px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;
+  font-family:var(--mono);font-size:11px;font-weight:650;color:var(--acc);
+  background:var(--acc-bg);border-radius:50%;width:25px;height:25px;
+  display:grid;place-items:center}
+.steps h4{margin:0 0 3px;font-size:14.5px;font-weight:700}
+.steps p{margin:0;font-size:14.5px;color:var(--fg2)}
+
+footer{margin-top:66px;padding-top:24px;border-top:1px solid var(--rule);
+  font-size:12.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="w">
+<header>
+  <p class="eye">GenomasLBCM &middot; diagn&oacute;stico</p>
+  <h1>Lendo o rDNA pelas coordenadas</h1>
+  <p class="sub">Como se enxerga, num arquivo de coordenadas, que o rDNA se partiu
+  entre contigs &mdash; e como se testa se o preditor errou a fronteira.
+  Inclui uma afirma&ccedil;&atilde;o minha que o teste derrubou.</p>
+</header>
+
+<h2><span class="n">01</span> O que &eacute; o barrnap</h2>
+<div class="m">
+<p><strong>&Eacute; um localizador de genes de rRNA.</strong> Voc&ecirc; d&aacute; a ele um genoma montado
+e ele devolve as <em>coordenadas</em> dos genes ribossomais: em que contig, de que
+posi&ccedil;&atilde;o a que posi&ccedil;&atilde;o, em que fita.</p>
+<p>Ele n&atilde;o &ldquo;entende&rdquo; de rRNA. Ele compara a sequ&ecirc;ncia contra <strong>modelos
+probabil&iacute;sticos</strong> constru&iacute;dos a partir de alinhamentos de rRNA conhecido &mdash; um
+modelo descreve quais bases s&atilde;o conservadas, quais variam, e onde cabem
+inser&ccedil;&otilde;es. A busca devolve os trechos que se encaixam no modelo acima de um
+limiar de signific&acirc;ncia.</p>
+<p>Os modelos que ele usa para fungo s&atilde;o <strong>exatamente tr&ecirc;s</strong>, e isso importa
+mais adiante:</p>
+</div>
+
+<pre><span class="c"># conferido dentro do pr&oacute;prio container, n&atilde;o na documenta&ccedil;&atilde;o</span>
+$ grep "^NAME" /usr/local/db/fun/fun.rRNA.cm | sort -u
+<b>5S_rRNA</b>
+<b>LSU_rRNA_eukarya</b>   <span class="c">&larr; a subunidade grande (26S/28S)</span>
+<b>SSU_rRNA_eukarya</b>   <span class="c">&larr; a subunidade pequena (18S)</span></pre>
+
+<div class="m">
+<p class="box acc"><strong>N&atilde;o h&aacute; modelo de 5.8S.</strong> O barrnap n&atilde;o consegue predizer o
+5.8S em fungo, nem baixando o limiar. Guarde isso: foi a premissa falsa que me fez
+errar na se&ccedil;&atilde;o&nbsp;04.</p>
+</div>
+
+<h2><span class="n">02</span> Como se l&ecirc; a sa&iacute;da</h2>
+<div class="m">
+<p>O barrnap devolve um GFF &mdash; uma tabela de coordenadas. Reduzido ao essencial, o
+de SF104 e o de SF118 ficam assim:</p>
+</div>
+
+<pre><span class="c">SF104</span>
+LSU  <b>NODE_18</b>_length_7394_cov_2498.6   <b>1&ndash;3149</b>    (&minus;)   3149 nt
+SSU  <b>NODE_18</b>_length_7394_cov_2498.6   <b>3480&ndash;5252</b> (&minus;)   1773 nt
+                                      <span class="a">&there4; entre 3149 e 3480 sobram 330 nt</span>
+
+<span class="c">SF118</span>
+SSU  <b>NODE_109</b>_length_2163_cov_2919.2  881&ndash;2163   (+)   1283 nt
+SSU  <b>NODE_1748</b>_length_552_cov_2882.5   1&ndash;552      (+)    552 nt
+SSU  <b>NODE_83</b>_length_5484_cov_2636.7    1&ndash;128      (+)    128 nt
+LSU  <b>NODE_83</b>_length_5484_cov_2636.7    722&ndash;4139   (+)   3418 nt
+                                      <span class="a">&there4; a SSU est&aacute; em TR&Ecirc;S contigs</span></pre>
+
+<div class="m">
+<p>A leitura &eacute; direta: em SF104 a SSU e a LSU est&atilde;o no <strong>mesmo</strong> contig, e o
+espa&ccedil;ador entre elas &eacute; a diferen&ccedil;a das coordenadas. Em SF118 h&aacute; <strong>quatro
+peda&ccedil;os de SSU em tr&ecirc;s contigs diferentes</strong>, e s&oacute; um deles compartilha contig com
+a LSU.</p>
+<p>N&atilde;o foi preciso olhar sequ&ecirc;ncia nenhuma &mdash; s&oacute; comparar nomes de contig e
+subtrair n&uacute;meros.</p>
+</div>
+
+<figure>
+<div class="plot">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 296" width="100%" style="max-width:860px;height:auto;font-family:ui-sans-serif,system-ui,sans-serif">
+<defs><style>.tk{fill:var(--trk,#D9E0E6)}.ssu{fill:var(--ssu,#15607A)}.lsu{fill:var(--lsu,#1F7D94)}.s5{fill:var(--s5,#8899A4)}.its{fill:var(--its,#A85A06)}.lb{font-size:12px;fill:var(--fg,#131A21)}.lbm{font-size:10.5px;fill:var(--mut,#5E6E7A);font-family:ui-monospace,monospace}.gl{font-size:10px;fill:#fff;font-weight:650}.cap{font-size:10.5px;fill:var(--mut,#5E6E7A);font-family:ui-monospace,monospace}.nm{font-size:13px;font-weight:700;fill:var(--fg,#131A21)}</style></defs>
+<text class="lbm" x="92" y="16">escala comum — 1 px ≈ 9.8 nt</text>
+<text class="nm" x="4" y="46">SF104</text>
+<text class="cap" x="4" y="61">2499×</text>
+<text class="cap" x="4" y="74">(58× o genoma)</text>
+<rect class="tk" x="92" y="38" width="754.0" height="22" rx="2"/>
+<text class="lbm" x="852.0" y="53">NODE_18 · 7.394 nt</text>
+<rect class="its" x="413.1" y="38" width="33.7" height="22"/>
+<rect class="lsu" x="92.0" y="38" width="321.1" height="22" rx="1"/>
+<text class="gl" x="252.6" y="53" text-anchor="middle">LSU-</text>
+<rect class="ssu" x="446.8" y="38" width="180.8" height="22" rx="1"/>
+<text class="gl" x="537.2" y="53" text-anchor="middle">SSU-</text>
+<text class="lbm" x="413.1" y="75">espaçador 330 nt</text>
+<text class="nm" x="4" y="118">SF118</text>
+<text class="cap" x="4" y="133">2637×</text>
+<text class="cap" x="4" y="146">(66× o genoma)</text>
+<rect class="tk" x="92" y="110" width="559.2" height="22" rx="2"/>
+<text class="lbm" x="657.2" y="125">NODE_83 · 5.484 nt</text>
+<rect class="its" x="105.1" y="110" width="60.5" height="22"/>
+<rect class="ssu" x="92.0" y="110" width="13.1" height="22" rx="1"/>
+<rect class="lsu" x="165.5" y="110" width="348.5" height="22" rx="1"/>
+<text class="gl" x="339.8" y="125" text-anchor="middle">LSU+</text>
+<rect class="s5" x="643.2" y="110" width="8.1" height="22" rx="1"/>
+<text class="lbm" x="105.1" y="147">espaçador 593 nt</text>
+<text class="nm" x="4" y="190">SF109</text>
+<text class="cap" x="4" y="205">2385×</text>
+<text class="cap" x="4" y="218">(55× o genoma)</text>
+<rect class="tk" x="92" y="182" width="751.0" height="22" rx="2"/>
+<text class="lbm" x="849.0" y="197">NODE_105 · 7.365 nt</text>
+<rect class="its" x="420.4" y="182" width="69.5" height="22"/>
+<rect class="ssu" x="237.2" y="182" width="183.1" height="22" rx="1"/>
+<text class="gl" x="328.8" y="197" text-anchor="middle">SSU+</text>
+<rect class="lsu" x="489.9" y="182" width="340.6" height="22" rx="1"/>
+<text class="gl" x="660.2" y="197" text-anchor="middle">LSU+</text>
+<text class="lbm" x="420.4" y="219">espaçador 682 nt</text>
+<g transform="translate(92,274)">
+<rect class="ssu" x="0" y="-9" width="13" height="11" rx="1"/>
+<text class="cap" x="18" y="0">SSU / 18S</text>
+<rect class="lsu" x="185" y="-9" width="13" height="11" rx="1"/>
+<text class="cap" x="203" y="0">LSU / 26S</text>
+<rect class="s5" x="370" y="-9" width="13" height="11" rx="1"/>
+<text class="cap" x="388" y="0">5S</text>
+<rect class="its" x="555" y="-9" width="13" height="11" rx="1"/>
+<text class="cap" x="573" y="0">espaçador = ITS1+5.8S+ITS2</text>
+</g></svg>
+</div>
+<figcaption><b>As tr&ecirc;s amostras na mesma escala.</b> Cada barra &eacute; um contig; os blocos
+s&atilde;o o que o barrnap chamou de rRNA. Em SF118 o contig tem s&oacute; <b>128 nt de SSU</b> na
+ponta esquerda &mdash; o resto da SSU est&aacute; em outros dois contigs, fora deste desenho.
+&Agrave; esquerda, a cobertura de cada contig e quantas vezes ela excede a do genoma.</figcaption>
+</figure>
+
+<h2><span class="n">03</span> Por que o rDNA se parte, e como confirmar</h2>
+<div class="m">
+<p>O rDNA n&atilde;o &eacute; um gene &uacute;nico: &eacute; um <strong>arranjo em t&acirc;ndem</strong>, dezenas de c&oacute;pias
+quase id&ecirc;nticas da unidade SSU&ndash;ITS&ndash;LSU enfileiradas. Montador de leitura curta n&atilde;o
+resolve repeti&ccedil;&atilde;o mais longa que a leitura: ele colapsa as c&oacute;pias numa s&oacute; e
+frequentemente <strong>quebra nas bordas</strong>.</p>
+<p>A confirma&ccedil;&atilde;o n&atilde;o vem da biologia, vem da <strong>cobertura</strong>. Se o arranjo tem
+N c&oacute;pias colapsadas em uma, as leituras de todas as N se empilham ali &mdash; e a
+cobertura do contig fica N vezes a do genoma. O n&uacute;mero est&aacute; no pr&oacute;prio nome do
+contig que o SPAdes gera (<code>cov_2498.6</code>):</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Amostra</th><th>Contig de rDNA</th><th class="n">cobertura</th>
+<th class="n">genoma</th><th class="n">raz&atilde;o</th></tr></thead>
+<tbody>
+<tr><td>SF104</td><td class="mono">NODE_18</td><td class="n">2.498,6&times;</td>
+    <td class="n">43,4&times;</td><td class="n"><strong>58&times;</strong></td></tr>
+<tr><td>SF118</td><td class="mono">NODE_83</td><td class="n">2.636,7&times;</td>
+    <td class="n">40,2&times;</td><td class="n"><strong>66&times;</strong></td></tr>
+<tr><td>SF109</td><td class="mono">NODE_105</td><td class="n">2.384,7&times;</td>
+    <td class="n">43,5&times;</td><td class="n"><strong>55&times;</strong></td></tr>
+</tbody></table></div>
+
+<div class="m">
+<p>Cinquenta e cinco a sessenta e seis c&oacute;pias &mdash; coerente com o que se conhece de
+levedura. E em SF118 os <strong>tr&ecirc;s</strong> contigs que carregam peda&ccedil;os de SSU est&atilde;o todos
+nessa faixa (2.919&times;, 2.882&times;, 2.637&times;), enquanto um quarto fragmento aparece a
+<strong>1,02&times;</strong>.</p>
+<p>Isso separa sinal de ru&iacute;do sem ambiguidade: tr&ecirc;s peda&ccedil;os do mesmo arranjo
+altamente coberto, mais um fragmento espalhado que n&atilde;o pertence a ele.</p>
+<p class="box"><strong>Como voc&ecirc; confere:</strong> leia a cobertura no nome do contig e divida
+pela cobertura de um contig grande do genoma. Raz&atilde;o perto de 1 &eacute; sequ&ecirc;ncia de
+c&oacute;pia &uacute;nica; dezenas de vezes maior &eacute; repeti&ccedil;&atilde;o colapsada; muito abaixo de 1 &eacute;
+contaminante ou ru&iacute;do.</p>
+</div>
+
+<h2><span class="n">04</span> A afirma&ccedil;&atilde;o que o teste derrubou</h2>
+<div class="m">
+<p>Eu disse que o ITS de SF104 estava curto (330 nt) porque <em>&ldquo;as fronteiras do HMM
+do barrnap invadiram o espa&ccedil;ador&rdquo;</em>. O racioc&iacute;nio foi: o barrnap n&atilde;o reportou 5.8S,
+logo o 5.8S deve estar dentro do espa&ccedil;ador, logo sobra pouco para ITS1 e ITS2, logo
+as fronteiras comeram o espa&ccedil;ador.</p>
+</div>
+
+<div class="box bad">
+<h4>O erro</h4>
+<p>A premissa era falsa. O barrnap <strong>n&atilde;o tem modelo de 5.8S</strong> (se&ccedil;&atilde;o&nbsp;01) &mdash;
+a aus&ecirc;ncia da predi&ccedil;&atilde;o n&atilde;o diz <em>nada</em> sobre onde o 5.8S est&aacute;. Eu interpretei
+uma limita&ccedil;&atilde;o da ferramenta como observa&ccedil;&atilde;o sobre o dado.</p>
+<p>Testei baixando o limiar de signific&acirc;ncia de <code>1e-6</code> para <code>1e-2</code>:
+sa&iacute;da id&ecirc;ntica, nenhum 5.8S. N&atilde;o era quest&atilde;o de rigor &mdash; o modelo n&atilde;o existe.</p>
+</div>
+
+<div class="m">
+<h3>O teste que de fato mede a fronteira</h3>
+<p>Se a fronteira do barrnap for boa, a LSU que ele recorta deve alinhar a uma LSU de
+refer&ecirc;ncia <strong>come&ccedil;ando no in&iacute;cio das duas</strong>. Se ele tiver pego sequ&ecirc;ncia a mais
+na ponta, o alinhamento come&ccedil;a mais adiante na nossa e no in&iacute;cio da refer&ecirc;ncia.</p>
+<p>&Eacute; isso que as colunas <code>qstart</code> (nossa) e <code>sstart</code> (refer&ecirc;ncia) do BLAST
+mostram:</p>
+</div>
+
+<pre><span class="c">LSU recortada pelo barrnap  &times;  LSU de material-tipo do GenBank</span>
+
+SF104  NG_054830.1 <span class="sp">Isabelozyma</span>    <span class="a">q:62</span>&ndash;3149   <span class="a">s:1</span>&ndash;3080   94,5%
+       NG_054819.1 <span class="sp">Hyphopichia</span>    <span class="a">q:62</span>&ndash;3144   <span class="a">s:1</span>&ndash;3060   92,9%
+       NG_055320.1 <span class="sp">Danielozyma</span>    <span class="a">q:62</span>&ndash;3149   <span class="a">s:1</span>&ndash;3093   92,6%
+
+SF118  NG_057162.1 <span class="sp">Taiozyma</span>       <span class="a">q:62</span>&ndash;3359   <span class="a">s:1</span>&ndash;3299   97,2%
+       NG_057165.1 <span class="sp">Taiozyma</span>       <span class="a">q:62</span>&ndash;3359   <span class="a">s:1</span>&ndash;3261   96,1%</pre>
+
+<div class="box acc">
+<h4>O que isso mede</h4>
+<p>A refer&ecirc;ncia come&ccedil;a na posi&ccedil;&atilde;o <strong>1</strong> dela; a nossa come&ccedil;a na <strong>62</strong>.
+Portanto <strong>os 61 primeiros nucleot&iacute;deos do que o barrnap chamou de LSU est&atilde;o
+antes do in&iacute;cio de uma LSU de verdade</strong> &mdash; ou seja, s&atilde;o a ponta final do ITS2.</p>
+<p>E o valor &eacute; <strong>62 em todas as linhas</strong>: duas amostras independentes, cinco
+refer&ecirc;ncias de g&ecirc;neros diferentes. Deslocamento sistem&aacute;tico n&atilde;o &eacute; ru&iacute;do, &eacute;
+propriedade do modelo.</p>
+</div>
+
+<div class="m">
+<h3>Mas o sangramento n&atilde;o explica o ITS curto</h3>
+<p>Aqui est&aacute; a parte em que minha afirma&ccedil;&atilde;o original cai. <strong>61 nt de sangramento
+n&atilde;o explicam um espa&ccedil;ador de 330 nt contra os 682 nt de SF109.</strong> A diferen&ccedil;a
+entre as duas amostras &eacute; de 352 nt, quase seis vezes o sangramento medido.</p>
+<p>E h&aacute; evid&ecirc;ncia direta de que o espa&ccedil;ador de SF104 &eacute; genuinamente compacto: a
+regi&ecirc;o de 630 nt que extra&iacute;mos alinha de <strong>ponta a ponta</strong>
+(<code>q:1&ndash;630</code>) contra um registro de ITS de refer&ecirc;ncia de 636 nt. Se nossa
+regi&atilde;o estivesse truncada, sobraria refer&ecirc;ncia sem par.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Afirma&ccedil;&atilde;o que fiz</th><th>Veredito ap&oacute;s o teste</th></tr></thead>
+<tbody>
+<tr><td>O rDNA de SF118 se fragmentou entre contigs</td>
+    <td><strong>confirmada</strong> &mdash; 4 peda&ccedil;os de SSU em 3 contigs, todos a ~2.600&ndash;2.900&times;</td></tr>
+<tr class="hl"><td>O barrnap invade o espa&ccedil;ador</td>
+    <td><strong>confirmada e medida: 61 nt</strong>, sistem&aacute;tica em 2 amostras e 5 refer&ecirc;ncias</td></tr>
+<tr class="hl"><td>&hellip;e &eacute; <em>por isso</em> que o ITS de SF104 ficou curto</td>
+    <td><strong>REFUTADA.</strong> 61 nt n&atilde;o explicam 352 nt de diferen&ccedil;a. O espa&ccedil;ador de SF104 &eacute; compacto de verdade</td></tr>
+<tr><td>A aus&ecirc;ncia de 5.8S indicava onde ele estava</td>
+    <td><strong>sem sentido</strong> &mdash; o barrnap n&atilde;o tem modelo de 5.8S</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">05</span> A corre&ccedil;&atilde;o no c&oacute;digo</h2>
+<div class="m">
+<p>Dois problemas diferentes, duas corre&ccedil;&otilde;es diferentes. A primeira importa muito mais.</p>
+</div>
+
+<div class="box bad">
+<h4>Problema 1 &mdash; o ITS de SF118 saiu com ZERO nt, em sil&ecirc;ncio</h4>
+<p>O extrator escolhia <strong>a SSU mais longa</strong> e <strong>a LSU mais longa</strong>, cada
+uma independentemente. Com o rDNA fragmentado, a SSU mais longa (1.283 nt, no
+<code>NODE_109</code>) e a LSU (no <code>NODE_83</code>) caem em contigs diferentes &mdash; e
+a extra&ccedil;&atilde;o abortava com a mensagem <em>&ldquo;SSU e LSU em contigs diferentes&rdquo;</em>.</p>
+<p>O ITS existia inteiro: o <code>NODE_83</code> carrega 128 nt de SSU na ponta, o
+espa&ccedil;ador completo, e a LSU. <strong>Estava tudo l&aacute;, e o m&eacute;todo n&atilde;o via.</strong></p>
+<p>O pior &eacute; que a falha <em>parecia leg&iacute;tima</em>: &ldquo;o cluster de rDNA fragmentou na
+montagem&rdquo; &eacute; motivo plaus&iacute;vel, ent&atilde;o passava por limita&ccedil;&atilde;o do dado em vez de defeito
+do c&oacute;digo. E o ITS &eacute; justamente <strong>o marcador que discrimina</strong> neste projeto &mdash;
+no caso do <em class="sp">Ogataea</em>, 92,6% contra 99,67% da LSU.</p>
+</div>
+
+<pre><span class="c"># antes: o mais longo de cada, independentemente</span>
+lsu, ssu = best(feats, "LSU"), best(feats, "SSU")
+
+<span class="c"># depois: o par CO-LOCALIZADO, com espa&ccedil;amento compat&iacute;vel com um ITS</span>
+<b>def melhor_par_rdna(feats, gap_min=100, gap_max=2000):</b>
+    <span class="c"># agrupa por contig, e para cada par SSU&times;LSU no mesmo contig</span>
+    <span class="c"># mede o espa&ccedil;amento; aceita os plaus&iacute;veis e desempata pelo</span>
+    <span class="c"># maior total de rRNA predito</span></pre>
+
+<div class="box acc">
+<h4>Problema 2 &mdash; compatibilidade com as refer&ecirc;ncias do GenBank</h4>
+<p>Registros de ITS do GenBank quase sempre v&ecirc;m como <em>&ldquo;18S parcial + ITS1 + 5.8S +
+ITS2 + 28S parcial&rdquo;</em>, porque os primers ITS1/ITS4 assentam <strong>dentro</strong> do 18S e
+do 28S. Extrair s&oacute; o espa&ccedil;ador compara regi&otilde;es diferentes.</p>
+<p>Nova op&ccedil;&atilde;o <code>--its-margem</code> inclui rRNA flanqueador nas duas pontas. Com 150 nt
+de cada lado, o ITS de SF104 alinha ponta a ponta contra a refer&ecirc;ncia &mdash; era o que
+faltava.</p>
+<p>E o aviso de &ldquo;ITS curto&rdquo; passou a olhar <strong>o espa&ccedil;ador</strong>, n&atilde;o o total com
+margem. Sen&atilde;o a margem mascararia exatamente o problema que o aviso existe para
+detectar.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Amostra</th><th class="n">ITS antes</th><th class="n">ITS depois</th>
+<th class="n">espa&ccedil;ador</th><th>o que mudou</th></tr></thead>
+<tbody>
+<tr class="hl"><td>SF118</td><td class="n">0 nt</td><td class="n"><strong>871 nt</strong></td>
+    <td class="n">593</td><td>par co-localizado</td></tr>
+<tr><td>SF104</td><td class="n">330 nt</td><td class="n">630 nt</td><td class="n">330</td>
+    <td>margem</td></tr>
+<tr><td>SF109 <span style="color:var(--mut)">(controle)</span></td><td class="n">683 nt</td>
+    <td class="n">983 nt</td><td class="n">682</td><td>margem; espa&ccedil;ador <strong>inalterado</strong></td></tr>
+</tbody></table></div>
+
+<div class="m">
+<p class="box"><strong>Por que SF109 entrou no teste.</strong> Ele j&aacute; funcionava. Rodar a vers&atilde;o
+corrigida nele verifica que a mudan&ccedil;a n&atilde;o quebrou o caso bom &mdash; o espa&ccedil;ador
+continuou 682 nt, s&oacute; a margem foi somada. Sem esse controle, &ldquo;SF118 melhorou&rdquo; n&atilde;o
+diria se algo mais piorou.</p>
+</div>
+
+<h2><span class="n">06</span> O que &eacute; a triagem</h2>
+<div class="m">
+<p>Voc&ecirc; perguntou, e a resposta come&ccedil;a por um problema de custo.</p>
+<p>Para decidir se uma amostra &eacute; esp&eacute;cie descrita, comparamos os marcadores dela
+contra <strong>material-tipo</strong> &mdash; as sequ&ecirc;ncias da cepa que define cada nome. A
+compara&ccedil;&atilde;o boa &eacute; alinhamento par a par, um de cada vez, com tratamento de gaps.
+Mas isso custa caro, e o universo &eacute; grande:</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Amostra</th><th>T&aacute;xon de busca</th><th class="n">esp&eacute;cies</th>
+<th class="n">registros-tipo de ITS</th></tr></thead>
+<tbody>
+<tr><td>SF104</td><td>clado CUG-Ser1</td><td class="n">1.601</td><td class="n">713</td></tr>
+<tr><td>SF118</td><td>Phaffomycetales</td><td class="n">344</td><td class="n">142</td></tr>
+</tbody></table></div>
+
+<div class="m">
+<p>Alinhar par a par contra 713 refer&ecirc;ncias, em cinco marcadores, seriam horas. Da&iacute; as
+duas etapas:</p>
+</div>
+
+<ol class="steps">
+<li><h4>Triagem &mdash; BLAST contra o painel amplo</h4>
+<p>Um BLAST contra <em>todas</em> as refer&ecirc;ncias de uma vez, em segundos. N&atilde;o d&aacute; a
+identidade definitiva, mas diz <strong>quais g&ecirc;neros chegam perto</strong>. &Eacute; uma
+peneira, e o custo &eacute; quase zero.</p></li>
+<li><h4>Identidade &mdash; alinhamento par a par no painel estreito</h4>
+<p>Com os g&ecirc;neros candidatos em m&atilde;os, monta-se um painel pequeno e roda-se a
+compara&ccedil;&atilde;o cuidadosa &mdash; semi-global, com gaps, uma refer&ecirc;ncia por vez.</p></li>
+</ol>
+
+<div class="m">
+<p>H&aacute; um segundo motivo, al&eacute;m do custo: <strong>para o SF104 n&atilde;o sab&iacute;amos o g&ecirc;nero.</strong>
+O melhor acerto de D1/D2 era <em class="sp">Candida albicans</em> a 96%, e
+<em class="sp">Candida</em> &eacute; notoriamente polifil&eacute;tico &mdash; o nome n&atilde;o indica parentesco.
+Sem a triagem n&atilde;o haveria como escolher quais g&ecirc;neros p&ocirc;r no painel estreito.</p>
+</div>
+
+<div class="box">
+<h4>O que a triagem j&aacute; devolveu</h4>
+<p><strong>SF104</strong> &mdash; vizinhan&ccedil;a em Debaryomycetaceae:
+<em class="sp">Isabelozyma</em>, <em class="sp">Danielozyma</em>,
+<em class="sp">Teunomyces</em>, <em class="sp">Suhomyces</em>,
+<em class="sp">Hyphopichia</em>, <em class="sp">Meyerozyma</em>. Melhor ITS
+<strong>89,5%</strong>, melhor LSU <strong>94,5%</strong>.</p>
+<p><strong>SF118</strong> &mdash; mais pr&oacute;ximo de <em class="sp">Taiozyma</em> pela LSU
+(<strong>97,2%</strong>) que de <em class="sp">Wickerhamomyces</em>. Melhor ITS
+<strong>81,3%</strong>.</p>
+<p>Nos dois casos, <strong>muito abaixo de limiar de esp&eacute;cie</strong> &mdash; conspecificidade em
+levedura exige ITS acima de ~99%. S&atilde;o resultados preliminares, de peneira, e o painel
+estreito vem a seguir. Mas a dire&ccedil;&atilde;o j&aacute; &eacute; clara.</p>
+</div>
+
+<h2><span class="n">07</span> Como voc&ecirc; checa cada coisa</h2>
+<div class="m">
+<p>Nada aqui exige ferramenta especial. S&atilde;o quatro h&aacute;bitos.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Pergunta</th><th>Onde se olha</th><th>O que denuncia</th></tr></thead>
+<tbody>
+<tr><td>O gene est&aacute; num contig s&oacute;?</td><td class="mono">coluna 1 do GFF</td>
+    <td>nomes de contig diferentes para peda&ccedil;os do mesmo gene</td></tr>
+<tr><td>Isto &eacute; repeti&ccedil;&atilde;o colapsada?</td><td class="mono">cov_ no nome do contig</td>
+    <td>raz&atilde;o de dezenas de vezes contra um contig grande</td></tr>
+<tr><td>A fronteira do preditor est&aacute; certa?</td><td class="mono">qstart e sstart do BLAST</td>
+    <td>deslocamento sistem&aacute;tico contra v&aacute;rias refer&ecirc;ncias</td></tr>
+<tr><td>A ferramenta <em>pode</em> achar isto?</td><td class="mono">lista de modelos do banco</td>
+    <td>o que n&atilde;o tem modelo nunca aparece</td></tr>
+</tbody></table></div>
+
+<div class="box acc">
+<h4>A li&ccedil;&atilde;o que atravessa as quatro</h4>
+<p><strong>Ter uma expectativa num&eacute;rica antes de olhar o resultado.</strong> Eu sabia que
+um ITS de levedura tem 400&ndash;900 nt; por isso 330 nt chamou aten&ccedil;&atilde;o. Sabia que
+espa&ccedil;ador de c&oacute;pia &uacute;nica tem cobertura parecida com a do genoma; por isso 2.498&times;
+chamou aten&ccedil;&atilde;o. Sem a expectativa, os dois n&uacute;meros teriam passado.</p>
+<p>E <strong>verificar o que a ferramenta consegue ver</strong> antes de interpretar o que ela
+n&atilde;o viu. Foi exatamente a&iacute; que eu errei.</p>
+</div>
+
+<footer>
+<p>Dados: <code>results/06_marcadores/*/rrna.gff</code> &middot;
+<code>results/06_marcadores/triagem/</code> &middot;
+corre&ccedil;&otilde;es em <code>scripts/phylogenomics/extract_barcodes.py</code> &middot;
+pipeline GenomasLBCM, branch <code>refactor/organizacao</code></p>
+</footer>
+</div>
