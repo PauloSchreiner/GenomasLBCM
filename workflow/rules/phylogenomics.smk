@@ -146,7 +146,15 @@ rule phylo_busco:
     input:
         genome = str(PHYLO_ROOT / "{clade}" / "genomes" / "{taxon}.fa.gz"),
         lineage_db = lambda w: f"data/dbs/busco/lineages/{phylo_clade_cfg(w.clade, 'busco_lineage')}",
-        layout = f"{PHYLO_OUT}/{{clade}}/layout.ok"
+        # ancient(): o layout e' um PORTAO de validacao, nao um insumo. O BUSCO de
+        # um taxon depende so do genoma dele e da lineage - acrescentar vizinho ao
+        # painel nao muda o resultado dos demais. Sem ancient(), incluir 1 taxon
+        # reexecuta os N ja calculados: ao passar de 22 para 24 em Debaryomycetaceae
+        # o dry-run pedia 24 BUSCOs (~2 h) em vez de 2 (~10 min).
+        # O portao continua valendo - o arquivo tem de existir, logo a validacao
+        # roda - e o que de fato depende do painel inteiro (extract_orthologs)
+        # consome TODOS os BUSCOs e reexecuta corretamente.
+        layout = ancient(f"{PHYLO_OUT}/{{clade}}/layout.ok")
     output:
         outdir = directory(f"{PHYLO_OUT}/{{clade}}/busco/{{taxon}}")
     container:
