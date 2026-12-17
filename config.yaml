@@ -103,7 +103,17 @@ clades:
   # perto o bastante para alinhar, fora de Debaryomycetaceae.
   debaryomycetaceae:
     busco_lineage: saccharomycetes_odb12
-    min_taxa_per_gene: 18     # 18 de 22 (~82%)
+    min_taxa_per_gene: 20     # 20 de 24 (~83%), mesma fracao de antes
+    # 24 taxons desde 17/12/2026. Os dois ultimos entraram porque a arvore de 22
+    # deixou SF104 FORA de todos os generos do painel, com o no interno nao
+    # resolvido (gCF 23,9% e 29,2% - politomia de fato), e porque o 1o acerto de
+    # TEF1 de SF104 e Metahyphopichia silvanorum (94,00%), genero que nao estava
+    # no painel e que se anexaria precisamente nesse no.
+    #   REF_Metahyphopichia_silvanorum  GCA_030574095.1  (TEF1 1o, 94,00%)
+    #   REF_Isabelozyma_gotoi           GCA_003708205.2  (TEF1 2o, 93,01%)
+    # Atencao: Isabelozyma gotoi tem DUAS versoes do mesmo GCA no NCBI
+    # (GCA_003708205.1 e .2). So a .2 entrou - as duas seriam a mesma montagem
+    # na arvore. md5 conferido contra o painel inteiro: zero duplicatas.
 
   # ---- SF118: Phaffomycetales -------------------------------------------
   # Mais proximo de Taiozyma bovis (LSU 97,99%), e 'Taiozyma bovis' e
