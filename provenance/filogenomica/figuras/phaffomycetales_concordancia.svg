@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="100%" style="max-width:940px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><style>.ln{stroke:var(--tree-line,#334155);stroke-width:1.6;fill:none;stroke-linecap:round}.sup{font-size:10px;fill:var(--tree-sup,#64748b)}.supx{font-size:10px;fill:var(--tree-supx,#b45309);font-weight:600}.lab{font-size:13.5px;fill:var(--tree-fg,#0f172a)}.labi{font-style:italic}.amostra{font-weight:700;fill:var(--tree-hl,#b91c1c)}.og{fill:var(--tree-mut,#64748b);font-size:12.5px}.ttl{font-size:15px;font-weight:650;fill:var(--tree-fg,#0f172a)}.cap{font-size:11.5px;fill:var(--tree-mut,#64748b)}.esc{stroke:var(--tree-line,#334155);stroke-width:1.3}.quebra{stroke:var(--tree-supx,#b45309);stroke-width:1.6}</style></defs>
+<text class="ttl" x="14" y="22">SF118 em Phaffomycetales — 2.306 genes</text>
+<path class="ln" d="M14.0 220.0 V56.5 H656.3"/>
+<path class="ln" d="M14.0 220.0 V81.5 H694.0"/>
+<path class="ln" d="M14.0 220.0 V383.5 H178.6"/>
+<text class="sup" x="181.6" y="379.5">100/100/75.1/52.4</text>
+<path class="ln" d="M178.6 383.5 V335.5 H231.9"/>
+<text class="supx" x="234.9" y="331.5">100/100/36.6/42.4</text>
+<path class="ln" d="M231.9 335.5 V277.0 H266.1"/>
+<text class="supx" x="269.1" y="273.0">100/100/29.6/35.2</text>
+<path class="ln" d="M266.1 277.0 V228.8 H284.7"/>
+<text class="supx" x="287.7" y="224.8">100/100/25.9/37.9</text>
+<path class="ln" d="M284.7 228.8 V176.0 H327.6"/>
+<text class="supx" x="330.6" y="172.0">100/100/49.5/41.2</text>
+<path class="ln" d="M327.6 176.0 V119.0 H439.1"/>
+<text class="sup" x="442.1" y="115.0">100/100/88.1/56.4</text>
+<path class="ln" d="M439.1 119.0 V106.5 H602.1"/>
+<path class="ln" d="M439.1 119.0 V131.5 H605.4"/>
+<path class="ln" d="M327.6 176.0 V233.1 H350.6"/>
+<text class="supx" x="353.6" y="229.1">100/100/42.5/40.4</text>
+<path class="ln" d="M350.6 233.1 V209.6 H480.8"/>
+<text class="sup" x="483.8" y="205.6">100/100/97.6/86.8</text>
+<path class="ln" d="M480.8 209.6 V187.8 H488.2"/>
+<text class="supx" x="491.2" y="183.8">100/100/38.9/38.7</text>
+<path class="ln" d="M488.2 187.8 V169.0 H520.8"/>
+<text class="sup" x="523.8" y="165.0">100/100/94.7/87</text>
+<path class="ln" d="M520.8 169.0 V156.5 H529.5"/>
+<path class="ln" d="M520.8 169.0 V181.5 H529.4"/>
+<path class="ln" d="M488.2 187.8 V206.5 H508.2"/>
+<path class="ln" d="M480.8 209.6 V231.5 H511.0"/>
+<path class="ln" d="M350.6 233.1 V256.5 H507.0"/>
+<path class="ln" d="M284.7 228.8 V281.5 H450.1"/>
+<path class="ln" d="M266.1 277.0 V325.2 H337.8"/>
+<text class="sup" x="340.8" y="321.2">100/100/70.7/46.9</text>
+<path class="ln" d="M337.8 325.2 V306.5 H523.3"/>
+<path class="ln" d="M337.8 325.2 V344.0 H423.8"/>
+<text class="sup" x="426.8" y="340.0">100/100/87.6/54.3</text>
+<path class="ln" d="M423.8 344.0 V331.5 H572.6"/>
+<path class="ln" d="M423.8 344.0 V356.5 H581.7"/>
+<path class="ln" d="M231.9 335.5 V394.0 H307.7"/>
+<text class="sup" x="310.7" y="390.0">100/100/86.1/59.5</text>
+<path class="ln" d="M307.7 394.0 V381.5 H402.2"/>
+<path class="ln" d="M307.7 394.0 V406.5 H445.0"/>
+<path class="ln" d="M178.6 383.5 V431.5 H502.8"/>
+<text class="lab labi og" x="664.3" y="61.0">Komagataella phaffii GS115<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="702.0" y="86.0">Saccharomyces cerevisiae S288C<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="610.1" y="111.0">Barnettozyma californica<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="613.4" y="136.0">Phaffomyces opuntiae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="537.5" y="161.0">Taiozyma bovis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="537.4" y="186.0">SF118<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="516.2" y="211.0">Taiozyma rabaulensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="519.0" y="236.0">Taiozyma odintsovae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="515.0" y="261.0">Taiozyma peoriensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="458.1" y="286.0">Wickerhamomyces silvicola<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="531.3" y="311.0">Petasospora fabianii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="580.6" y="336.0">Williopsis jadinii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="589.7" y="361.0">Williopsis maclurae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="410.2" y="386.0">Hansenula anomala<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="453.0" y="411.0">Hansenula ciferrii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="510.8" y="436.0">Starmera amethionina<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 466 h59.8 M14 462 v8 M73.8 462 v8"/>
+<text class="cap" x="81.8" y="470">0.1 substituicoes por sitio</text>
+<text class="cap" x="14" y="488">rotulos: SH-aLRT / UFBoot / gCF / sCF  —  em destaque, nos com gCF abaixo de 50%</text>
+</svg>

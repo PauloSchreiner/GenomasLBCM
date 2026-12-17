@@ -1,0 +1,35 @@
+======================================================
+ FILOGENOMICA - CLADO: PHAFFOMYCETALES
+======================================================
+
+Lineage BUSCO        : saccharomycetes_odb12
+Modelo IQ-TREE       : LG+F+G4
+Outgroup(s)          : OUTGROUP_Komagataella_phaffii_GS115, OUTGROUP_Saccharomyces_cerevisiae_S288C
+
+Taxons incluidos     : 16
+  + OUTGROUP_Komagataella_phaffii_GS115
+  + OUTGROUP_Saccharomyces_cerevisiae_S288C
+  + REF_Barnettozyma_californica
+  + REF_Hansenula_anomala
+  + REF_Hansenula_ciferrii
+  + REF_Petasospora_fabianii
+  + REF_Phaffomyces_opuntiae
+  + REF_Starmera_amethionina
+  + REF_Taiozyma_bovis
+  + REF_Taiozyma_odintsovae
+  + REF_Taiozyma_peoriensis
+  + REF_Taiozyma_rabaulensis
+  + REF_Wickerhamomyces_silvicola
+  + REF_Williopsis_jadinii
+  + REF_Williopsis_maclurae
+  + SAMPLE_SF118
+
+Genes na supermatriz : 2306
+
+Arvores:
+  concatenada (nao particionada, modelo unico) : results/phylogenomics/phaffomycetales/trees/concat.treefile
+  coalescencia (ASTRAL)      : results/phylogenomics/phaffomycetales/trees/astral.treefile
+
+NOTA: divergencia entre as duas topologias e' informacao
+biologica (ILS, introgressao), nao necessariamente erro.
+======================================================

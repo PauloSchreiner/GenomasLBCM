@@ -1,0 +1,38 @@
+# Concordance factor statistics
+# This file can be read in MS Excel or in R with command:
+#   tab=read.table('results/phylogenomics/phaffomycetales/trees/concord.cf.stat',header=TRUE)
+# Columns are tab-separated with following meaning:
+#   ID: Branch ID
+#   gCF: Gene concordance factor (=gCF_N/gN %)
+#   gCF_N: Number of trees concordant with the branch
+#   gDF1: Gene discordance factor for NNI-1 branch (=gDF1_N/gN %)
+#   gDF1_N: Number of trees concordant with NNI-1 branch
+#   gDF2: Gene discordance factor for NNI-2 branch (=gDF2_N/gN %)
+#   gDF2_N: Number of trees concordant with NNI-2 branch
+#   gDFP: Gene discordance factor due to polyphyly (=gDFP_N/gN %)
+#   gDFP_N: Number of trees decisive but discordant due to polyphyly
+#   gN: Number of trees decisive for the branch
+#   sCF: Site concordance factor averaged over 100 quartets (=sCF_N/sN %)
+#   sCF_N: sCF in absolute number of sites
+#   sDF1: Site discordance factor for alternative quartet 1 (=sDF1_N/sN %)
+#   sDF1_N: sDF1 in absolute number of sites
+#   sDF2: Site discordance factor for alternative quartet 2 (=sDF2_N/sN %)
+#   sDF2_N: sDF2 in absolute number of sites
+#   sN: Number of informative sites averaged over 100 quartets
+#   Label: Existing branch label
+#   Length: Branch length
+# *NOTE*: (gCF+gDF1+gDF2+gDFP) = 100% and (gCF_N+gDF1_N+gDF2_N+gDFP_N) = gN
+ID	gCF	gCF_N	gDF1	gDF1_N	gDF2	gDF2_N	gDFP	gDFP_N	gN	sCF	sCF_N	sDF1	sDF1_N	sDF2	sDF2_N	sN	Label	Length
+17	75.09	1601	7.83	167	6.8	145	10.27	219	2132	52.39	30458.96	24.2	14065.32	23.41	13607.25	58131.53	100/100	0.275411
+18	36.63	825	8.21	185	17.58	396	37.57	846	2252	42.42	21816.38	26.22	13505.45	31.36	16163.76	51485.59	100/100	0.0893036
+19	29.63	682	11.51	265	4.3	99	54.56	1256	2302	35.21	18250.17	34.44	17731.28	30.35	15700.36	51681.81	100/100	0.0571249
+20	25.87	568	9.52	209	9.11	200	55.51	1219	2196	37.93	18105.9	31.23	15005.68	30.84	14774.69	47886.27	100/100	0.0311921
+21	49.5	1085	1.6	35	6.39	140	42.52	932	2192	41.17	20824.59	25.82	13019.69	33.01	16561.94	50406.22	100/100	0.0717717
+22	88.09	1982	0.89	20	0.84	19	10.18	229	2250	56.4	33119.29	21.79	12628.27	21.81	12658.31	58405.87	100/100	0.186638
+23	42.53	970	16.83	384	14.47	330	26.17	597	2281	40.41	19919.26	29.92	14754.09	29.67	14653.45	49326.8	100/100	0.0385884
+24	97.58	2216	0.13	3	0.18	4	2.11	48	2271	86.77	51751.27	6.3	3698.39	6.94	4070.15	59519.81	100/100	0.217909
+25	38.89	882	21.16	480	38.01	862	1.94	44	2268	38.73	6529.56	21.33	3601.01	39.93	6718.08	16848.65	100/100	0.0123693
+26	94.66	2145	0.93	21	0.62	14	3.8	86	2266	87.01	17367.64	6.31	1165.52	6.68	1233.16	19766.32	100/100	0.0544746
+27	70.7	1617	1.53	35	1.09	25	26.67	610	2287	46.93	25432.83	27.35	14668.24	25.72	13846.67	53947.74	100/100	0.120137
+28	87.6	1949	2.83	63	3.64	81	5.93	132	2225	54.29	30438.9	22	12274.7	23.72	13233.51	55947.11	100/100	0.143821
+29	86.08	1936	0.8	18	0.89	20	12.23	275	2249	59.49	29827.56	21.87	10917.58	18.64	9333.29	50078.43	100/100	0.126804

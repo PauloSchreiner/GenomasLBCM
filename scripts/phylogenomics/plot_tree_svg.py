@@ -83,8 +83,13 @@ def main():
     ap.add_argument("--sem-comprimento", action="store_true",
                     help="cladograma: ignora comprimento de ramo")
     ap.add_argument("--destaque-abaixo", type=float,
-                    help="destaca nos cujo PRIMEIRO valor de suporte fique abaixo "
-                         "disto. Para gCF/sCF, onde nenhum valor e' 100")
+                    help="destaca nos cujo valor de suporte escolhido por "
+                         "--campo-destaque fique abaixo disto")
+    ap.add_argument("--campo-destaque", type=int, default=1,
+                    help="qual campo do rotulo de suporte testar, 1-indexado. "
+                         "Rotulo do IQ-TREE com --gcf/--scf e' "
+                         "SH-aLRT/UFBoot/gCF/sCF, logo gCF = 3. O default 1 "
+                         "pega SH-aLRT, que satura em 100 e nunca destaca nada.")
     ap.add_argument("--max-bl", type=float,
                     help="satura comprimentos acima disto, com marca de quebra. "
                          "Usar quando um outgroup muito longo comprime o resto")
@@ -169,10 +174,12 @@ def main():
                 # modo gCF/sCF: destaca o que esta ABAIXO do limiar. Num painel
                 # de concordancia nenhum valor e' 100, logo o critério de
                 # "nao e' maximo" inverteria o destaque e marcaria tudo.
+                campos = str(n.suporte).split("/")
+                i = args.campo_destaque - 1
                 try:
-                    prim = float(str(n.suporte).split("/")[0])
-                    cls = "supx" if prim < args.destaque_abaixo else "sup"
-                except ValueError:
+                    cls = ("supx" if float(campos[i]) < args.destaque_abaixo
+                           else "sup")
+                except (ValueError, IndexError):
                     cls = "sup"
             A(f'<text class="{cls}" x="{X(n)+3:.1f}" y="{Y(n)-4:.1f}">{n.suporte}</text>')
         for f in n.filhos:

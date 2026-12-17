@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 650" width="100%" style="max-width:940px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><style>.ln{stroke:var(--tree-line,#334155);stroke-width:1.6;fill:none;stroke-linecap:round}.sup{font-size:10px;fill:var(--tree-sup,#64748b)}.supx{font-size:10px;fill:var(--tree-supx,#b45309);font-weight:600}.lab{font-size:13.5px;fill:var(--tree-fg,#0f172a)}.labi{font-style:italic}.amostra{font-weight:700;fill:var(--tree-hl,#b91c1c)}.og{fill:var(--tree-mut,#64748b);font-size:12.5px}.ttl{font-size:15px;font-weight:650;fill:var(--tree-fg,#0f172a)}.cap{font-size:11.5px;fill:var(--tree-mut,#64748b)}.esc{stroke:var(--tree-line,#334155);stroke-width:1.3}.quebra{stroke:var(--tree-supx,#b45309);stroke-width:1.6}</style></defs>
+<text class="ttl" x="14" y="22">SF104 em Debaryomycetaceae — 2.304 genes</text>
+<path class="ln" d="M14.0 245.3 V56.5 H163.2"/>
+<path class="ln" d="M14.0 245.3 V81.5 H218.5"/>
+<path class="ln" d="M14.0 245.3 V434.0 H155.4"/>
+<text class="sup" x="158.4" y="430.0">100/100/95.1/63.2</text>
+<path class="ln" d="M155.4 434.0 V347.5 H178.7"/>
+<text class="supx" x="181.7" y="343.5">100/100/34.6/35.5</text>
+<path class="ln" d="M178.7 347.5 V301.0 H188.6"/>
+<text class="supx" x="191.6" y="297.0">100/100/10.4/35</text>
+<path class="ln" d="M188.6 301.0 V245.6 H203.4"/>
+<text class="supx" x="206.4" y="241.6">100/100/19.1/34.6</text>
+<path class="ln" d="M203.4 245.6 V178.4 H239.0"/>
+<text class="supx" x="242.0" y="174.4">100/100/45.2/40.8</text>
+<path class="ln" d="M239.0 178.4 V137.8 H258.7"/>
+<text class="supx" x="261.7" y="133.8">100/100/33.7/36.8</text>
+<path class="ln" d="M258.7 137.8 V119.0 H325.7"/>
+<text class="sup" x="328.7" y="115.0">100/100/81/51.8</text>
+<path class="ln" d="M325.7 119.0 V106.5 H489.0"/>
+<path class="ln" d="M325.7 119.0 V131.5 H466.9"/>
+<path class="ln" d="M258.7 137.8 V156.5 H392.3"/>
+<path class="ln" d="M239.0 178.4 V219.0 H255.4"/>
+<text class="supx" x="258.4" y="215.0">100/100/24.9/37.4</text>
+<path class="ln" d="M255.4 219.0 V194.0 H276.6"/>
+<text class="supx" x="279.6" y="190.0">100/100/24.9/33.7</text>
+<path class="ln" d="M276.6 194.0 V181.5 H521.2"/>
+<path class="ln" d="M276.6 194.0 V206.5 H407.7"/>
+<path class="ln" d="M255.4 219.0 V244.0 H274.3"/>
+<text class="supx" x="277.3" y="240.0">100/100/28.7/36.3</text>
+<path class="ln" d="M274.3 244.0 V231.5 H422.1"/>
+<path class="ln" d="M274.3 244.0 V256.5 H450.4"/>
+<path class="ln" d="M203.4 245.6 V312.8 H224.7"/>
+<text class="supx" x="227.7" y="308.8">100/100/35.5/38.7</text>
+<path class="ln" d="M224.7 312.8 V294.0 H379.2"/>
+<text class="sup" x="382.2" y="290.0">100/100/99.4/84.5</text>
+<path class="ln" d="M379.2 294.0 V281.5 H417.7"/>
+<path class="ln" d="M379.2 294.0 V306.5 H443.3"/>
+<path class="ln" d="M224.7 312.8 V331.5 H314.1"/>
+<path class="ln" d="M188.6 301.0 V356.5 H324.1"/>
+<path class="ln" d="M178.7 347.5 V394.0 H207.0"/>
+<text class="supx" x="210.0" y="390.0">100/100/19.8/35</text>
+<path class="ln" d="M207.0 394.0 V381.5 H446.6"/>
+<path class="ln" d="M207.0 394.0 V406.5 H488.9"/>
+<path class="ln" d="M155.4 434.0 V520.6 H195.5"/>
+<text class="sup" x="198.5" y="516.6">100/100/67.8/48.5</text>
+<path class="ln" d="M195.5 520.6 V478.4 H210.1"/>
+<text class="supx" x="213.1" y="474.4">100/100/29.2/37</text>
+<path class="ln" d="M210.1 478.4 V450.2 H224.6"/>
+<text class="supx" x="227.6" y="446.2">100/100/23.9/31.4</text>
+<path class="ln" d="M224.6 450.2 V431.5 H386.4"/>
+<path class="ln" d="M224.6 450.2 V469.0 H338.5"/>
+<text class="sup" x="341.5" y="465.0">100/100/99.4/95.2</text>
+<path class="ln" d="M338.5 469.0 V456.5 H350.4"/>
+<path class="ln" d="M338.5 469.0 V481.5 H350.2"/>
+<path class="ln" d="M210.1 478.4 V506.5 H310.0"/>
+<path class="ln" d="M195.5 520.6 V562.8 H218.0"/>
+<text class="sup" x="221.0" y="558.8">100/100/53.9/41</text>
+<path class="ln" d="M218.0 562.8 V544.0 H243.0"/>
+<text class="sup" x="246.0" y="540.0">100/100/68/46.3</text>
+<path class="ln" d="M243.0 544.0 V531.5 H332.3"/>
+<path class="ln" d="M243.0 544.0 V556.5 H333.0"/>
+<path class="ln" d="M218.0 562.8 V581.5 H350.7"/>
+<text class="lab labi og" x="171.2" y="61.0">Clavispora lusitaniae<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="226.5" y="86.0">Metschnikowia bicuspidata var bicuspidata NRRL YB 4993<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="497.0" y="111.0">Candida albicans SC5314<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="474.9" y="136.0">Spathaspora passalidarum NRRL Y 27907<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="400.3" y="161.0">Scheffersomyces stipitis CBS 6054<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="529.2" y="186.0">Kodamaea ohmeri<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="415.7" y="211.0">Suhomyces tanzawaensis NRRL Y 17324<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="430.1" y="236.0">Teunomyces tritomae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="458.4" y="261.0">Wickerhamia fluorescens<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="425.7" y="286.0">Priceomyces castillae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="451.3" y="311.0">Priceomyces haplophilus<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="322.1" y="336.0">Schwanniomyces occidentalis var occidentalis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="332.1" y="361.0">Debaryomyces hansenii CBS767<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="454.6" y="386.0">Meyerozyma guilliermondii ATCC 6260<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="496.9" y="411.0">Yamadazyma tenuis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="394.4" y="436.0">Danielozyma ontarioensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="358.4" y="461.0">Isabelozyma heimii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="358.2" y="486.0">Isabelozyma rhagii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="318.0" y="511.0">SF104<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="340.3" y="536.0">Hyphopichia burtonii NRRL Y 1933<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="341.0" y="561.0">Hyphopichia pseudoburtonii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="358.7" y="586.0">Hyphopichia homilentoma<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 616 h393.4 M14 612 v8 M407.4 612 v8"/>
+<text class="cap" x="415.4" y="620">1 substituicoes por sitio</text>
+<text class="cap" x="14" y="638">rotulos: SH-aLRT / UFBoot / gCF / sCF  —  em destaque, nos com gCF abaixo de 50%</text>
+</svg>

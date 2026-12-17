@@ -86,10 +86,28 @@ Sao **sinonimos, nao duplicatas** — nenhuma montagem entrou duas vezes na arvo
 (verificado por md5 antes de rodar, zero duplicatas nos dois paineis). Mas a
 figura exibe o nome antigo, e sem esta nota isso parece erro.
 
+## 3b. Concordancia de genes: 94,7%
+
+Medida depois, com `iqtree3 --gcf/--scf` sobre as 2.306 arvores de gene:
+
+| No' | SH-aLRT/UFBoot | **gCF** | sCF |
+|---|---|---|---|
+| **(SF118, *T. bovis*)** | 100/100 | **94,7%** | 87,0 |
+| (+ *T. rabaulensis*) | 100/100 | 38,9% | 38,7 |
+| (+ *T. odintsovae*) | 100/100 | 97,6% | 86,8 |
+
+**94,7% das 2.306 arvores de gene recuperam (SF118, *T. bovis*) como clado.** E' o
+suporte mais forte possivel para a relacao — nao e' so bootstrap saturado.
+
+A ordem de *rabaulensis* vs *odintsovae* fica irresolvida (gCF 38,9%), mas isso
+nao afeta a posicao de SF118.
+
 ## 4. O que ainda falta para SF118
 
-- **SSU e TEF1 contra material-tipo** — a triagem do passo 3 so baixou ITS e LSU,
-  entao faltam dois dos cinco marcadores que o R0003 tem. Em curso.
+- ~~SSU e TEF1 contra material-tipo~~ — **feito** em 16/12. Ver
+  `provenance/identificacao_SF104_SF118/MARCADORES_SSU_TEF1.md`. O TEF1 da'
+  99,04% contra *T. bovis*, que cai na fronteira do criterio de conspecificidade
+  e por isso vai com ressalva explicita.
 - Confirmar se *Taiozyma* vs *Wickerhamomyces* e' o nome a usar no texto: a
   delimitacao dos dois esta em disputa na literatura, e isso e' decisao de
   orientador, nao de arvore.
