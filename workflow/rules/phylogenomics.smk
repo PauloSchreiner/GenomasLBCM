@@ -146,15 +146,16 @@ rule phylo_busco:
     input:
         genome = str(PHYLO_ROOT / "{clade}" / "genomes" / "{taxon}.fa.gz"),
         lineage_db = lambda w: f"data/dbs/busco/lineages/{phylo_clade_cfg(w.clade, 'busco_lineage')}",
-        # ancient(): o layout e' um PORTAO de validacao, nao um insumo. O BUSCO de
-        # um taxon depende so do genoma dele e da lineage - acrescentar vizinho ao
-        # painel nao muda o resultado dos demais. Sem ancient(), incluir 1 taxon
-        # reexecuta os N ja calculados: ao passar de 22 para 24 em Debaryomycetaceae
-        # o dry-run pedia 24 BUSCOs (~2 h) em vez de 2 (~10 min).
-        # O portao continua valendo - o arquivo tem de existir, logo a validacao
-        # roda - e o que de fato depende do painel inteiro (extract_orthologs)
-        # consome TODOS os BUSCOs e reexecuta corretamente.
-        layout = ancient(f"{PHYLO_OUT}/{{clade}}/layout.ok")
+        # NAO usar ancient() aqui. A tentacao e' obvia: o layout e' um portao de
+        # validacao, e como esta' a montante de tudo, regera-lo ao incluir um
+        # taxon reexecuta os N BUSCOs ja calculados (24 em vez de 2, ~2 h em vez
+        # de ~10 min, ao passar de 22 para 24 taxons em Debaryomycetaceae).
+        # MEDIDO no snakemake 9.24.0: com ancient() o BUSCO que FALTA deixa de ser
+        # construido. Pedindo o diretorio ausente como alvo explicito, o dry-run
+        # planeja so o phylo_validate_layout e da' a corrida por completa - ou
+        # seja, troca-se 2 h de recalculo por um painel silenciosamente incompleto.
+        # Recalcular BUSCO e' deterministico e barato perto disso.
+        layout = f"{PHYLO_OUT}/{{clade}}/layout.ok"
     output:
         outdir = directory(f"{PHYLO_OUT}/{{clade}}/busco/{{taxon}}")
     container:
