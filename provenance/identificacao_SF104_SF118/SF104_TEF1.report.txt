@@ -1,0 +1,22 @@
+EXTRACAO POR HOMOLOGIA - TEF1 de SF104
+============================================================
+
+painel : data/marcadores_tipo/painel_cugser1/TEF1.painel.fa
+genoma : results/02_assembly/SF104/final_assembly.fasta
+HSPs   : 254
+
+alvo escolhido : NODE_6_length_938180_cov_45.305368 fita minus
+intervalo      : 579932-581231 (1300 nt, margem 50)
+HSPs no grupo  : 123 (bitscore somado 130342)
+melhor hit     : Metahyphopichia_silvanorum__KU728668.1__T 94.00% em 1100 nt (E=0.0e+00)
+
+cinco melhores hits do painel:
+  referencia                                        %id     nt         E
+  Metahyphopichia_silvanorum__KU728668.1__T       94.09   1100   0.0e+00
+  Isabelozyma_gotoi__KU746857.1__T                92.56   1102   0.0e+00
+  Isabelozyma_heimii__KU728667.1__T               92.12   1091   0.0e+00
+  Metahyphopichia_laotica__KM986115.1__T          90.62   1119   0.0e+00
+  Hyphopichia_homilentoma__KU841443.1__T          90.04   1104   0.0e+00
+
+-> results/06_marcadores/SF104/SF104_TEF1.fa (1300 nt)
+============================================================

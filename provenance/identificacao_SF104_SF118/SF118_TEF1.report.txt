@@ -1,0 +1,22 @@
+EXTRACAO POR HOMOLOGIA - TEF1 de SF118
+============================================================
+
+painel : data/marcadores_tipo/painel_phaffo/TEF1.painel.fa
+genoma : results/02_assembly/SF118/final_assembly.fasta
+HSPs   : 150
+
+alvo escolhido : NODE_6_length_463614_cov_45.291131 fita plus
+intervalo      : 315665-316985 (1321 nt, margem 50)
+HSPs no grupo  : 75 (bitscore somado 83853)
+melhor hit     : Hansenula_anomala__AF402092.1__T 89.97% em 1127 nt (E=0.0e+00)
+
+cinco melhores hits do painel:
+  referencia                                        %id     nt         E
+  Hansenula_anomala__AF402092.1__T                89.97   1127   0.0e+00
+  Taiozyma_bovis__EF552522.1__T                   99.04    830   0.0e+00
+  Taiozyma_onychis__EF552503.1__T                 97.00    867   0.0e+00
+  Taiozyma_rabaulensis__EF552527.1__T             95.50    867   0.0e+00
+  Taiozyma_odintsovae__EF552528.1__T              95.62    867   0.0e+00
+
+-> results/06_marcadores/SF118/SF118_TEF1.fa (1321 nt)
+============================================================
