@@ -1,0 +1,22 @@
+id	clado	n_folhas	comprimento	gCF	gDFP	sCF	gCF_N	gDF1_N	gDF2_N	qui2_politomia	p_politomia	politomia_rejeitada	qui2_simetria	p_simetria	ils_puro_rejeitado
+27	Candida albicans + 10 outros	11	0.0259668	10.85	78.25	34.44	248	106	143	65.5	5.955107364410487e-15	sim	5.5	0.019038323461057324	sim
+28	Candida albicans + 9 outros	10	0.0378048	18.87	66.07	34.77	431	23	321	345.0	1.2194477637287724e-75	sim	258.15	4.3403418166857556e-58	sim
+37	Meyerozyma guilliermondii + Yamadazyma tenuis	2	0.072668	19.16	63.64	34.56	431	235	152	150.5	2.0394740008414535e-33	sim	17.8	2.4524998049800375e-05	sim
+40	Danielozyma ontarioensis + Metahyphopichia silvanorum	2	0.0426903	20.47	59.11	32.19	463	202	260	121.8	3.504759266210397e-27	sim	7.28	0.006967278589760059	sim
+41	Isabelozyma gotoi + 3 outros	4	0.030846	20.59	64.98	37.99	471	187	143	237.4	2.7810104942544518e-52	sim	5.87	0.015430242223386464	sim
+39	Danielozyma ontarioensis + 5 outros	6	0.033542	25.02	65.27	35.16	575	39	184	577.9	3.164634308945956e-126	sim	94.28	2.735565978314442e-22	sim
+33	Kodamaea ohmeri + Suhomyces tanzawaensis	2	0.0549763	25.32	55.93	33.77	574	168	257	273.5	4.036370188368669e-60	sim	18.64	1.580681157738568e-05	sim
+32	Kodamaea ohmeri + 3 outros	4	0.0424996	25.4	68.94	37.49	584	59	71	754.8	1.2415892668695377e-164	sim	1.11	0.2925841402738329	nao
+34	Teunomyces tritomae + Wickerhamia fluorescens	2	0.0488835	29.49	56.03	36.15	668	165	163	510.1	1.7294245028122944e-111	sim	0.01	0.9120671518304257	nao
+30	Candida albicans + Scheffersomyces stipitis + Spathaspora passalidarum	3	0.0508234	33.13	52.5	36.36	756	108	220	664.0	6.616712409647791e-145	sim	38.24	6.243185880311828e-10	sim
+26	Candida albicans + 12 outros	13	0.0596772	35.58	57.2	35.67	818	143	23	1120.0	6.334472818251247e-244	sim	86.75	1.2333149759101818e-20	sim
+35	Priceomyces castillae + Priceomyces haplophilus + Schwanniomyces occidentalis var occidentalis	3	0.0551385	36.28	55.69	39.23	826	82	101	1069.9	4.73908937654512e-233	sim	1.97	0.16016393690179068	nao
+29	Candida albicans + 6 outros	7	0.0909019	45.24	53.68	40.81	1040	13	12	1982.6	0.0	sim	0.04	0.841480581121794	nao
+44	Hyphopichia burtonii + Hyphopichia homilentoma + Hyphopichia pseudoburtonii	3	0.0590863	53.46	38.33	41.07	1219	110	77	1803.1	0.0	sim	5.82	0.015813183160752777	sim
+38	Danielozyma ontarioensis + 8 outros	9	0.100364	65.68	32.54	48.14	1510	19	22	2860.9	0.0	sim	0.22	0.639411852803375	nao
+45	Hyphopichia burtonii + Hyphopichia pseudoburtonii	2	0.0654207	69.83	13.73	46.24	1567	166	203	1975.6	0.0	sim	3.71	0.05408651283715292	nao
+31	Candida albicans + Spathaspora passalidarum	2	0.172483	81.22	13.42	50.84	1803	39	80	3164.5	0.0	sim	14.13	0.0001709597406970218	sim
+25	Candida albicans + 21 outros	22	0.364958	94.7	4.59	63.2	2144	6	10	4224.5	0.0	sim	1.0	0.31731050786291404	nao
+43	Isabelozyma heimii + Isabelozyma rhagii	2	0.0921516	96.51	0.67	83.8	2021	30	29	3813.5	0.0	sim	0.02	0.8964169676673134	nao
+42	Isabelozyma gotoi + Isabelozyma heimii + Isabelozyma rhagii	3	0.229978	97.39	2.05	79.57	2089	8	4	4130.3	0.0	sim	1.33	0.24821307898992362	nao
+36	Priceomyces castillae + Priceomyces haplophilus	2	0.398228	99.36	0.55	84.81	2170	1	1	4332.0	0.0	sim	0.0	1.0	nao
