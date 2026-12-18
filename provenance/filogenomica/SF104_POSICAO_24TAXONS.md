@@ -83,9 +83,46 @@ seja, tambem nao esta' resolvido. O que se afirma com seguranca e' a negativa:
 ### 3c. SF104 nao esta' dentro de nenhum genero descrito do painel
 
 Testada contra **quatro** generos do seu entorno imediato — *Isabelozyma* (3 sp.),
-*Hyphopichia* (3 sp.), *Danielozyma*, *Metahyphopichia* — SF104 fica fora de
-todos, com ramo de **0,2484** substituicoes por sitio. Para comparar: o tronco
-inteiro do genero *Isabelozyma* mede 0,2300.
+*Hyphopichia* (3 sp.), *Danielozyma*, *Metahyphopichia* — SF104 fica fora de todos.
+
+> ### CORRECAO (18/12/2026): o "ramo longo" nao existe
+>
+> Versoes anteriores deste documento diziam que o ramo de SF104 (0,2484) era
+> "cerca de 8,5x o de *Isabelozyma heimii* (0,0302)", e usavam isso como
+> argumento para genero novo. **A comparacao estava errada.** O 0,2484 parte de
+> um no' PROFUNDO; o 0,0302 e' o raminho terminal de *heimii*, que parte da
+> coroa de *Isabelozyma*. Sao trechos de profundidades diferentes — comparar os
+> dois nao mede nada.
+>
+> A medida valida para comparar taxa de evolucao e' **raiz ate a ponta**:
+>
+> | Taxon | raiz -> ponta |
+> |---|---|
+> | **SAMPLE_SF104** | **0,7781** |
+> | REF_Hyphopichia_burtonii | 0,8204 |
+> | REF_Isabelozyma_gotoi | 0,8454 |
+> | REF_Isabelozyma_heimii | 0,8820 |
+> | REF_Metahyphopichia_silvanorum | 0,8871 |
+> | REF_Danielozyma_ontarioensis | 0,9525 |
+>
+> Painel inteiro sem outgroups: minimo 0,7740, mediana 0,9741, maximo 1,3082.
+>
+> **SF104 e' a linhagem que MENOS mudou de toda a vizinhanca**, e praticamente o
+> minimo do painel. O oposto de ramo longo.
+>
+> Tres consequencias:
+>
+> 1. O argumento "ramo longo sustenta genero novo" **cai**. O que sustenta a
+>    hipotese e' SF104 subtender uma divisao profunda e ficar fora de todos os
+>    generos — nao divergencia acumulada.
+> 2. A preocupacao com **atracao de ramo longo** como causa do no' irresolvido
+>    **tambem cai**: SF104 e' o ramo mais curto ali, nao o mais longo.
+> 3. O ramo de 0,2484 e' "longo" apenas no sentido de subtender uma divisao sem
+>    parente proximo amostrado — exatamente o esperado de uma linhagem que
+>    divergiu cedo e nao tem congenere descrito.
+
+O que torna o ramo visualmente longo na figura e' a **ausencia de parente
+proximo**, nao a velocidade de evolucao.
 
 ### 3d. Nenhum genoma do painel e' lixo
 
@@ -95,8 +132,10 @@ inteiro do genero *Isabelozyma* mede 0,2300.
 | REF_Metahyphopichia_silvanorum | `C:98,7% [S:98,7%, D:0,1%], F:0,2%, M:1,1%` |
 | REF_Isabelozyma_gotoi | `C:93,6% [S:93,5%, D:0,1%], F:0,0%, M:6,4%` |
 
-Duplicacao de 0,1% nos tres — sem contaminacao, sem alodiploidia. O ramo longo
-de SF104 **nao** e' artefato.
+Duplicacao de 0,1% nos tres — sem contaminacao, sem alodiploidia. (Esta
+verificacao foi feita para descartar que o "ramo longo" fosse lixo de montagem.
+Com a correcao da secao 3c, o ramo nem e' longo; a checagem segue valida como
+controle de qualidade do painel, mas ja' nao responde a essa pergunta.)
 
 *I. gotoi* tem completude mais baixa (93,6%, com 6,4% ausentes). Nao invalida
 nada — ele cai dentro do clado de *Isabelozyma* a 97,4% de gCF — mas fica
@@ -114,7 +153,8 @@ por tres especies.
 **colapsar esse no'** ou trazer o gCF ao lado do bootstrap.
 
 **Implicacao pratica:** a hipotese de genero novo segue de pe', sustentada pela
-negativa (fora de todos) e pelo ramo longo — nao por uma posicao definida. Uma
+negativa (fora de todos os generos testados) e por SF104 subtender uma divisao
+profunda — **nao** pelo ramo longo, que nao existe (secao 3c). Uma
 descricao de genero novo pode ser feita assim, mas o texto tem de dizer que a
 relacao com os generos vizinhos ficou irresolvida, em vez de exibir a topologia
 bifurcante que o programa desenhou.
