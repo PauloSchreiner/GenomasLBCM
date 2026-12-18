@@ -123,3 +123,11 @@ Comando da concordancia (nao esta no `.smk`, roda a parte):
 iqtree3 -t trees/concat.treefile --gcf trees/genetrees.treefile \
         -s trees/concat.super.fa --scf 100 --prefix trees/concord -T 8 --redo
 ```
+
+---
+
+> **SUPERADO em 17/12/2026.** O resultado corrente e o de 24 taxons, em
+> `SF104_POSICAO_24TAXONS.md`. A previsao feita aqui - de que o taxon faltante
+> (*Metahyphopichia*) explicava o no irresolvido - foi **refutada**: com 24
+> taxons o gCF caiu de 29,2% para 20,6%. Este arquivo fica como registro do
+> raciocinio e do teste.

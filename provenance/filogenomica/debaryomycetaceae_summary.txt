@@ -6,7 +6,7 @@ Lineage BUSCO        : saccharomycetes_odb12
 Modelo IQ-TREE       : LG+F+G4
 Outgroup(s)          : OUTGROUP_Clavispora_lusitaniae, OUTGROUP_Metschnikowia_bicuspidata_var_bicuspidata_NRRL_YB_4993
 
-Taxons incluidos     : 22
+Taxons incluidos     : 24
   + OUTGROUP_Clavispora_lusitaniae
   + OUTGROUP_Metschnikowia_bicuspidata_var_bicuspidata_NRRL_YB_4993
   + REF_Candida_albicans_SC5314
@@ -15,9 +15,11 @@ Taxons incluidos     : 22
   + REF_Hyphopichia_burtonii_NRRL_Y_1933
   + REF_Hyphopichia_homilentoma
   + REF_Hyphopichia_pseudoburtonii
+  + REF_Isabelozyma_gotoi
   + REF_Isabelozyma_heimii
   + REF_Isabelozyma_rhagii
   + REF_Kodamaea_ohmeri
+  + REF_Metahyphopichia_silvanorum
   + REF_Meyerozyma_guilliermondii_ATCC_6260
   + REF_Priceomyces_castillae
   + REF_Priceomyces_haplophilus
@@ -30,7 +32,7 @@ Taxons incluidos     : 22
   + REF_Yamadazyma_tenuis
   + SAMPLE_SF104
 
-Genes na supermatriz : 2304
+Genes na supermatriz : 2300
 
 Arvores:
   concatenada (nao particionada, modelo unico) : results/phylogenomics/debaryomycetaceae/trees/concat.treefile
