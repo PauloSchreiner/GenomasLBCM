@@ -1,6 +1,6 @@
 # Estado do projeto — retomar daqui
 
-**Atualizado:** 01/12/2026 (identificação multi-lócus do R0003 concluída)
+**Atualizado:** 18/12/2026 (filogenômica das três amostras **encerrada**)
 **Repositório:** `PauloSchreiner/GenomasLBCM`, branch `refactor/organizacao`
 **Servidor:** `paulo@143.54.32.89` (fedora, 24 cores, 91 GB RAM) — projeto em
 `~/GenomasLBCM`, sincronizado por `git pull`
@@ -16,6 +16,9 @@
 | SF072 | grupo **SF090/SF118/SF119** (genoma não diz qual) + pretendido a ~7% | 185 contigs (181 após filtrar) | — | mistura, **não híbrido** |
 | SF109 | ***Ogataea* sp. R0003** | 142 contigs ≥1 kb + **mitogenoma circular 45 kb** | **5.426 genes, BUSCO prot 96,6%** | troca de tubo; **espécie não descrita, com filogenômica e anotação** |
 
+> **Se um termo não fizer sentido:** `docs/GLOSSARIO.md`, organizado do básico ao
+> específico, com o erro que cometi junto de cada definição.
+>
 > **Para entender o projeto, e não só retomá-lo:** leia
 > `docs/TRILHA_DO_PROJETO.md`. É a história em ordem cronológica, com o comando
 > que reproduz cada passo, os erros cometidos em cada fase e a ordem em que os
@@ -27,6 +30,33 @@ Registros completos:
   detectado, evidências, correções
 - `provenance/ANALISE_OGATAEA_R0003.md` — análise taxonômica do SF109
 - `entregas/RESUMO_POR_GENOMA.md` — métricas e problemas por genoma
+
+---
+
+## 1b. Taxonomia — onde cada uma parou (18/12/2026)
+
+| Amostra | Posição filogenômica | Suporte | gCF | Pergunta aberta |
+|---|---|---|---|---|
+| **R0003** (SF109) | dentro de *Ogataea*, fora do clado da espécie-tipo | 100/100 | 97,6% | nenhuma |
+| **SF118** | grupo-irmão de *Taiozyma bovis* | 100/100 | 94,7% | *Taiozyma* ou *Wickerhamomyces*? (nomenclatura) |
+| **SF104** | grupo-irmão do gênero *Isabelozyma* | 100/100 | 16–21% | **gênero novo ou *Isabelozyma* ampliado?** |
+
+**As três são espécies não descritas** — nenhuma chega a 95% de ITS contra
+material-tipo.
+
+**A única pergunta realmente aberta é a de SF104, e ela não é empírica.** A
+posição foi confirmada por quatro abordagens de premissas diferentes
+(concatenação, coalescência, modelo heterogêneo entre sítios, identidade de
+proteomas) e o teste AU excluiu as seis alternativas. O que falta é **convenção
+taxonômica**: em Debaryomycetaceae gênero não é delimitado por identidade —
+*Hyphopichia* abriga internamente mais divergência (72,55%) do que separa
+*Debaryomyces* de *Schwanniomyces* (72,70%). Ver
+`provenance/filogenomica/IDENTIDADE_PROTEOMAS.md`.
+
+> **Não adianta rodar mais filogenômica em SF104.** Já foi testado: de 22 para 24
+> táxons o gCF **caiu** (29,2% → 20,6%), e filtrar pelos 600 genes de maior sinal
+> baixou mais ainda (16,4%). O gCF baixo é falta de poder por gene num nó
+> profundo (gDFP de 65%), não ruído removível.
 
 ---
 
@@ -51,6 +81,16 @@ Registros completos:
 - **Teste de hibridação de SF072** (`scripts/hibridacao/`) — rejeitado; e o
   teste derrubou o descarte de SF118 como fonte do dominante. Ver
   `provenance/HIPOTESE_HIBRIDO_SF072.md`
+- **Marcadores de SF104 e SF118** — painéis de material-tipo do clado de cada
+  uma, 4 marcadores (ITS, LSU, SSU, TEF1). Ver
+  `provenance/identificacao_SF104_SF118/MARCADORES_SSU_TEF1.md`
+- **Filogenômica dos três**, painéis independentes: *Ogataea* (17 táxons, 2.295
+  genes), Phaffomycetales (16, 2.306), Debaryomycetaceae (24, 2.300). Com gCF/sCF,
+  ASTRAL e md5 do conteúdo conferido contra duplicata GCA/GCF.
+- **Fechamento de SF104** — teste de politomia, identidade de proteomas, teste AU
+  das 7 topologias, e modelo `LG+C20+F+G` (PMSF) com braço de controle.
+- **Relatório consolidado** para apresentação:
+  `provenance/filogenomica/RELATORIO_LAB_FILOGENOMICA.html`
 - **Bancos baixados**: funannotate 9,5 GB, eggNOG 48 GB, InterProScan 35 GB,
   antiSMASH 7 GB, kraken2 7,6 GB, BUSCO odb12 3,3 GB. Projeto em ~156 GB.
 

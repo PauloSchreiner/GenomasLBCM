@@ -15,29 +15,80 @@ Três formas de ler, dependendo do que você precisa:
 
 | Se você quer… | Leia |
 |---|---|
+| **não entender um termo** | **`docs/GLOSSARIO.md`** — deixe aberto ao lado |
 | entender a história toda | este documento, de cabo a rabo |
 | saber onde o projeto está agora | `docs/ESTADO_DO_PROJETO.md` |
 | conferir um número específico | a seção correspondente aqui, que aponta o arquivo de dado |
 | aprender rodando | a seção **"O que vale você rodar"**, no fim |
 
+> **Comece pelo glossário.** Ele é organizado do básico ao específico (não em
+> ordem alfabética), e a última seção diz **quais partes dele cada documento
+> exige**. Vários termos só ficaram claros para mim depois de usá-los errado, e o
+> glossário registra esses erros junto da definição.
+
 ### Os outros documentos, e em que ordem fazem sentido
 
-1. **`provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md`** — comece por aqui. É o
-   problema central do projeto: duas das quatro amostras não são o organismo
-   pretendido. Tudo o que vem depois é consequência.
+Dezoito documentos é muito. Esta é a ordem que faz a história se montar sozinha.
+Leia **0 e 1 primeiro**; o resto pode ser consultado fora de ordem.
+
+**Antes de tudo**
+
+0. **`docs/GLOSSARIO.md`** — os termos. Deixe aberto ao lado de todos os outros.
+
+**O problema central (leia nesta ordem)**
+
+1. **`provenance/DIAGNOSTICO_IDENTIDADE_AMOSTRAS.md`** — duas das quatro amostras
+   não são o organismo pretendido. Tudo o que vem depois é consequência disto.
 2. **`entregas/RESUMO_POR_GENOMA.md`** — as métricas das quatro, com problemas e
    evidências. É o que se mostra para alguém de fora.
-3. **`provenance/ANALISE_OGATAEA_R0003.md`** — a identificação taxonômica do tubo
-   trocado, por cinco marcadores.
-4. **`provenance/filogenomica/RELATORIO_FILOGENOMICA_OGATAEA.html`** — o mesmo
-   organismo em escala genômica, com figuras. Abrir no navegador.
-5. **`provenance/HIPOTESE_HIBRIDO_SF072.md`** — como se testa se uma amostra é
-   híbrido ou mistura. Contém a correção mais consequente do projeto.
-6. **`provenance/RECUPERACAO_BASIDIOMICETO_SF072.md`** — por que o organismo
-   pretendido de SF072 não é recuperável.
-7. **`provenance/codigo_genetico/TESTE_CODIGO_GENETICO.md`** — curto, e o melhor
-   exemplo de por que teste sem controle não é teste.
-8. **`docs/PLANO_SECRETOMA.md`** — planejado, não executado.
+
+**Se você quer o panorama rápido dos resultados**
+
+3. **`provenance/filogenomica/RELATORIO_LAB_FILOGENOMICA.html`** — os **três**
+   genomas num documento só, com as árvores. Abrir no navegador. *Comece por aqui
+   se o tempo for curto.*
+
+**A identificação, amostra por amostra**
+
+4. **`provenance/ANALISE_OGATAEA_R0003.md`** — o tubo trocado, por cinco
+   marcadores. Mostra por que a LSU e a SSU **não** nomeiam espécie.
+5. **`provenance/filogenomica/RELATORIO_FILOGENOMICA_OGATAEA.html`** — o mesmo
+   organismo em escala genômica, detalhado.
+6. **`provenance/identificacao_SF104_SF118/MARCADORES_SSU_TEF1.md`** — os
+   marcadores das outras duas, e a ressalva do TEF1 a 99,04%.
+7. **`provenance/filogenomica/SF118_TAIOZYMA.md`** — SF118 resolvida (gCF 94,7%).
+   Leia **antes** dos documentos de SF104: é o caso fácil, e serve de contraste.
+
+**SF104 — o caso difícil, em ordem cronológica de raciocínio**
+
+8. **`provenance/filogenomica/SF104_POSICAO_24TAXONS.md`** — a árvore, o nó que
+   não resolveu, e a **correção do "ramo longo"**.
+9. **`provenance/filogenomica/TESTE_AU_SF104.md`** — como se publica um nó
+   irresolvido: dizendo o que foi **excluído**.
+10. **`provenance/filogenomica/IDENTIDADE_PROTEOMAS.md`** — por que a pergunta de
+    gênero não tem resposta empírica neste grupo.
+11. **`provenance/filogenomica/MODELO_E_SUBCONJUNTO.md`** — a checagem final, e
+    por que um **braço de controle** era indispensável.
+
+**Como se testa uma hipótese (vale pelo método, não pelo resultado)**
+
+12. **`provenance/codigo_genetico/TESTE_CODIGO_GENETICO.md`** — curto, e o melhor
+    exemplo de por que teste sem controle não é teste.
+13. **`provenance/HIPOTESE_HIBRIDO_SF072.md`** — híbrido ou mistura. Contém a
+    correção mais consequente do projeto.
+14. **`provenance/RECUPERACAO_BASIDIOMICETO_SF072.md`** — por que o organismo
+    pretendido de SF072 não é recuperável.
+15. **`provenance/diagnostico_rdna/COMO_SE_LE_O_rDNA.html`** — como eu *enxergo*
+    uma afirmação sobre o rDNA. Inclui uma inferência minha que foi **refutada**.
+
+**Reprodutibilidade e planos**
+
+16. **`provenance/RELATORIO_REPRODUTIBILIDADE.md`** e
+    **`provenance/medicoes/MEDICOES.md`** — o que é recomputável, e como.
+17. **`docs/PROJETO_HIPOTESES_E_BANCADA.md`** — hipóteses testáveis e custos de
+    bancada. É o documento para conversar com o orientador.
+18. **`docs/PLANO_SECRETOMA.md`** e **`docs/PLANO_OGATAEA.md`** — planejados, o
+    primeiro não executado.
 
 ---
 
@@ -427,6 +478,135 @@ destinado à submissão.
 
 ---
 
+### Fase 11 — Identidade de SF104 e SF118 por marcadores (16/12)
+
+Mesmo procedimento da Fase 5, agora para as outras duas amostras. A triagem
+baixou painéis de material-tipo do clado de cada uma (CUG-Ser1 para SF104,
+Phaffomycetales para SF118).
+
+**Resultado:** nenhuma das duas é espécie descrita. ITS de no máximo **93,33%**
+(SF104) e **93,98%** (SF118) contra tipo, e **zero** espécies acima de 95%.
+
+**O que faltou, e eu só percebi depois:** `SSU.painel.fa` e `TEF1.painel.fa`
+estavam com **zero bytes** nos dois painéis — a triagem só tinha baixado ITS e
+LSU. As amostras tinham 2 dos 5 marcadores que o R0003 tem. Fechei a lacuna.
+
+**O que o TEF1 acrescentou:** para SF104, o melhor acerto é *Metahyphopichia
+silvanorum* (94,00%) — um gênero que **não estava** no painel filogenômico que
+eu já tinha montado. Isso obrigou a refazer (Fase 13).
+
+**A ressalva de SF118:** TEF1 a **99,04%** contra *Taiozyma bovis* cai em cima do
+critério de conspecificidade (0–0,5% congênere, >1% distinto). Fica registrado
+com as três razões que resolvem o conflito, porque o TEF1 sozinho não fecha.
+
+→ `provenance/identificacao_SF104_SF118/MARCADORES_SSU_TEF1.md`
+
+---
+
+### Fase 12 — Filogenômica das outras duas (16/12 17:00 → 17/12 01:13)
+
+Dois painéis novos: Phaffomycetales (16 táxons) para SF118, Debaryomycetaceae
+(22 táxons) para SF104. Desta vez conferi **md5 do conteúdo** de todas as
+montagens antes de rodar — zero duplicatas. É a armadilha GCA/GCF, que no painel
+de *Ogataea* teria posto duas pontas idênticas na árvore.
+
+**SF118 fechou limpo:** grupo-irmão de *Taiozyma bovis*, **100/100**, e o gCF do
+nó é de **94,7%** — 94,7% das 2.306 árvores de gene recuperam o par. ASTRAL
+topologicamente idêntica. Espécie nova de *Taiozyma*, **não** é gênero novo.
+
+**SF104 não fechou.** Concatenada e ASTRAL **discordaram** exatamente na posição
+dela, e o gCF dos nós ao redor ficou em 23,9% e 29,2% — com bootstrap de 100/100
+em todos. Era uma politomia branda de fato.
+
+→ `provenance/filogenomica/SF118_TAIOZYMA.md`, `SF104_POSICAO.md`
+
+---
+
+### Fase 13 — 24 táxons, e a hipótese que caiu (17/12 10:42 → 16:47)
+
+Acrescentei *Metahyphopichia silvanorum* e *Isabelozyma gotoi* (1º e 2º acertos
+de TEF1 de SF104). **Registrei a previsão antes de rodar:** se o gCF subisse
+acima de ~60%, o táxon faltante explicava a instabilidade.
+
+**Não subiu — caiu**, de 29,2% para **20,6%**. Hipótese refutada: o nó é duro por
+natureza, e mais referências não resolvem.
+
+**O que ficou estabelecido, mesmo assim:**
+
+- *Isabelozyma* é monofilético com **gCF 97,4%** (três espécies), e SF104 está
+  **fora** desse clado — negativa muito mais forte que a de 22 táxons.
+- *Metahyphopichia*, o 1º acerto de TEF1, **não** é o grupo-irmão: fica com
+  *Danielozyma*. **Um gene não é uma árvore** — mas a única forma de saber era
+  pondo ele no páreo.
+
+**Duas armadilhas de ferramenta nesta fase:**
+
+1. Tentei evitar recalcular os 22 BUSCOs marcando o portão de validação como
+   `ancient()`. **Medi que isso faz o BUSCO que falta não ser construído** — o
+   dry-run dava a corrida por completa. Revertido, com a medição no comentário.
+2. O meu aviso de conclusão testava a **existência** de `.ultima_run_status`, mas
+   o `run_detached.sh` cria o arquivo no início com `EM CURSO`. Disparou cedo.
+   Corrigido para testar o **conteúdo**.
+
+→ `provenance/filogenomica/SF104_POSICAO_24TAXONS.md`
+
+---
+
+### Fase 14 — Quatro testes para fechar SF104 (18/12)
+
+Como a árvore sozinha não resolvia, ataquei a pergunta por quatro ângulos.
+
+**(a) Teste de politomia.** Eu havia prometido `iqtree3 --polytomy`, mas essa
+flag **não é teste** — ela só colapsa ramos de comprimento quase zero, e os
+nossos medem 0,031–0,043. O teste de verdade vive no ASTRAL-III, e o ASTER 1.3
+instalado não tem nenhuma opção de suporte. Escrevi o teste sobre as contagens
+que o `--gcf` já grava. **Politomia rejeitada em todos os ramos** — mas com duas
+ressalvas que construí dentro do script: com 2.300 genes "sinal não-nulo" é piso
+baixíssimo (até o ramo de gCF 10,85% rejeita), e o teste ignora o **gDFP de 65%**,
+isto é, decide uma disputa entre o terço dos genes que chega a opinar.
+
+**(b) Identidade de proteomas.** Calibrada **por dentro** do painel, não por
+limiar da literatura. **A régua não separa:** congêneres descem a 72,55%
+(*Hyphopichia*) e gêneros diferentes sobem a 72,70% (*Debaryomyces* ×
+*Schwanniomyces*). Em Debaryomycetaceae, gênero **não** é delimitado por
+identidade.
+
+> **Esta análise expôs um erro meu.** Eu vinha dizendo que o ramo de SF104 era
+> "8,5× o de *Isabelozyma heimii*" e usando isso como argumento para gênero novo.
+> Comparei um ramo que parte de nó profundo com um raminho terminal — trechos de
+> profundidades diferentes. Pela distância **raiz-até-ponta**, SF104 mede 0,7781,
+> o **menor** da vizinhança. É a linhagem que menos mudou, não a mais divergente.
+> Caiu o argumento, e caiu também a preocupação com atração de ramo longo.
+
+**(c) Teste AU.** Em vez de "qual é a posição?", **"quais consigo rejeitar?"**.
+Sete topologias, geradas por poda-e-reenxerto (não à mão — e o gerador detectou
+que uma das hipóteses *era* a própria topologia de ML, que sem o guarda entraria
+duas vezes). **As seis alternativas foram rejeitadas**, incluindo *dentro de
+Isabelozyma* (p = 7,4e-33) e *fora de todos* (p = 2,0e-47).
+
+**(d) Modelo heterogêneo entre sítios (PMSF).** Na matriz cheia o IQ-TREE exigiu
+**85 GB** numa máquina de 91 GB — encerrei por PID aos 68,8 GB de RSS, antes do
+OOM killer. Refiz sobre os 600 genes de maior treeness (19% das colunas), **com
+um braço de controle** rodando o modelo antigo no mesmo subconjunto, para separar
+efeito do modelo de efeito dos genes.
+
+O controle se provou: na linha *fora de todos* do teste AU, `top600+LG` devolveu
+**p = 0,0501** — quase aceitando a hipótese. Era **perda de poder** (265 mil
+sítios contra 1,38 M), e o modelo melhor **restaurou** a rejeição (1,1e-73). Sem
+o controle eu teria atribuído o 0,0501 ao modelo e concluído o oposto.
+
+**O clado (SF104, *Isabelozyma*) está nos quatro braços, sempre 100/100.** E o
+C20 **mudou** dois clados — os de gCF mais baixo do painel — o que mostra que o
+teste tinha poder de mudar algo e não mudou este.
+
+→ `TESTE_AU_SF104.md`, `IDENTIDADE_PROTEOMAS.md`, `MODELO_E_SUBCONJUNTO.md`
+
+**Conclusão da filogenômica:** SF104 é espécie nova, grupo-irmão de
+*Isabelozyma*. Se isso vira **gênero novo** ou ***Isabelozyma* ampliado** é
+decisão de **convenção taxonômica**, não de dados — e a seção (b) mostra por quê.
+
+---
+
 ## Os erros, reunidos
 
 Aqui está o maior valor pedagógico do projeto. Nenhum deles produziu mensagem de
@@ -446,6 +626,12 @@ erro clara; todos produziram resultado de **aparência normal**.
 | bootstrap como concordância | 100/100 com gCF de 34% | calcular gCF |
 | coordenadas de montagens diferentes | sobreposição de 0% que parecia achado | os nomes `NODE_n` colidem |
 | Python dentro de container | `command not found` | regra sem `container:` |
+| comparar ramos de profundidades diferentes | "8,5× mais divergente" onde é o menos | usar distância raiz-até-ponta |
+| `ancient()` em portão de validação | dry-run dava corrida por completa | pedir a saída ausente como alvo explícito |
+| aviso disparando cedo | status existia desde o início, com `EM CURSO` | testar **conteúdo**, não existência |
+| flag que não é o teste prometido | `--polytomy` só colapsa ramo ~zero | ler o `--help` antes de prometer |
+| `-mem` ignorado pelo IQ-TREE | "automatically increased to 85044 MB" | vigiar RSS e encerrar por PID |
+| trocar duas coisas de uma vez | p=0,0501 pareceu efeito do modelo | **braço de controle** |
 
 **O padrão:** quase todos foram pegos por **ter uma expectativa quantitativa
 antes** de olhar o resultado, ou por **ter um controle**. Nenhum foi pego lendo
