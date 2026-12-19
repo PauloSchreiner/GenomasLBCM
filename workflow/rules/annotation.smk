@@ -674,7 +674,12 @@ rule funannotate_annotate_completo:
         """
         exec > {log} 2>&1
         set -euo pipefail
-        export FUNANNOTATE_DB=$(readlink -f {input.db})
+""" + FUN_ENV + """
+        # O preambulo FUN_ENV acima nao e' opcional. Esta regra foi escrita sem
+        # ele e falhou no ULTIMO passo, depois de ja ter feito todo o trabalho
+        # caro: "AUGUSTUS_CONFIG_PATH environmental variable not set, exiting".
+        # O funannotate anota proteina com modelos BUSCO no fim, e esse passo
+        # chama o Augustus - mesmo sem predicao de gene nenhuma.
         rm -rf {output.outdir}
         mkdir -p {output.outdir}
 
