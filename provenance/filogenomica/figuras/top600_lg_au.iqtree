@@ -1,0 +1,183 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Input file name: results/phylogenomics/debaryomycetaceae/trees/top600.super.fa
+Type of analysis: tree reconstruction
+Random seed number: 357721
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+SEQUENCE ALIGNMENT
+------------------
+
+NOTE: Alignment sequence type is auto-detected. If in doubt, specify it via -st option.
+Input data: 24 sequences with 264993 amino-acid sites
+Number of constant sites: 90950 (= 34.3217% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 90950 (= 34.3217% of all sites)
+Number of parsimony informative sites: 130811
+Number of distinct site patterns: 159643
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: LG+F+G4
+
+State frequencies: (empirical counts from alignment)
+
+  pi(A) = 0.0637
+  pi(R) = 0.0459
+  pi(N) = 0.0535
+  pi(D) = 0.0615
+  pi(C) = 0.0106
+  pi(Q) = 0.0397
+  pi(E) = 0.0713
+  pi(G) = 0.0557
+  pi(H) = 0.0202
+  pi(I) = 0.0666
+  pi(L) = 0.0992
+  pi(K) = 0.0777
+  pi(M) = 0.0191
+  pi(F) = 0.0424
+  pi(P) = 0.0406
+  pi(S) = 0.0757
+  pi(T) = 0.0532
+  pi(W) = 0.0093
+  pi(Y) = 0.0323
+  pi(V) = 0.0619
+
+Model of rate heterogeneity: Gamma with 4 categories
+Gamma shape alpha: 0.4454
+
+ Category  Relative_rate  Proportion
+  1         0.0238         0.2500
+  2         0.2148         0.2500
+  3         0.7761         0.2500
+  4         2.9854         0.2500
+Relative rates are computed as MEAN of the portion of the Gamma distribution falling in the category.
+
+STARTING TREE
+-------------
+
+Log-likelihood of the tree: -5350331.8512 (s.e. 8935.1337)
+Unconstrained log-likelihood (without tree): -2605365.7540
+Number of free parameters (#branches + #model parameters): 65
+Akaike information criterion (AIC) score: 10700793.7023
+Corrected Akaike information criterion (AICc) score: 10700793.7347
+Bayesian information criterion (BIC) score: 10701475.3871
+
+Total tree length (sum of branch lengths): 7.8719
+Sum of internal branch lengths: 1.9215 (24.4092% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'OUTGROUP_Clavispora_lusitaniae' is drawn at root
+
++------------OUTGROUP_Clavispora_lusitaniae
+|
++------------------OUTGROUP_Metschnikowia_bicuspidata_var_bicuspidata_NRRL_YB_4993
+|
+|                                            +----------------REF_Candida_albicans_SC5314
+|                                    +-------|
+|                                    |       +-------------REF_Spathaspora_passalidarum_NRRL_Y_27907
+|                                 +--|
+|                                 |  +-------------REF_Scheffersomyces_stipitis_CBS_6054
+|                            +----|
+|                            |    |     +----------------------REF_Kodamaea_ohmeri
+|                            |    |  +--|
+|                            |    |  |  +------------REF_Suhomyces_tanzawaensis_NRRL_Y_17324
+|                            |    +--|
+|                            |       |  +--------------REF_Teunomyces_tritomae
+|                            |       +--|
+|                            |          +-----------------REF_Wickerhamia_fluorescens
+|                         +--|
+|                         |  |                   +--REF_Priceomyces_castillae
+|                         |  |  +----------------|
+|                         |  |  |                +-----REF_Priceomyces_haplophilus
+|                         |  +--|
+|                         |     +--------REF_Schwanniomyces_occidentalis_var_occidentalis
+|                      +--|
+|                      |  +-------------REF_Debaryomyces_hansenii_CBS767
+|                   +--|
+|                   |  |             +---------------REF_Danielozyma_ontarioensis
+|                   |  |          +--|
+|                   |  |          |  +-------------REF_Metahyphopichia_silvanorum
+|                   |  |       +--|
+|                   |  |       |  |             +--REF_Isabelozyma_gotoi
+|                   |  |       |  |  +----------|
+|                   |  |       |  |  |          |  +--REF_Isabelozyma_heimii
+|                   |  |       |  |  |          +--|
+|                   |  |       |  |  |             +--REF_Isabelozyma_rhagii
+|                   |  |       |  +--|
+|                   |  |       |     +---------SAMPLE_SF104
+|                   |  +-------|
+|                   |          |     +---------REF_Hyphopichia_burtonii_NRRL_Y_1933
+|                   |          |  +--|
+|                   |          |  |  +---------REF_Hyphopichia_pseudoburtonii
+|                   |          +--|
+|                   |             +------------REF_Hyphopichia_homilentoma
+|                +--|
+|                |  +-------------------------REF_Meyerozyma_guilliermondii_ATCC_6260
++----------------|
+                 +------------------------------REF_Yamadazyma_tenuis
+
+Tree in newick format:
+
+(OUTGROUP_Clavispora_lusitaniae:0.2557861655,OUTGROUP_Metschnikowia_bicuspidata_var_bicuspidata_NRRL_YB_4993:0.3633875340,((((((((REF_Candida_albicans_SC5314:0.3205614287,REF_Spathaspora_passalidarum_NRRL_Y_27907:0.2720321557):0.1561568303,REF_Scheffersomyces_stipitis_CBS_6054:0.2702450230):0.0485198802,((REF_Kodamaea_ohmeri:0.4385637390,REF_Suhomyces_tanzawaensis_NRRL_Y_17324:0.2414273383):0.0500506873,(REF_Teunomyces_tritomae:0.2757240688,REF_Wickerhamia_fluorescens:0.3324994217):0.0413599754):0.0382462959):0.1038280344,((REF_Priceomyces_castillae:0.0723126460,REF_Priceomyces_haplophilus:0.1186950000):0.3257366867,REF_Schwanniomyces_occidentalis_var_occidentalis:0.1728434781):0.0539191529):0.0419505417,REF_Debaryomyces_hansenii_CBS767:0.2680845450):0.0363844055,(((REF_Danielozyma_ontarioensis:0.2990951988,REF_Metahyphopichia_silvanorum:0.2701159206):0.0348447671,((REF_Isabelozyma_gotoi:0.0611979205,(REF_Isabelozyma_heimii:0.0210743738,REF_Isabelozyma_rhagii:0.0236058193):0.0709859919):0.2076411172,SAMPLE_SF104:0.1967237085):0.0262456759):0.0348079925,((REF_Hyphopichia_burtonii_NRRL_Y_1933:0.1936794198,REF_Hyphopichia_pseudoburtonii:0.1834709981):0.0578070902,REF_Hyphopichia_homilentoma:0.2513106091):0.0568227548):0.1479590627):0.0290031766,REF_Meyerozyma_guilliermondii_ATCC_6260:0.4786420677):0.0390845549,REF_Yamadazyma_tenuis:0.5693710319):0.3201169008);
+
+
+USER TREES
+----------
+
+See results/phylogenomics/debaryomycetaceae/trees/top600_lg_au.trees for trees with branch lengths.
+
+Tree      logL    deltaL  bp-RELL    p-KH     p-SH       c-ELW       p-AU
+-------------------------------------------------------------------------
+  1 -5347047.045       0       1 +      1 +      1 +         1 +        1 + 
+  2 -5347562.342   515.3       0 -      0 - 0.0881 + 1.22e-104 - 1.08e-38 - 
+  3 -5348005.868  958.82       0 -      0 - 0.0073 - 4.47e-244 - 3.57e-07 - 
+  4 -5348172.573  1125.5       0 -      0 - 0.0018 - 6.92e-323 - 8.25e-100 - 
+  5 -5383180.456   36133       0 -      0 -      0 -         0 - 1.23e-42 - 
+  6 -5349336.821  2289.8       0 -      0 -      0 -         0 - 8.54e-05 - 
+  7   -5349843.8  2796.8       0 -      0 -      0 -         0 -   0.0501 + 
+
+deltaL  : logL difference from the maximal logl in the set.
+bp-RELL : bootstrap proportion using RELL method (Kishino et al. 1990).
+p-KH    : p-value of one sided Kishino-Hasegawa test (1989).
+p-SH    : p-value of Shimodaira-Hasegawa test (2000).
+c-ELW   : Expected Likelihood Weight (Strimmer & Rambaut 2002).
+p-AU    : p-value of approximately unbiased (AU) test (Shimodaira, 2002).
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+All tests performed 10000 resamplings using the RELL method.
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t results/phylogenomics/debaryomycetaceae/trees/top600_lg_au.treefile -m "LG+F+G4{0.445402}" --length 264993
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s results/phylogenomics/debaryomycetaceae/trees/top600.super.fa --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s results/phylogenomics/debaryomycetaceae/trees/top600.super.fa --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Fri Dec 18 19:27:15 2026
+Total CPU time used: 491 seconds (0h:8m:11s)
+Total wall-clock time used: 134 seconds (0h:2m:13s)
+
