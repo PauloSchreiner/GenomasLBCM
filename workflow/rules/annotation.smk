@@ -515,13 +515,31 @@ $(grep -c '^>' {input.prot}) proteinas"
 # pacote - que num container e' somente-leitura. Mesma classe do problema do
 # Augustus, ja documentado em config.yaml.
 #
-# SOLUCAO: `apptainer --writable-tmpfs`, que da' uma camada gravavel efemera. Os
-# pickles sao pequenos e refazer o treino a cada corrida custa segundos; em troca
-# nao fica estado a sincronizar fora da imagem.
+# PRIMEIRA TENTATIVA DE SOLUCAO, QUE FALHOU: `apptainer --writable-tmpfs`. Ele
+# de fato permite escrita, mas a camada tem tamanho fixo pequeno (definido por
+# 'sessiondir max size' no apptainer.conf, fora do nosso alcance) e os pickles
+# estouraram:
 #
-# POR QUE A REGRA NAO USA `container:`: a flag precisa valer SO aqui. Passa-la
-# por --apptainer-args a aplicaria a todos os containers da corrida, cada um
-# carregando um overlay que nao usa.
+#   OSError: [Errno 28] No space left on device
+#
+# SOLUCAO EM USO: o pacote inteiro do antiSMASH (284 MB) foi EXTRAIDO da imagem
+# para data/dbs/antismash_pkg/ e e' montado por cima do caminho original. Sem
+# limite de tamanho, e os classificadores treinados PERSISTEM entre corridas em
+# vez de serem refeitos toda vez. E' exatamente o padrao ja' usado para o config
+# do Augustus (ver config.yaml).
+#
+#   apptainer exec -B .../antismash_pkg:/usr/local/lib/python3.11/site-packages/antismash
+#
+# MANTER EM SINCRONIA: a copia veio da MESMA tag fixada em config.yaml. Se a tag
+# mudar, a copia fica velha e o antiSMASH roda codigo antigo sem avisar. A regra
+# aborta se o diretorio nao existir, mas nao tem como detectar copia defasada -
+# ao trocar a tag, apagar data/dbs/antismash_pkg e extrair de novo:
+#
+#   apptainer exec -B data/dbs/antismash_pkg:/saida <IMAGEM> \
+#       cp -a /usr/local/lib/python3.11/site-packages/antismash/. /saida/
+#
+# POR QUE A REGRA NAO USA `container:`: o bind precisa valer SO aqui, e o
+# Snakemake nao permite bind por regra.
 # ------------------------------------------------------------------------------
 rule antismash_clusters:
     input:
@@ -541,7 +559,18 @@ rule antismash_clusters:
         GBK=$(ls {input.annotate}/annotate_results/*.gbk | head -1)
         echo "[INFO] entrada: $GBK"
         rm -rf {output.outdir}
-        apptainer exec --writable-tmpfs \\
+        PKG=$(readlink -f data/dbs/antismash_pkg)
+        [ -d "$PKG/modules" ] || {{
+            echo "[ERRO] data/dbs/antismash_pkg ausente ou incompleto."
+            echo "       Extrair da imagem fixada em config.yaml:"
+            echo "       apptainer exec -B data/dbs/antismash_pkg:/saida \\"
+            echo "         {params.imagem} \\"
+            echo "         cp -a /usr/local/lib/python3.11/site-packages/antismash/. /saida/"
+            exit 1
+        }}
+
+        apptainer exec \\
+            -B "$PKG:/usr/local/lib/python3.11/site-packages/antismash" \\
             -B /tmp:/tmp -B "$PWD:$PWD" --pwd "$PWD" {params.imagem} \\
             antismash \\
               --taxon fungi \\
