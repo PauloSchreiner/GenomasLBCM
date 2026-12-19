@@ -422,3 +422,258 @@ rule annotation_summary:
             f.write("NOTA: sem RNA-seq, UTRs e splicing alternativo nao sao\n")
             f.write("recuperaveis, e os limites de intron tem erro residual.\n")
             f.write("=" * 54 + "\n")
+
+
+# ==============================================================================
+# 7) ANOTACAO FUNCIONAL PESADA
+#
+# Plano, custos e medicao do ganho marginal: docs/PLANO_ANOTACAO_FUNCIONAL.md
+#
+# LINHA DE BASE medida em 19/12/2026, antes destas regras: 76,7% / 79,2% / 82,6%
+# das proteinas de SF104 / SF118 / SF109 sao "hypothetical protein". Ja estavam
+# anotados PFAM, BUSCO, MEROPS e CAZyme (dbCAN 14.0); InterPro, EggNog, COG, GO,
+# EC, Secreted e Membrane estavam TODOS zerados.
+#
+# QUAL PROTEOMA ALIMENTA AS BUSCAS: {sample}.proteins.fa, que e' traduzido com a
+# TABELA DA AMOSTRA (12 para SF104). O funannotate gera internamente um proteoma
+# em tabela 1, e usa-lo faria as buscas correrem sobre 3.204 proteinas com
+# residuos errados em SF104. Os identificadores dos dois batem exatamente (5.348
+# em comum, conferido), entao o funannotate reconsolida sem problema.
+#
+# A ANOTACAO BASICA (04_annotate) NAO E' SOBRESCRITA. A versao completa vai para
+# 05_annotate_completo, de proposito: a basica e' a linha de base contra a qual o
+# ganho marginal e' medido, e apaga-la destruiria a medicao.
+# ==============================================================================
+
+def func_cfg(chave):
+    return config["annotation"]["funcional"][chave]
+
+
+# ------------------------------------------------------------------------------
+# 7a) eggNOG-mapper - funcao por ORTOLOGIA
+#
+# Encontra o grupo de ortologos da proteina e herda dele nome, COG, GO e EC. E' o
+# que mais reduz "hypothetical", porque nao exige dominio reconhecivel - basta
+# ter parente anotado.
+#
+# --dbmem carregaria os 39 GB do eggnog.db em RAM e aceleraria muito a fase de
+# anotacao, mas fica DESLIGADO de proposito: o InterProScan roda em paralelo e a
+# maquina tem 91 GB. Ja fomos mortos pelo OOM killer neste projeto.
+# ------------------------------------------------------------------------------
+rule eggnog_mapper:
+    input:
+        prot = "results/03_annotation/{sample}/{sample}.proteins.fa",
+        db = lambda w: func_cfg("eggnog_db")
+    output:
+        annots = "results/04_funcional/{sample}/eggnog/{sample}.emapper.annotations",
+        hits = "results/04_funcional/{sample}/eggnog/{sample}.emapper.hits"
+    container:
+        config["containers"]["eggnog_mapper"]
+    params:
+        escopo = lambda w: func_cfg("eggnog_taxid_escopo"),
+        outdir = "results/04_funcional/{sample}/eggnog"
+    threads: 10
+    log:
+        "results/logs/07a_eggnog_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        mkdir -p {params.outdir}
+        emapper.py \\
+            -i {input.prot} --itype proteins \\
+            -o {wildcards.sample} --output_dir {params.outdir} \\
+            --data_dir {input.db} \\
+            --tax_scope {params.escopo} \\
+            --go_evidence all \\
+            --cpu {threads} --override
+        echo "[OK] anotadas: $(grep -vc '^#' {output.annots}) de \
+$(grep -c '^>' {input.prot}) proteinas"
+        """
+
+
+# ------------------------------------------------------------------------------
+# 7b) antiSMASH - agrupamentos de metabolito secundario
+#
+# Pergunta DIFERENTE das outras: nao anota proteina isolada, anota REGIAO - genes
+# fisicamente vizinhos que juntos produzem um composto. Nao reduz "hypothetical",
+# e e' a unica etapa que pode render um achado biotecnologico direto.
+#
+# --genefinding-tool none: os genes ja' vem preditos no .gbk; deixar o antiSMASH
+# repredizer produziria coordenadas divergentes da nossa anotacao.
+#
+# RESSALVA DE VERSAO DO BANCO: data/dbs/antismash tem um diretorio 'mite' (adicao
+# da v8) mas pfam 35.0 (da v7). Sinais conflitantes. O antiSMASH confere a versao
+# na inicializacao e falha com mensagem clara - se reclamar, trocar o container
+# para antismash:7.1.0--pyhdfd78af_0 e registrar qual funcionou.
+# ------------------------------------------------------------------------------
+rule antismash_clusters:
+    input:
+        annotate = "results/03_annotation/{sample}/04_annotate",
+        db = lambda w: func_cfg("antismash_db")
+    output:
+        outdir = directory("results/04_funcional/{sample}/antismash")
+    container:
+        config["containers"]["antismash"]
+    threads: 8
+    log:
+        "results/logs/07b_antismash_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        GBK=$(ls {input.annotate}/annotate_results/*.gbk | head -1)
+        echo "[INFO] entrada: $GBK"
+        rm -rf {output.outdir}
+        antismash \\
+            --taxon fungi \\
+            --genefinding-tool none \\
+            --databases {input.db} \\
+            --output-dir {output.outdir} \\
+            --cpus {threads} \\
+            "$GBK"
+        echo "[OK] regioes: $(ls {output.outdir}/*region*.gbk 2>/dev/null | wc -l)"
+        """
+
+
+# ------------------------------------------------------------------------------
+# 7c) InterProScan - assinaturas de dominio de treze bancos
+#
+# SEM container, de proposito: o biocontainers so tem 5.59-91.0 e os dados
+# baixados sao 5.78-109.0. Rodar a versao antiga sobre dados novos nao funciona.
+# A distribuicao extraida traz interproscan.sh, lib/ e data/ proprios, e o host
+# tem Java 21 - que e' a forma de execucao suportada pelo projeto InterProScan.
+#
+# PRE-REQUISITO ja' cumprido (19/12): `python3 setup.py -f interproscan.properties`
+# comprime os modelos HMM. A distribuicao vem com 4.333 .hmm e apenas 2 .h3f; sem
+# isso o InterProScan falha ou roda absurdamente devagar. Verificado depois com o
+# teste embutido (test_all_appl.fasta), que completou em 12 s.
+#
+# --disable-precalc: as nossas proteinas sao ineditas e nao estao no servico de
+# pre-calculo do EBI. Consultar o servico so gastaria tempo e rede para receber
+# "nao encontrado" 5.348 vezes - e vazaria as sequencias para fora.
+# ------------------------------------------------------------------------------
+rule interproscan:
+    input:
+        prot = "results/03_annotation/{sample}/{sample}.proteins.fa",
+        ipr = lambda w: func_cfg("interproscan_dir")
+    output:
+        xml = "results/04_funcional/{sample}/iprscan/{sample}.xml",
+        tsv = "results/04_funcional/{sample}/iprscan/{sample}.tsv"
+    params:
+        appl = lambda w: func_cfg("interproscan_appl"),
+        base = "results/04_funcional/{sample}/iprscan/{sample}"
+    threads: 12
+    log:
+        "results/logs/07c_interproscan_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        mkdir -p $(dirname {params.base})
+        TMP=$(mktemp -d)
+        trap 'rm -rf "$TMP"' EXIT
+
+        # o InterProScan precisa de caminho ABSOLUTO: ele faz cd para o proprio
+        # diretorio de instalacao antes de rodar, e caminho relativo se perde
+        ABS_IN=$(readlink -f {input.prot})
+        ABS_BASE=$(readlink -f $(dirname {params.base}))/{wildcards.sample}
+
+        ( cd {input.ipr} && ./interproscan.sh \\
+            -i "$ABS_IN" \\
+            -b "$ABS_BASE" \\
+            -f XML,TSV \\
+            -appl {params.appl} \\
+            -T "$TMP" \\
+            --disable-precalc \\
+            --cpu {threads} )
+
+        echo "[OK] assinaturas: $(wc -l < {output.tsv}) linhas, \
+$(cut -f1 {output.tsv} | sort -u | wc -l) proteinas com acerto"
+        """
+
+
+# ------------------------------------------------------------------------------
+# 7d) Reconsolidacao: funannotate annotate com TODA a evidencia
+#
+# Sem esta regra, as tres analises acima ficam como arquivos soltos e NAO entram
+# na anotacao oficial do genoma nem nos arquivos de submissao.
+#
+# ARMADILHA JA' DOCUMENTADA, e que morde de novo: o funannotate 1.8.9 IGNORA o
+# `-o` e deriva o diretorio de saida da localizacao do GFF, enquanto imprime
+# "completed successfully". A regra realoca annotate_results, como a 04 faz.
+# ------------------------------------------------------------------------------
+rule funannotate_annotate_completo:
+    input:
+        predict = "results/03_annotation/{sample}/03_predict",
+        masked = "results/03_annotation/{sample}/02_masked.fasta",
+        eggnog = "results/04_funcional/{sample}/eggnog/{sample}.emapper.annotations",
+        iprscan = "results/04_funcional/{sample}/iprscan/{sample}.xml",
+        antismash = "results/04_funcional/{sample}/antismash",
+        db = lambda w: config["annotation"]["funannotate_db"]
+    output:
+        outdir = directory("results/03_annotation/{sample}/05_annotate_completo")
+    container:
+        config["containers"]["funannotate"]
+    params:
+        especie = lambda w: annot_cfg(w.sample, "species"),
+        isolado = lambda w: annot_cfg(w.sample, "isolate") or w.sample,
+        busco_db = config["annotation"]["busco_db"],
+        tabela = lambda w: annot_cfg(w.sample, "genetic_code")
+    threads: 10
+    log:
+        "results/logs/07d_annotate_completo_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        export FUNANNOTATE_DB=$(readlink -f {input.db})
+        rm -rf {output.outdir}
+        mkdir -p {output.outdir}
+
+        GFF=$(ls {input.predict}/predict_results/*.gff3 | head -1)
+        AS=$(ls {input.antismash}/*region*.gbk 2>/dev/null | head -1 || true)
+        ARGS_AS=""
+        if [ -n "$AS" ]; then
+            ARGS_AS="--antismash $(ls {input.antismash}/*.gbk | head -1)"
+            echo "[INFO] antismash: $ARGS_AS"
+        else
+            echo "[AVISO] nenhuma regiao de metabolito secundario encontrada;"
+            echo "        seguindo SEM --antismash. Isso e' resultado, nao erro:"
+            echo "        levedura costuma ter pouquissimo metabolismo secundario."
+        fi
+
+        funannotate annotate \\
+            --gff "$GFF" --fasta {input.masked} \\
+            --species "{params.especie}" --isolate "{params.isolado}" \\
+            --eggnog {input.eggnog} \\
+            --iprscan {input.iprscan} \\
+            $ARGS_AS \\
+            --busco_db {params.busco_db} \\
+            --cpus {threads} \\
+            -o {output.outdir}
+
+        # o -o e' ignorado: localiza onde o funannotate REALMENTE escreveu
+        if [ ! -d {output.outdir}/annotate_results ]; then
+            REAL=$(dirname "$GFF")/../annotate_results
+            [ -d "$REAL" ] || REAL=$(find results/03_annotation/{wildcards.sample} \\
+                -maxdepth 3 -name annotate_results -newer {input.eggnog} | head -1)
+            [ -n "$REAL" ] && [ -d "$REAL" ] \\
+                || {{ echo "[ERRO] annotate_results nao encontrado"; exit 1; }}
+            echo "[INFO] realocando de $REAL"
+            mv "$REAL" {output.outdir}/annotate_results
+            mv "$(dirname "$REAL")/annotate_misc" {output.outdir}/ 2>/dev/null || true
+        fi
+
+        if [ "{params.tabela}" != "1" ]; then
+            cat > {output.outdir}/LEIA-ME_TRADUCAO.txt <<'AVISO'
+ATENCAO: esta amostra usa tabela de traducao {params.tabela} (CUG=Ser), mas o
+funannotate trabalha sempre em tabela 1. As BUSCAS funcionais correram sobre o
+proteoma CORRETO ({wildcards.sample}.proteins.fa, tabela da amostra) - isto foi garantido
+de proposito. Mas o .gbk e o .tbl aqui dentro saem com a traducao de tabela 1 e
+NAO devem ser submetidos como estao.
+AVISO
+            echo "[AVISO] tabela {params.tabela}: sentinela gravada"
+        fi
+        echo "[OK] $(ls {output.outdir}/annotate_results | wc -l) arquivos"
+        """

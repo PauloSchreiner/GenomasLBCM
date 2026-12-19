@@ -169,6 +169,23 @@ annotation:
   # avaliacao de montagem)
   busco_db: "saccharomycetes"
 
+  # ---- anotacao funcional pesada -----------------------------------------
+  # Linha de base medida em 19/12/2026, ANTES destas etapas: 76,7% / 79,2% /
+  # 82,6% das proteinas de SF104/SF118/SF109 sao "hypothetical protein". PFAM,
+  # BUSCO, MEROPS e CAZyme (dbCAN 14.0) ja rodaram; InterPro, EggNog, COG, GO,
+  # EC, Secreted e Membrane estao TODOS zerados.
+  funcional:
+    eggnog_db: "data/dbs/eggnog"
+    # taxid 4890 = Ascomycota. Restringir o escopo acelera muito o DIAMOND e
+    # evita herdar anotacao de parente distante demais para ser informativo.
+    eggnog_taxid_escopo: 4890
+    interproscan_dir: "data/dbs/interproscan/interproscan-5.78-109.0"
+    # Aplicacoes do InterProScan. PANTHER e Gene3D dominam o tempo; manter as
+    # duas porque sao justamente as que anotam proteina SEM dominio Pfam
+    # reconhecivel, que e' o caso dos 77-83% de hipoteticas.
+    interproscan_appl: "Pfam,PANTHER,Gene3D,SUPERFAMILY,NCBIFam,Hamap,SMART,CDD,PIRSF,ProSiteProfiles,ProSitePatterns"
+    antismash_db: "data/dbs/antismash"
+
   defaults:
     augustus_seed: "saccharomyces_cerevisiae_S288C"
     genetic_code: 1
@@ -321,6 +338,17 @@ containers:
   # upstream esta mais adiante. Escolha deliberada: versao fixada e
   # reprodutivel em vez de env conda mutavel.
   funannotate: "docker://quay.io/biocontainers/funannotate:1.8.9--pyhdfd78af_3"
+  # eggNOG-mapper 2.1.15 e NAO a 3.0.0b6: o banco baixado e' o layout da serie
+  # 2.x (eggnog.db + eggnog_proteins.dmnd), e a versao instalada foi conferida
+  # como 5.0.2 - exatamente a que a 2.1.15 espera. A 3.0.0b6 e' beta.
+  eggnog_mapper: "docker://quay.io/biocontainers/eggnog-mapper:2.1.15--pyhdfd78af_1"
+  # antiSMASH: ver a ressalva de versao de banco em docs/PLANO_ANOTACAO_FUNCIONAL.md
+  # (o banco tem 'mite', da v8, mas pfam 35.0, da v7). A regra tenta esta e a
+  # mensagem de erro do proprio antiSMASH diz se e' preciso cair para 7.1.0.
+  antismash: "docker://quay.io/biocontainers/antismash:8.0.4--pyhdfd78af_2"
+  # SEM container para o InterProScan: o biocontainers so tem 5.59-91.0 e os
+  # dados baixados sao 5.78-109.0. A distribuicao extraida traz interproscan.sh,
+  # lib/ e data/ proprios, e o host tem Java 21 - que e' a forma suportada.
   eggnog_mapper: "docker://quay.io/biocontainers/eggnog-mapper:2.1.9--pyhdfd78af_0"
   antismash: "docker://quay.io/biocontainers/antismash:8.0.4--pyhdfd78af_2"
   dbcan: "docker://quay.io/biocontainers/dbcan:5.2.9--pyhdfd78af_0"

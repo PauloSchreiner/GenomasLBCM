@@ -99,6 +99,28 @@ rule anotacao_funcional:
         expand("results/03_annotation/{sample}/04_annotate", sample=SAMPLES)
 
 
+# anotacao funcional PESADA: eggNOG (ortologia), InterProScan (dominios de 13
+# bancos), antiSMASH (metabolito secundario), e a reconsolidacao que junta tudo
+# na anotacao oficial. Plano, custos e medicao do ganho marginal em
+# docs/PLANO_ANOTACAO_FUNCIONAL.md.
+#
+# Separada de 'anotacao_funcional' porque custa 7-13 h e porque a basica e' a
+# LINHA DE BASE contra a qual o ganho destas etapas e' medido - por isso ela
+# escreve em 05_annotate_completo e nao sobrescreve 04_annotate.
+rule anotacao_funcional_pesada:
+    input:
+        expand("results/03_annotation/{sample}/05_annotate_completo", sample=SAMPLES)
+
+
+# so as etapas baratas (eggNOG + antiSMASH), sem o InterProScan de 4-10 h.
+# Util para ter o maior ganho por hora antes de comprometer a maquina.
+rule anotacao_funcional_rapida:
+    input:
+        expand("results/04_funcional/{sample}/eggnog/{sample}.emapper.annotations",
+               sample=SAMPLES),
+        expand("results/04_funcional/{sample}/antismash", sample=SAMPLES)
+
+
 # phylogenomics
 # Um alvo por clado configurado em config.yaml ('clades'). Com 'clades' vazio
 # nao ha nada a fazer - configure os clados e popule
