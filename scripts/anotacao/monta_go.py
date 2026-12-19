@@ -31,9 +31,16 @@ SAIDA
 -----
   1. Tabela por proteina (GO, categoria, fonte) - serve para analise de
      enriquecimento, que e' o uso real do GO.
-  2. Arquivo no formato `--annotations` do funannotate (GeneID, go_function |
-     go_process | go_component, GO:xxxxxxx), para o GO entrar na anotacao
-     oficial e nos arquivos de submissao.
+  2. Arquivo no formato `--annotations` do funannotate (GeneID, `go_terms`,
+     GO:xxxxxxx), para o GO entrar na anotacao oficial e nos arquivos de
+     submissao.
+
+     O TIPO E' `go_terms`, no singular do dicionario interno, e NAO
+     go_function/go_process/go_component. A primeira versao usou estes tres - sao
+     os nomes que aparecem no .tbl de SAIDA - e o GO nao apareceu em lugar
+     nenhum. O funannotate le de geneInfo['go_terms'] (library.py:3140) e DERIVA
+     a categoria sozinho do go.obo; os nomes com sufixo sao o que ele ESCREVE, nao
+     o que ele aceita.
 
 A FONTE DE CADA TERMO E' REGISTRADA, de proposito. Termo vindo das duas fontes e'
 evidencia mais forte que termo vindo de uma; somar tudo numa lista unica
@@ -225,7 +232,7 @@ def main():
             if not r["feature"] or "interpro" not in r["fontes"]:
                 continue
             gene = r["proteina"].rsplit("-T", 1)[0]
-            fh.write(f"{gene}\t{r['feature']}\t{r['go']}\n")
+            fh.write(f"{gene}\tgo_terms\t{r['go']}\n")
             n_annot += 1
 
     # --- relatorio -----------------------------------------------------------
@@ -240,7 +247,7 @@ def main():
     print(f"    so InterPro                : {so_ipr}")
     print(f"    AMBOS (evidencia dupla)    : {ambos}")
     print(f"  linhas para o funannotate    : {n_annot}  "
-          f"(so ancoradas em dominio InterPro)")
+          f"(tipo go_terms, so ancoradas em dominio InterPro)")
     for c in ("molecular_function", "biological_process", "cellular_component",
               "desconhecida"):
         n = sum(1 for r in linhas if r["categoria"] == c)
