@@ -109,6 +109,16 @@ rule anotacao_funcional:
 # escreve em 05_annotate_completo e nao sobrescreve 04_annotate.
 rule anotacao_funcional_pesada:
     input:
+        # As saidas intermediarias sao pedidas EXPLICITAMENTE, e nao so' como
+        # dependencia da reconsolidacao. Motivo medido: com --rerun-triggers
+        # mtime, uma etapa cuja saida ja' existe e' dada por pronta e o Snakemake
+        # PODA a subarvore abaixo dela - as entradas que faltam nunca sao
+        # construidas. Ao ligar o GO na regra 07d, o dry-run pediu 1 job em vez
+        # de 5: o go_terms de SF118 e SF109 foi silenciosamente ignorado porque o
+        # 05_annotate_completo daquelas amostras ja' estava la'. Mesma armadilha
+        # ja' registrada na filogenomica.
+        expand("results/04_funcional/{sample}/go/{sample}_go.annotations.txt",
+               sample=SAMPLES),
         expand("results/03_annotation/{sample}/05_annotate_completo", sample=SAMPLES)
 
 
