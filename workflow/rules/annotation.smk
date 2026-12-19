@@ -596,6 +596,13 @@ rule antismash_clusters:
 # isso o InterProScan falha ou roda absurdamente devagar. Verificado depois com o
 # teste embutido (test_all_appl.fasta), que completou em 12 s.
 #
+# --goterms: SEM ESTA FLAG O GO NAO SAI. Faltou na primeira execucao (19/12) e a
+# coluna 14 do TSV veio "-" em todas as linhas, com o XML tambem sem nenhum
+# <go-xref>. As amostras atuais NAO foram reprocessadas por causa disso: o GO que
+# o InterProScan reporta vem de um mapeamento IPR -> GO que ja' temos em
+# data/dbs/funannotate/interpro.xml, e scripts/anotacao/monta_go.py o reconstroi
+# offline. Reprocessar custaria 4-10 h por amostra para o mesmo resultado.
+#
 # --disable-precalc: as nossas proteinas sao ineditas e nao estao no servico de
 # pre-calculo do EBI. Consultar o servico so gastaria tempo e rede para receber
 # "nao encontrado" 5.348 vezes - e vazaria as sequencias para fora.
@@ -632,6 +639,7 @@ rule interproscan:
             -f XML,TSV \\
             -appl {params.appl} \\
             -T "$TMP" \\
+            --goterms --pathways \\
             --disable-precalc \\
             --cpu {threads} )
 
@@ -657,6 +665,7 @@ rule funannotate_annotate_completo:
         eggnog = "results/04_funcional/{sample}/eggnog/{sample}.emapper.annotations",
         iprscan = "results/04_funcional/{sample}/iprscan/{sample}.xml",
         antismash = "results/04_funcional/{sample}/antismash",
+        go = "results/04_funcional/{sample}/go/{sample}_go.annotations.txt",
         db = lambda w: config["annotation"]["funannotate_db"]
     output:
         outdir = directory("results/03_annotation/{sample}/05_annotate_completo")
@@ -700,6 +709,7 @@ rule funannotate_annotate_completo:
             --species "{params.especie}" --isolate "{params.isolado}" \\
             --eggnog {input.eggnog} \\
             --iprscan {input.iprscan} \\
+            --annotations {input.go} \\
             $ARGS_AS \\
             --busco_db {params.busco_db} \\
             --cpus {threads} \\
@@ -728,4 +738,48 @@ AVISO
             echo "[AVISO] tabela {params.tabela}: sentinela gravada"
         fi
         echo "[OK] $(ls {output.outdir}/annotate_results | wc -l) arquivos"
+        """
+
+
+# ------------------------------------------------------------------------------
+# 7e) Gene Ontology, montado a partir do eggNOG e do InterProScan
+#
+# POR QUE E' UMA REGRA SEPARADA, e nao algo que o funannotate faz: ele NAO faz. A
+# coluna `GO Terms` da tabela saiu zerada nas tres amostras mesmo com as duas
+# ferramentas rodadas. Medido nos arquivos intermediarios: annotations.iprscan.txt
+# vira so `db_xref` e annotations.eggnog.txt vira `note` + `EC_number`. A coluna
+# existe no formato de saida, mas o funannotate 1.8.9 nunca a preenche.
+#
+# DUAS SAIDAS, com publicos diferentes:
+#   - a TABELA traz todos os pares proteina-GO (382 mil em SF104), que e' o fecho
+#     ancestral propagado do eggNOG. E' o que analise de enriquecimento espera.
+#   - o arquivo de --annotations traz SO os termos ancorados num dominio InterPro
+#     detectado naquela proteina (9.733 em SF104). Despejar o fecho inteiro no
+#     .gbk de submissao afirmaria precisao que o dado nao tem.
+#
+# SEM container: o script e' Python puro do host e le dois arquivos do banco do
+# funannotate (interpro.xml para o mapa IPR->GO, go.obo para a categoria).
+# ------------------------------------------------------------------------------
+rule go_terms:
+    input:
+        eggnog = "results/04_funcional/{sample}/eggnog/{sample}.emapper.annotations",
+        iprscan = "results/04_funcional/{sample}/iprscan/{sample}.tsv",
+        db = lambda w: config["annotation"]["funannotate_db"]
+    output:
+        tabela = "results/04_funcional/{sample}/go/{sample}_go.tsv",
+        annots = "results/04_funcional/{sample}/go/{sample}_go.annotations.txt"
+    log:
+        "results/logs/07e_go_{sample}.log"
+    shell:
+        """
+        exec > {log} 2>&1
+        set -euo pipefail
+        mkdir -p $(dirname {output.tabela})
+        python3 scripts/anotacao/monta_go.py \\
+            --eggnog {input.eggnog} \\
+            --iprscan-tsv {input.iprscan} \\
+            --interpro-xml {input.db}/interpro.xml \\
+            --go-obo {input.db}/go.obo \\
+            --out-tabela {output.tabela} \\
+            --out-annotations {output.annots}
         """
