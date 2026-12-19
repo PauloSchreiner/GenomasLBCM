@@ -1,0 +1,788 @@
+<title>Três leveduras sem nome</title>
+<style>
+  :root{
+    --ground:#f7f8f5;
+    --panel:#eef1ea;
+    --line:#d4dacf;
+    --line-2:#e4e8df;
+    --ink:#151c18;
+    --ink-2:#424f48;
+    --ink-3:#6d7a72;
+    --amber:#9c5a09;
+    --amber-bg:#f3e9d7;
+    --crimson:#a21f1a;
+    --green:#2d6a52;
+    --green-bg:#e1ebe4;
+
+    --tree-line:#424f48;
+    --tree-fg:#151c18;
+    --tree-mut:#6d7a72;
+    --tree-sup:#6d7a72;
+    --tree-supx:#9c5a09;
+    --tree-hl:#a21f1a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#131816;
+      --panel:#1b2220;
+      --line:#2d3733;
+      --line-2:#222b28;
+      --ink:#e7ebe7;
+      --ink-2:#b2bcb6;
+      --ink-3:#86918b;
+      --amber:#dd9d4e;
+      --amber-bg:#282014;
+      --crimson:#e5736d;
+      --green:#6eb79a;
+      --green-bg:#16241e;
+
+      --tree-line:#b2bcb6;
+      --tree-fg:#e7ebe7;
+      --tree-mut:#86918b;
+      --tree-sup:#86918b;
+      --tree-supx:#dd9d4e;
+      --tree-hl:#e5736d;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#131816;
+    --panel:#1b2220;
+    --line:#2d3733;
+    --line-2:#222b28;
+    --ink:#e7ebe7;
+    --ink-2:#b2bcb6;
+    --ink-3:#86918b;
+    --amber:#dd9d4e;
+    --amber-bg:#282014;
+    --crimson:#e5736d;
+    --green:#6eb79a;
+    --green-bg:#16241e;
+
+    --tree-line:#b2bcb6;
+    --tree-fg:#e7ebe7;
+    --tree-mut:#86918b;
+    --tree-sup:#86918b;
+    --tree-supx:#dd9d4e;
+    --tree-hl:#e5736d;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.58;margin:0;padding:0 20px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .w{max-width:700px;margin:0 auto}
+  .wide{max-width:960px;margin:0 auto}
+
+  h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+           line-height:1.18;margin:0;text-wrap:balance}
+  h1{font-size:2.3rem;font-weight:600;letter-spacing:-.015em}
+  h2{font-size:1.42rem;font-weight:600}
+  h3{font-size:1.02rem;font-weight:600;font-family:inherit}
+
+  .eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;
+           color:var(--ink-3);font-weight:650}
+
+  header{padding:64px 0 0}
+  header .sub{font-size:1.06rem;color:var(--ink-2);margin-top:12px}
+  header .meta{font-size:.82rem;color:var(--ink-3);margin-top:18px;
+               padding-top:16px;border-top:1px solid var(--line)}
+
+  section{padding:44px 0 0}
+  p{margin:0 0 .95em}
+  p:last-child{margin-bottom:0}
+
+  code,.n{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+          font-variant-numeric:tabular-nums}
+  code{font-size:.86em;background:var(--panel);border:1px solid var(--line-2);
+       border-radius:3px;padding:.08em .34em}
+  pre{background:var(--panel);border:1px solid var(--line-2);border-radius:5px;
+      padding:13px 15px;margin:0;overflow-x:auto;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.78rem;line-height:1.55}
+  pre code{background:none;border:0;padding:0;font-size:1em}
+
+  .tbl{overflow-x:auto;margin:1.4em 0}
+  table{border-collapse:collapse;width:100%;font-size:.875rem}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line-2);
+        vertical-align:top}
+  thead th{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;
+           color:var(--ink-3);border-bottom:1px solid var(--line);font-weight:650;
+           white-space:nowrap}
+  td.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+         font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:var(--green);font-weight:650}
+  .warn{color:var(--amber);font-weight:650}
+  tr.hl td{background:var(--amber-bg)}
+
+  figure{margin:1.9em 0 0;padding:0}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:.79rem;color:var(--ink-3);margin-top:10px;line-height:1.48}
+  .frame{border:1px solid var(--line-2);border-radius:6px;background:var(--panel);
+         padding:20px 18px 16px;overflow-x:auto}
+
+  .card{border-left:3px solid var(--amber);background:var(--panel);
+        padding:14px 18px;margin:1.5em 0;border-radius:0 5px 5px 0}
+  .card .eyebrow{color:var(--amber)}
+  .card h3{margin:3px 0 .3em}
+  .card p{font-size:.92rem;margin-bottom:.6em}
+
+  .verdict{display:flex;gap:10px;align-items:baseline;margin:1.3em 0 0;
+           padding:13px 16px;border-radius:5px;background:var(--green-bg);
+           font-size:.95rem}
+  .verdict.open{background:var(--amber-bg)}
+  .verdict b{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.02rem}
+
+  hr.sep{border:0;border-top:1px solid var(--line);margin:52px 0 0}
+
+  ul{padding-left:1.15em;margin:.6em 0}
+  li{margin:.3em 0}
+
+  @media (max-width:560px){
+    body{font-size:15px;padding:0 15px 56px}
+    h1{font-size:1.8rem}
+    header{padding-top:40px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* estilos das figuras de arvore — definidos UMA vez; os SVGs embutidos
+     tiveram seus blocos de estilo removidos (eram cinco copias identicas) */
+  .ln{stroke:var(--tree-line);stroke-width:1.6;fill:none;stroke-linecap:round}
+  .sup{font-size:10px;fill:var(--tree-sup)}
+  .supx{font-size:10px;fill:var(--tree-supx);font-weight:600}
+  .lab{font-size:13.5px;fill:var(--tree-fg)}
+  .labi{font-style:italic}
+  .amostra{font-weight:700;fill:var(--tree-hl)}
+  .og{fill:var(--tree-mut);font-size:12.5px}
+  .ttl{font-size:15px;font-weight:650;fill:var(--tree-fg)}
+  .cap{font-size:11.5px;fill:var(--tree-mut)}
+  .esc{stroke:var(--tree-line);stroke-width:1.3}
+  .quebra{stroke:var(--tree-supx);stroke-width:1.6}
+</style>
+
+<div class="w">
+  <header>
+    <div class="eyebrow">LBCM &middot; UFRGS &middot; dezembro de 2026</div>
+    <h1>Três leveduras sem nome</h1>
+    <p class="sub">
+      Posicionamento filogenômico de três isolados ambientais contra os genomas
+      públicos dos seus grupos. Nenhum corresponde a espécie descrita.
+    </p>
+    <p class="meta">
+      Três painéis independentes · 17 a 24 táxons cada · 2.295 a 2.306 genes
+      BUSCO de cópia única por painel · Illumina paired-end, sem referência e sem RNA-seq
+    </p>
+  </header>
+</div>
+
+<div class="wide">
+  <div class="tbl">
+    <table>
+      <thead>
+        <tr><th>Isolado</th><th>Grupo</th><th>Posição</th><th>Suporte</th><th>gCF</th><th>Conclusão</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>R0003</b><br><span style="color:var(--ink-3)">tubo SF109</span></td>
+          <td><i>Ogataea</i></td>
+          <td>dentro do gênero</td>
+          <td class="num">100/100</td>
+          <td class="num ok">97,6%</td>
+          <td>espécie nova de <i>Ogataea</i></td>
+        </tr>
+        <tr>
+          <td><b>SF118</b></td>
+          <td>Phaffomycetales</td>
+          <td>irmã de <i>Taiozyma bovis</i></td>
+          <td class="num">100/100</td>
+          <td class="num ok">94,7%</td>
+          <td>espécie nova de <i>Taiozyma</i></td>
+        </tr>
+        <tr class="hl">
+          <td><b>SF104</b></td>
+          <td>Debaryomycetaceae</td>
+          <td>irmã de <i>Isabelozyma</i></td>
+          <td class="num">100/100</td>
+          <td class="num warn">16–21%</td>
+          <td>espécie nova; <b>gênero em aberto</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="w">
+<section>
+  <div class="card">
+    <div class="eyebrow">Como ler os números</div>
+    <h3>gCF, e por que o bootstrap não basta</h3>
+    <p>
+      O <b>gCF</b> é a porcentagem das árvores de gene individuais que recuperam
+      aquele ramo. O <b>bootstrap</b> (100/100) mede outra coisa: se os dados
+      usados bastam para estimar o ramo com precisão.
+    </p>
+    <p>
+      Em matrizes de mais de um milhão de colunas o bootstrap <b>satura em 100
+      sempre</b>, inclusive sobre sinal conflitante. Por isso toda figura aqui
+      traz <code>SH-aLRT / UFBoot / gCF / sCF</code>, e os nós de gCF abaixo de
+      50% vêm destacados.
+    </p>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section>
+  <div class="eyebrow">Isolado 1</div>
+  <h2><i>Ogataea</i> sp. R0003</h2>
+  <p>
+    Nenhuma das 58 espécies descritas do gênero. Cinco marcadores contra
+    material-tipo e 2.295 genes concordam. A LSU e a SSU <b>não</b> discriminam
+    aqui — 22 e 35 espécies do gênero ficam acima de 98%.
+  </p>
+</section>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 525" width="100%" style="max-width:880px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+
+<text class="ttl" x="14" y="22">Ogataea sp. R0003 — supermatriz de 2.295 genes (1.324.917 colunas de aminoácido)</text>
+<path class="ln" d="M14.0 222.8 V56.5 H268.9"/>
+<path class="quebra" d="M137.5 51.5 l5 10 M143.5 51.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V81.5 H268.9"/>
+<path class="quebra" d="M137.5 76.5 l5 10 M143.5 76.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V389.1 H155.7"/>
+<text class="sup" x="158.7" y="385.1">100/100</text>
+<path class="ln" d="M155.7 389.1 V321.6 H277.9"/>
+<text class="sup" x="280.9" y="317.6">100/100</text>
+<path class="ln" d="M277.9 321.6 V256.3 H317.0"/>
+<text class="sup" x="320.0" y="252.3">100/100</text>
+<path class="ln" d="M317.0 256.3 V231.1 H350.5"/>
+<text class="sup" x="353.5" y="227.1">100/100</text>
+<path class="ln" d="M350.5 231.1 V205.7 H487.7"/>
+<text class="sup" x="490.7" y="201.7">100/100</text>
+<path class="ln" d="M487.7 205.7 V179.9 H524.1"/>
+<text class="sup" x="527.1" y="175.9">100/100</text>
+<path class="ln" d="M524.1 179.9 V153.4 H618.1"/>
+<text class="sup" x="621.1" y="149.4">100/100</text>
+<path class="ln" d="M618.1 153.4 V125.2 H623.6"/>
+<text class="supx" x="626.6" y="121.2">98.9/94</text>
+<path class="ln" d="M623.6 125.2 V106.5 H646.4"/>
+<path class="ln" d="M623.6 125.2 V144.0 H635.7"/>
+<text class="sup" x="638.7" y="140.0">100/100</text>
+<path class="ln" d="M635.7 144.0 V131.5 H641.9"/>
+<path class="ln" d="M635.7 144.0 V156.5 H655.6"/>
+<path class="ln" d="M618.1 153.4 V181.5 H643.8"/>
+<path class="ln" d="M524.1 179.9 V206.5 H643.2"/>
+<path class="ln" d="M487.7 205.7 V231.5 H597.2"/>
+<path class="ln" d="M350.5 231.1 V256.5 H511.2"/>
+<path class="ln" d="M317.0 256.3 V281.5 H537.3"/>
+<path class="ln" d="M277.9 321.6 V387.0 H317.0"/>
+<text class="sup" x="320.0" y="383.0">100/100</text>
+<path class="ln" d="M317.0 387.0 V342.4 H350.0"/>
+<text class="sup" x="353.0" y="338.4">100/100</text>
+<path class="ln" d="M350.0 342.4 V306.5 H527.5"/>
+<path class="ln" d="M350.0 342.4 V378.4 H462.7"/>
+<text class="sup" x="465.7" y="374.4">100/100</text>
+<path class="ln" d="M462.7 378.4 V350.2 H474.8"/>
+<text class="sup" x="477.8" y="346.2">100/100</text>
+<path class="ln" d="M474.8 350.2 V331.5 H524.8"/>
+<path class="ln" d="M474.8 350.2 V369.0 H500.1"/>
+<text class="sup" x="503.1" y="365.0">100/100</text>
+<path class="ln" d="M500.1 369.0 V356.5 H518.3"/>
+<path class="ln" d="M500.1 369.0 V381.5 H525.4"/>
+<path class="ln" d="M462.7 378.4 V406.5 H503.5"/>
+<path class="ln" d="M317.0 387.0 V431.5 H548.0"/>
+<path class="ln" d="M155.7 389.1 V456.5 H410.6"/>
+<path class="quebra" d="M279.1 451.5 l5 10 M285.1 451.5 l5 10"/>
+<text class="lab labi og" x="276.9" y="61.0">Komagataella phaffii<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="276.9" y="86.0">Kuraishia capsulata<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="654.4" y="111.0">Ogataea angusta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="649.9" y="136.0">Ogataea parapolymorpha DL 1<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="663.6" y="161.0">Ogataea polymorpha<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.8" y="186.0">Ogataea haglerorum<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.2" y="211.0">Ogataea philodendri<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="605.2" y="236.0">Ogataea minuta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="519.2" y="261.0">Ogataea saltuana<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="545.3" y="286.0">Ogataea populi albae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="535.5" y="311.0">Ogataea arabinofermentans<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="532.8" y="336.0">Ogataea methanolica<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="526.3" y="361.0">Ogataea salicorniae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="533.4" y="386.0">Ogataea trehalophila<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="511.5" y="411.0">Ogataea sp. R0003<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="556.0" y="436.0">Ogataea sonorensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="418.6" y="461.0">Ogataea boidinii<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 491 h60.7 M14 487 v8 M74.7 487 v8"/>
+<text class="cap" x="82.7" y="495">0.1 substituicoes por sitio</text>
+<text class="cap" x="14" y="513">Suporte: SH-aLRT / ultrafast bootstrap. Valores em laranja são os únicos abaixo de 100/100. Ramos dos outgroups truncados (//) para não comprimir o restante.</text>
+</svg></div>
+    <figcaption>Supermatriz de 2.295 genes, 17 táxons. R0003 em vermelho.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 525" width="100%" style="max-width:880px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+
+<text class="ttl" x="14" y="22">Concordância entre as 2.295 árvores de gene (gCF / sCF)</text>
+<path class="ln" d="M14.0 222.8 V56.5 H268.9"/>
+<path class="quebra" d="M137.5 51.5 l5 10 M143.5 51.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V81.5 H268.9"/>
+<path class="quebra" d="M137.5 76.5 l5 10 M143.5 76.5 l5 10"/>
+<path class="ln" d="M14.0 222.8 V389.1 H155.7"/>
+<text class="sup" x="158.7" y="385.1">83.4/49</text>
+<path class="ln" d="M155.7 389.1 V321.6 H277.9"/>
+<text class="sup" x="280.9" y="317.6">80.3/50.1</text>
+<path class="ln" d="M277.9 321.6 V256.3 H317.0"/>
+<text class="supx" x="320.0" y="252.3">58.7/38</text>
+<path class="ln" d="M317.0 256.3 V231.1 H350.5"/>
+<text class="supx" x="353.5" y="227.1">51.9/37.7</text>
+<path class="ln" d="M350.5 231.1 V205.7 H487.7"/>
+<text class="sup" x="490.7" y="201.7">94.5/66.7</text>
+<path class="ln" d="M487.7 205.7 V179.9 H524.1"/>
+<text class="sup" x="527.1" y="175.9">70.2/40.9</text>
+<path class="ln" d="M524.1 179.9 V153.4 H618.1"/>
+<text class="sup" x="621.1" y="149.4">97.4/86.7</text>
+<path class="ln" d="M618.1 153.4 V125.2 H623.6"/>
+<text class="supx" x="626.6" y="121.2">34.5/38.4</text>
+<path class="ln" d="M623.6 125.2 V106.5 H646.4"/>
+<path class="ln" d="M623.6 125.2 V144.0 H635.7"/>
+<text class="sup" x="638.7" y="140.0">71.9/61.6</text>
+<path class="ln" d="M635.7 144.0 V131.5 H641.9"/>
+<path class="ln" d="M635.7 144.0 V156.5 H655.6"/>
+<path class="ln" d="M618.1 153.4 V181.5 H643.8"/>
+<path class="ln" d="M524.1 179.9 V206.5 H643.2"/>
+<path class="ln" d="M487.7 205.7 V231.5 H597.2"/>
+<path class="ln" d="M350.5 231.1 V256.5 H511.2"/>
+<path class="ln" d="M317.0 256.3 V281.5 H537.3"/>
+<path class="ln" d="M277.9 321.6 V387.0 H317.0"/>
+<text class="supx" x="320.0" y="383.0">65.3/45.5</text>
+<path class="ln" d="M317.0 387.0 V342.4 H350.0"/>
+<text class="supx" x="353.0" y="338.4">57.8/42.5</text>
+<path class="ln" d="M350.0 342.4 V306.5 H527.5"/>
+<path class="ln" d="M350.0 342.4 V378.4 H462.7"/>
+<text class="sup" x="465.7" y="374.4">97.6/80.6</text>
+<path class="ln" d="M462.7 378.4 V350.2 H474.8"/>
+<text class="supx" x="477.8" y="346.2">51.9/39.2</text>
+<path class="ln" d="M474.8 350.2 V331.5 H524.8"/>
+<path class="ln" d="M474.8 350.2 V369.0 H500.1"/>
+<text class="sup" x="503.1" y="365.0">91.8/73.1</text>
+<path class="ln" d="M500.1 369.0 V356.5 H518.3"/>
+<path class="ln" d="M500.1 369.0 V381.5 H525.4"/>
+<path class="ln" d="M462.7 378.4 V406.5 H503.5"/>
+<path class="ln" d="M317.0 387.0 V431.5 H548.0"/>
+<path class="ln" d="M155.7 389.1 V456.5 H410.6"/>
+<path class="quebra" d="M279.1 451.5 l5 10 M285.1 451.5 l5 10"/>
+<text class="lab labi og" x="276.9" y="61.0">Komagataella phaffii<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="276.9" y="86.0">Kuraishia capsulata<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="654.4" y="111.0">Ogataea angusta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="649.9" y="136.0">Ogataea parapolymorpha DL 1<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="663.6" y="161.0">Ogataea polymorpha<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.8" y="186.0">Ogataea haglerorum<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="651.2" y="211.0">Ogataea philodendri<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="605.2" y="236.0">Ogataea minuta<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="519.2" y="261.0">Ogataea saltuana<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="545.3" y="286.0">Ogataea populi albae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="535.5" y="311.0">Ogataea arabinofermentans<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="532.8" y="336.0">Ogataea methanolica<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="526.3" y="361.0">Ogataea salicorniae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="533.4" y="386.0">Ogataea trehalophila<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="511.5" y="411.0">Ogataea sp. R0003<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="556.0" y="436.0">Ogataea sonorensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="418.6" y="461.0">Ogataea boidinii<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 491 h60.7 M14 487 v8 M74.7 487 v8"/>
+<text class="cap" x="82.7" y="495">0.1 substituicoes por sitio</text>
+<text class="cap" x="14" y="513">gCF = % das árvores de gene que recuperam o ramo; sCF = concordância por sítio. Laranja: gCF abaixo de 70%. Mesma topologia da Figura 1.</text>
+</svg></div>
+    <figcaption>
+      Concordância entre as 2.295 árvores de gene. O clado de R0003 tem
+      <b>gCF 97,6%</b>; a ASTRAL é totalmente congruente.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="w">
+  <div class="verdict"><b>Conclusão</b> espécie nova de <i>Ogataea</i>, posição resolvida.</div>
+</div>
+
+<div class="w">
+<hr class="sep">
+<section>
+  <div class="eyebrow">Isolado 2</div>
+  <h2>SF118</h2>
+  <p>
+    ITS de no máximo 93,98% contra material-tipo, zero espécies acima de 95%.
+    Os dois marcadores apontavam espécies diferentes do mesmo grupo — a
+    filogenômica escolheu.
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Marcador</th><th>Melhor acerto (tipo)</th><th>Identidade</th></tr></thead>
+      <tbody>
+        <tr><td>ITS</td><td><i>Wickerhamomyces rabaulensis</i></td><td class="num">93,98%</td></tr>
+        <tr><td>LSU</td><td><i>Taiozyma bovis</i></td><td class="num">97,99%</td></tr>
+        <tr><td>SSU</td><td><i>T. rabaulensis</i></td><td class="num">98,92%</td></tr>
+        <tr><td>TEF1</td><td><i>Taiozyma bovis</i></td><td class="num">99,04%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Ressalva</div>
+    <h3>O TEF1 a 99,04% fica na fronteira</h3>
+    <p>
+      0,96% de divergência cai em cima do critério de conspecificidade
+      (0–0,5% congênere, &gt;1% distinto). O que resolve: o ITS dá 6,7% de
+      divergência contra o mesmo tipo, e os 2.306 genes dão ramos privados de
+      0,0144 e 0,0145. A afirmação se sustenta no conjunto, não no TEF1 sozinho.
+    </p>
+    <p>
+      <b>Nomes antigos nas figuras.</b> O NCBI devolve <i>Hansenula anomala</i>
+      (= <i>Wickerhamomyces anomalus</i>), <i>Petasospora</i> e
+      <i>Williopsis</i> (= <i>Cyberlindnera</i>). São sinônimos, não duplicatas —
+      md5 conferido.
+    </p>
+  </div>
+</section>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="100%" style="max-width:940px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+
+<text class="ttl" x="14" y="22">SF118 em Phaffomycetales — 2.306 genes</text>
+<path class="ln" d="M14.0 220.0 V56.5 H656.3"/>
+<path class="ln" d="M14.0 220.0 V81.5 H694.0"/>
+<path class="ln" d="M14.0 220.0 V383.5 H178.6"/>
+<text class="sup" x="181.6" y="379.5">100/100/75.1/52.4</text>
+<path class="ln" d="M178.6 383.5 V335.5 H231.9"/>
+<text class="supx" x="234.9" y="331.5">100/100/36.6/42.4</text>
+<path class="ln" d="M231.9 335.5 V277.0 H266.1"/>
+<text class="supx" x="269.1" y="273.0">100/100/29.6/35.2</text>
+<path class="ln" d="M266.1 277.0 V228.8 H284.7"/>
+<text class="supx" x="287.7" y="224.8">100/100/25.9/37.9</text>
+<path class="ln" d="M284.7 228.8 V176.0 H327.6"/>
+<text class="supx" x="330.6" y="172.0">100/100/49.5/41.2</text>
+<path class="ln" d="M327.6 176.0 V119.0 H439.1"/>
+<text class="sup" x="442.1" y="115.0">100/100/88.1/56.4</text>
+<path class="ln" d="M439.1 119.0 V106.5 H602.1"/>
+<path class="ln" d="M439.1 119.0 V131.5 H605.4"/>
+<path class="ln" d="M327.6 176.0 V233.1 H350.6"/>
+<text class="supx" x="353.6" y="229.1">100/100/42.5/40.4</text>
+<path class="ln" d="M350.6 233.1 V209.6 H480.8"/>
+<text class="sup" x="483.8" y="205.6">100/100/97.6/86.8</text>
+<path class="ln" d="M480.8 209.6 V187.8 H488.2"/>
+<text class="supx" x="491.2" y="183.8">100/100/38.9/38.7</text>
+<path class="ln" d="M488.2 187.8 V169.0 H520.8"/>
+<text class="sup" x="523.8" y="165.0">100/100/94.7/87</text>
+<path class="ln" d="M520.8 169.0 V156.5 H529.5"/>
+<path class="ln" d="M520.8 169.0 V181.5 H529.4"/>
+<path class="ln" d="M488.2 187.8 V206.5 H508.2"/>
+<path class="ln" d="M480.8 209.6 V231.5 H511.0"/>
+<path class="ln" d="M350.6 233.1 V256.5 H507.0"/>
+<path class="ln" d="M284.7 228.8 V281.5 H450.1"/>
+<path class="ln" d="M266.1 277.0 V325.2 H337.8"/>
+<text class="sup" x="340.8" y="321.2">100/100/70.7/46.9</text>
+<path class="ln" d="M337.8 325.2 V306.5 H523.3"/>
+<path class="ln" d="M337.8 325.2 V344.0 H423.8"/>
+<text class="sup" x="426.8" y="340.0">100/100/87.6/54.3</text>
+<path class="ln" d="M423.8 344.0 V331.5 H572.6"/>
+<path class="ln" d="M423.8 344.0 V356.5 H581.7"/>
+<path class="ln" d="M231.9 335.5 V394.0 H307.7"/>
+<text class="sup" x="310.7" y="390.0">100/100/86.1/59.5</text>
+<path class="ln" d="M307.7 394.0 V381.5 H402.2"/>
+<path class="ln" d="M307.7 394.0 V406.5 H445.0"/>
+<path class="ln" d="M178.6 383.5 V431.5 H502.8"/>
+<text class="lab labi og" x="664.3" y="61.0">Komagataella phaffii GS115<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="702.0" y="86.0">Saccharomyces cerevisiae S288C<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="610.1" y="111.0">Barnettozyma californica<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="613.4" y="136.0">Phaffomyces opuntiae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="537.5" y="161.0">Taiozyma bovis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="537.4" y="186.0">SF118<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="516.2" y="211.0">Taiozyma rabaulensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="519.0" y="236.0">Taiozyma odintsovae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="515.0" y="261.0">Taiozyma peoriensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="458.1" y="286.0">Wickerhamomyces silvicola<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="531.3" y="311.0">Petasospora fabianii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="580.6" y="336.0">Williopsis jadinii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="589.7" y="361.0">Williopsis maclurae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="410.2" y="386.0">Hansenula anomala<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="453.0" y="411.0">Hansenula ciferrii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="510.8" y="436.0">Starmera amethionina<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 466 h59.8 M14 462 v8 M73.8 462 v8"/>
+<text class="cap" x="81.8" y="470">0.1 substituicoes por sitio</text>
+<text class="cap" x="14" y="488">rotulos: SH-aLRT / UFBoot / gCF / sCF  —  em destaque, nos com gCF abaixo de 50%</text>
+</svg></div>
+    <figcaption>
+      2.306 genes, 16 táxons. SF118 é irmã de <i>T. bovis</i> com
+      <b>gCF 94,7%</b> — 94,7% das árvores de gene recuperam o par. ASTRAL
+      topologicamente idêntica.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="w">
+  <div class="verdict"><b>Conclusão</b> espécie nova de <i>Taiozyma</i>. Não é gênero novo.</div>
+</div>
+
+<div class="w">
+<hr class="sep">
+<section>
+  <div class="eyebrow">Isolado 3</div>
+  <h2>SF104</h2>
+  <p>
+    O caso difícil, e o mais interessante. ITS de no máximo 93,33%, zero espécies
+    acima de 95%, e <b>nenhum TEF1 acima de 95%</b>. Espécie nova sem dúvida —
+    a pergunta é de gênero.
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Marcador</th><th>Melhor acerto (tipo)</th><th>Identidade</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>ITS</td><td><i>Hyphopichia pseudoburtonii</i></td><td class="num">93,33%</td><td></td></tr>
+        <tr><td>LSU</td><td><i>Isabelozyma heimii</i></td><td class="num">96,55%</td><td></td></tr>
+        <tr><td>SSU</td><td><i>Soucietia sequanensis</i></td><td class="num">98,92%</td>
+            <td style="color:var(--ink-3)">195 espécies ≥95% — não discrimina</td></tr>
+        <tr><td>TEF1</td><td><i>Metahyphopichia silvanorum</i></td><td class="num">94,00%</td>
+            <td style="color:var(--ink-3)">gênero ausente do 1º painel</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Os marcadores apontavam <b>três gêneros diferentes</b>. O primeiro painel
+    (22 táxons) não continha <i>Metahyphopichia</i> — o painel final tem
+    <b>24 táxons</b>, com <i>M. silvanorum</i> e <i>Isabelozyma gotoi</i>
+    acrescentados.
+  </p>
+</section>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 700" width="100%" style="max-width:940px;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+
+<text class="ttl" x="14" y="22">SF104 em Debaryomycetaceae — 24 taxons, 2.300 genes</text>
+<path class="ln" d="M14.0 252.5 V56.5 H163.4"/>
+<path class="ln" d="M14.0 252.5 V81.5 H218.8"/>
+<path class="ln" d="M14.0 252.5 V448.5 H155.5"/>
+<text class="sup" x="158.5" y="444.5">100/100/94.7/63.2</text>
+<path class="ln" d="M155.5 448.5 V347.5 H178.6"/>
+<text class="supx" x="181.6" y="343.5">100/100/35.6/35.7</text>
+<path class="ln" d="M178.6 347.5 V301.0 H188.7"/>
+<text class="supx" x="191.7" y="297.0">100/100/10.9/34.4</text>
+<path class="ln" d="M188.7 301.0 V245.6 H203.4"/>
+<text class="supx" x="206.4" y="241.6">100/100/18.9/34.8</text>
+<path class="ln" d="M203.4 245.6 V178.4 H238.6"/>
+<text class="supx" x="241.6" y="174.4">100/100/45.2/40.8</text>
+<path class="ln" d="M238.6 178.4 V137.8 H258.3"/>
+<text class="supx" x="261.3" y="133.8">100/100/33.1/36.4</text>
+<path class="ln" d="M258.3 137.8 V119.0 H325.2"/>
+<text class="sup" x="328.2" y="115.0">100/100/81.2/50.8</text>
+<path class="ln" d="M325.2 119.0 V106.5 H488.4"/>
+<path class="ln" d="M325.2 119.0 V131.5 H466.6"/>
+<path class="ln" d="M258.3 137.8 V156.5 H391.7"/>
+<path class="ln" d="M238.6 178.4 V219.0 H255.1"/>
+<text class="supx" x="258.1" y="215.0">100/100/25.4/37.5</text>
+<path class="ln" d="M255.1 219.0 V194.0 H276.4"/>
+<text class="supx" x="279.4" y="190.0">100/100/25.3/33.8</text>
+<path class="ln" d="M276.4 194.0 V181.5 H521.2"/>
+<path class="ln" d="M276.4 194.0 V206.5 H407.4"/>
+<path class="ln" d="M255.1 219.0 V244.0 H274.0"/>
+<text class="supx" x="277.0" y="240.0">100/100/29.5/36.1</text>
+<path class="ln" d="M274.0 244.0 V231.5 H421.9"/>
+<path class="ln" d="M274.0 244.0 V256.5 H450.2"/>
+<path class="ln" d="M203.4 245.6 V312.8 H224.7"/>
+<text class="supx" x="227.7" y="308.8">100/100/36.3/39.2</text>
+<path class="ln" d="M224.7 312.8 V294.0 H379.1"/>
+<text class="sup" x="382.1" y="290.0">100/100/99.4/84.8</text>
+<path class="ln" d="M379.1 294.0 V281.5 H417.5"/>
+<path class="ln" d="M379.1 294.0 V306.5 H443.0"/>
+<path class="ln" d="M224.7 312.8 V331.5 H314.1"/>
+<path class="ln" d="M188.7 301.0 V356.5 H324.4"/>
+<path class="ln" d="M178.6 347.5 V394.0 H206.8"/>
+<text class="supx" x="209.8" y="390.0">100/100/19.2/34.6</text>
+<path class="ln" d="M206.8 394.0 V381.5 H446.7"/>
+<path class="ln" d="M206.8 394.0 V406.5 H489.0"/>
+<path class="ln" d="M155.5 448.5 V549.5 H194.4"/>
+<text class="sup" x="197.4" y="545.5">100/100/65.7/48.1</text>
+<path class="ln" d="M194.4 549.5 V486.2 H207.4"/>
+<text class="supx" x="210.4" y="482.2">100/100/25/35.2</text>
+<path class="ln" d="M207.4 486.2 V444.0 H224.0"/>
+<text class="supx" x="227.0" y="440.0">100/100/20.5/32.2</text>
+<path class="ln" d="M224.0 444.0 V431.5 H383.3"/>
+<path class="ln" d="M224.0 444.0 V456.5 H357.9"/>
+<path class="ln" d="M207.4 486.2 V528.4 H219.4"/>
+<text class="supx" x="222.4" y="524.4">100/100/20.6/38</text>
+<path class="ln" d="M219.4 528.4 V500.2 H308.5"/>
+<text class="sup" x="311.5" y="496.2">100/100/97.4/79.6</text>
+<path class="ln" d="M308.5 500.2 V481.5 H341.8"/>
+<path class="ln" d="M308.5 500.2 V519.0 H344.3"/>
+<text class="sup" x="347.3" y="515.0">100/100/96.5/83.8</text>
+<path class="ln" d="M344.3 519.0 V506.5 H356.0"/>
+<path class="ln" d="M344.3 519.0 V531.5 H356.2"/>
+<path class="ln" d="M219.4 528.4 V556.5 H315.7"/>
+<path class="ln" d="M194.4 549.5 V612.8 H217.3"/>
+<text class="sup" x="220.3" y="608.8">100/100/53.5/41.1</text>
+<path class="ln" d="M217.3 612.8 V594.0 H242.7"/>
+<text class="sup" x="245.7" y="590.0">100/100/69.8/46.2</text>
+<path class="ln" d="M242.7 594.0 V581.5 H332.1"/>
+<path class="ln" d="M242.7 594.0 V606.5 H332.7"/>
+<path class="ln" d="M217.3 612.8 V631.5 H349.5"/>
+<text class="lab labi og" x="171.4" y="61.0">Clavispora lusitaniae<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi og" x="226.8" y="86.0">Metschnikowia bicuspidata var bicuspidata NRRL YB 4993<tspan class="cap" font-style="normal">  (outgroup)</tspan></text>
+<text class="lab labi" x="496.4" y="111.0">Candida albicans SC5314<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="474.6" y="136.0">Spathaspora passalidarum NRRL Y 27907<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="399.7" y="161.0">Scheffersomyces stipitis CBS 6054<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="529.2" y="186.0">Kodamaea ohmeri<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="415.4" y="211.0">Suhomyces tanzawaensis NRRL Y 17324<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="429.9" y="236.0">Teunomyces tritomae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="458.2" y="261.0">Wickerhamia fluorescens<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="425.5" y="286.0">Priceomyces castillae<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="451.0" y="311.0">Priceomyces haplophilus<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="322.1" y="336.0">Schwanniomyces occidentalis var occidentalis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="332.4" y="361.0">Debaryomyces hansenii CBS767<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="454.7" y="386.0">Meyerozyma guilliermondii ATCC 6260<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="497.0" y="411.0">Yamadazyma tenuis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="391.3" y="436.0">Danielozyma ontarioensis<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="365.9" y="461.0">Metahyphopichia silvanorum<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="349.8" y="486.0">Isabelozyma gotoi<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="364.0" y="511.0">Isabelozyma heimii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="364.2" y="536.0">Isabelozyma rhagii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi amostra" x="323.7" y="561.0">SF104<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="340.1" y="586.0">Hyphopichia burtonii NRRL Y 1933<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="340.7" y="611.0">Hyphopichia pseudoburtonii<tspan class="cap" font-style="normal"></tspan></text>
+<text class="lab labi" x="357.5" y="636.0">Hyphopichia homilentoma<tspan class="cap" font-style="normal"></tspan></text>
+<path class="esc" d="M14 666 h387.7 M14 662 v8 M401.7 662 v8"/>
+<text class="cap" x="409.7" y="670">1 substituicoes por sitio</text>
+<text class="cap" x="14" y="688">rotulos: SH-aLRT / UFBoot / gCF / sCF  —  em destaque, nos com gCF abaixo de 50%</text>
+</svg></div>
+    <figcaption>
+      2.300 genes, 24 táxons. SF104 é irmã do gênero <i>Isabelozyma</i> (3
+      espécies, <b>gCF 97,4%</b>) e fica <b>fora</b> dele. Os nós ao redor de
+      SF104 estão em laranja: gCF de 16–21%.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="w">
+<section>
+  <h3 style="margin-top:1.6em">Por que o gCF baixo não derruba a posição</h3>
+  <p>
+    Um gene BUSCO tem algumas centenas de aminoácidos — pouquíssimo poder num nó
+    profundo. O <b>gDFP de 65%</b> mostra isso: em dois terços das árvores de
+    gene os táxons nem chegam a formar um dos três arranjos possíveis. O gCF
+    baixo mede <b>falta de poder por gene</b>, não ambiguidade do sinal somado.
+  </p>
+  <p>
+    A posição foi testada de quatro maneiras com premissas diferentes, e as
+    quatro concordam:
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Análise</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Concatenação (ML)</td><td>irmã de <i>Isabelozyma</i></td></tr>
+        <tr><td>ASTRAL (coalescência)</td><td>irmã de <i>Isabelozyma</i></td></tr>
+        <tr><td>Modelo heterogêneo entre sítios (<code>LG+C20+F+G</code>, PMSF)</td><td>irmã de <i>Isabelozyma</i></td></tr>
+        <tr><td>Identidade de proteomas (2.300 ortólogos)</td><td><i>Isabelozyma</i> é a mais próxima (73,57%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    O teste AU rejeitou as <b>seis</b> topologias alternativas, incluindo as duas
+    que mais importam: <i>dentro</i> de <i>Isabelozyma</i>
+    (<span class="n">p = 7,4e-33</span>) e <i>fora de todos</i> os gêneros
+    (<span class="n">p = 2,0e-47</span>).
+  </p>
+</section>
+
+<section>
+  <div class="card">
+    <div class="eyebrow">Achado colateral</div>
+    <h3>SF104 é a linhagem que menos mudou do painel</h3>
+    <p>
+      Pela distância raiz-até-ponta, SF104 mede <span class="n">0,7781</span> —
+      o menor valor de toda a vizinhança e praticamente o mínimo do painel
+      (<span class="n">0,7740</span>, mediana <span class="n">0,9741</span>).
+      O ramo parece longo na figura apenas por não ter parente próximo amostrado.
+    </p>
+    <p>
+      Isso explica, de uma vez, dois fatos: a identidade alta com <i>todos</i> os
+      vizinhos e o baixo poder por gene — há pouca substituição privada para
+      informar o ramo.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="verdict open">
+    <b>Conclusão</b>
+    espécie nova, grupo-irmão de <i>Isabelozyma</i>. Gênero é decisão taxonômica,
+    não empírica — ver abaixo.
+  </div>
+</section>
+
+<hr class="sep">
+
+<section>
+  <h2>A decisão que os dados não tomam</h2>
+  <p>
+    Grupo-irmão de <i>Isabelozyma</i> pode ser descrito como <b>gênero novo</b>
+    ou como <b><i>Isabelozyma</i> de circunscrição ampliada</b>. A filogenia não
+    escolhe, e a identidade de proteomas mostrou por quê:
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Classe de par</th><th>n</th><th>mínimo</th><th>máximo</th></tr></thead>
+      <tbody>
+        <tr><td>mesmo gênero</td><td class="num">7</td><td class="num warn">72,55%</td><td class="num">95,21%</td></tr>
+        <tr><td>gêneros diferentes</td><td class="num">246</td><td class="num">57,38%</td><td class="num warn">72,70%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <b>As faixas se tocam.</b> <i>Hyphopichia</i>, como está circunscrito, abriga
+    internamente mais divergência (72,55%) do que a que separa <i>Debaryomyces</i>
+    de <i>Schwanniomyces</i> (72,70%). Em Debaryomycetaceae, <b>gênero não é
+    delimitado por identidade</b> — então nenhum limiar resolve o caso de SF104.
+  </p>
+  <p>É decisão de convenção, e precisa da literatura do grupo.</p>
+</section>
+
+<hr class="sep">
+
+<section>
+  <h2>Métodos</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Etapa</th><th>Ferramenta</th></tr></thead>
+      <tbody>
+        <tr><td>Ortólogos</td><td>BUSCO 6.1.0, <code>saccharomycetes_odb12</code>, cópia única</td></tr>
+        <tr><td>Alinhamento</td><td>MAFFT 7.525 <code>--auto</code></td></tr>
+        <tr><td>Trimagem</td><td>ClipKIT 2.7.0 <code>smart-gap</code></td></tr>
+        <tr><td>Árvores</td><td>IQ-TREE 3.1.4, <code>LG+F+G4</code>, UFBoot 1000 + SH-aLRT 1000</td></tr>
+        <tr><td>Coalescência</td><td>ASTER 1.3 (<code>astral</code>)</td></tr>
+        <tr><td>Concordância</td><td><code>iqtree3 --gcf --scf 100</code></td></tr>
+        <tr><td>Marcadores-tipo</td><td>GenBank <code>sequence_from_type[filter]</code>; EMBOSS <code>needle</code> semi-global</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.9rem;color:var(--ink-2)">
+    Todos os genomas entraram descontaminados (Kraken2 por fração de k-meros
+    informativos). Nenhuma montagem duplicada nos painéis — md5 do conteúdo
+    conferido, para evitar o par GCA/GCF do mesmo assembly. BUSCO
+    <code>Duplicated</code> ≤ 0,1% nas três amostras, descartando contaminação e
+    alodiploidia.
+  </p>
+</section>
+
+<section>
+  <h2>O que falta</h2>
+  <ul>
+    <li><b>Confirmar a convenção de gênero para SF104</b> com a literatura de Debaryomycetaceae.</li>
+    <li><b><i>Taiozyma</i> ou <i>Wickerhamomyces</i></b> para SF118 — a delimitação está em disputa.</li>
+    <li><b>Primers diagnósticos de ITS</b> para R0003.</li>
+    <li><b>Sanger de ITS</b> em SF090/SF118/SF119, para testar se são o mesmo isolado.</li>
+    <li><b>Dados fisiológicos</b> — nenhum dos três tem caracterização de bancada.</li>
+  </ul>
+</section>
+</div>

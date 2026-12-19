@@ -1,0 +1,486 @@
+<title>Três leveduras sem nome</title>
+<style>
+  :root{
+    --ground:#f7f8f5;
+    --panel:#eef1ea;
+    --line:#d4dacf;
+    --line-2:#e4e8df;
+    --ink:#151c18;
+    --ink-2:#424f48;
+    --ink-3:#6d7a72;
+    --amber:#9c5a09;
+    --amber-bg:#f3e9d7;
+    --crimson:#a21f1a;
+    --green:#2d6a52;
+    --green-bg:#e1ebe4;
+
+    --tree-line:#424f48;
+    --tree-fg:#151c18;
+    --tree-mut:#6d7a72;
+    --tree-sup:#6d7a72;
+    --tree-supx:#9c5a09;
+    --tree-hl:#a21f1a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#131816;
+      --panel:#1b2220;
+      --line:#2d3733;
+      --line-2:#222b28;
+      --ink:#e7ebe7;
+      --ink-2:#b2bcb6;
+      --ink-3:#86918b;
+      --amber:#dd9d4e;
+      --amber-bg:#282014;
+      --crimson:#e5736d;
+      --green:#6eb79a;
+      --green-bg:#16241e;
+
+      --tree-line:#b2bcb6;
+      --tree-fg:#e7ebe7;
+      --tree-mut:#86918b;
+      --tree-sup:#86918b;
+      --tree-supx:#dd9d4e;
+      --tree-hl:#e5736d;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#131816;
+    --panel:#1b2220;
+    --line:#2d3733;
+    --line-2:#222b28;
+    --ink:#e7ebe7;
+    --ink-2:#b2bcb6;
+    --ink-3:#86918b;
+    --amber:#dd9d4e;
+    --amber-bg:#282014;
+    --crimson:#e5736d;
+    --green:#6eb79a;
+    --green-bg:#16241e;
+
+    --tree-line:#b2bcb6;
+    --tree-fg:#e7ebe7;
+    --tree-mut:#86918b;
+    --tree-sup:#86918b;
+    --tree-supx:#dd9d4e;
+    --tree-hl:#e5736d;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.58;margin:0;padding:0 20px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .w{max-width:700px;margin:0 auto}
+  .wide{max-width:960px;margin:0 auto}
+
+  h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+           line-height:1.18;margin:0;text-wrap:balance}
+  h1{font-size:2.3rem;font-weight:600;letter-spacing:-.015em}
+  h2{font-size:1.42rem;font-weight:600}
+  h3{font-size:1.02rem;font-weight:600;font-family:inherit}
+
+  .eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;
+           color:var(--ink-3);font-weight:650}
+
+  header{padding:64px 0 0}
+  header .sub{font-size:1.06rem;color:var(--ink-2);margin-top:12px}
+  header .meta{font-size:.82rem;color:var(--ink-3);margin-top:18px;
+               padding-top:16px;border-top:1px solid var(--line)}
+
+  section{padding:44px 0 0}
+  p{margin:0 0 .95em}
+  p:last-child{margin-bottom:0}
+
+  code,.n{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+          font-variant-numeric:tabular-nums}
+  code{font-size:.86em;background:var(--panel);border:1px solid var(--line-2);
+       border-radius:3px;padding:.08em .34em}
+  pre{background:var(--panel);border:1px solid var(--line-2);border-radius:5px;
+      padding:13px 15px;margin:0;overflow-x:auto;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.78rem;line-height:1.55}
+  pre code{background:none;border:0;padding:0;font-size:1em}
+
+  .tbl{overflow-x:auto;margin:1.4em 0}
+  table{border-collapse:collapse;width:100%;font-size:.875rem}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line-2);
+        vertical-align:top}
+  thead th{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;
+           color:var(--ink-3);border-bottom:1px solid var(--line);font-weight:650;
+           white-space:nowrap}
+  td.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+         font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:var(--green);font-weight:650}
+  .warn{color:var(--amber);font-weight:650}
+  tr.hl td{background:var(--amber-bg)}
+
+  figure{margin:1.9em 0 0;padding:0}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:.79rem;color:var(--ink-3);margin-top:10px;line-height:1.48}
+  .frame{border:1px solid var(--line-2);border-radius:6px;background:var(--panel);
+         padding:20px 18px 16px;overflow-x:auto}
+
+  .card{border-left:3px solid var(--amber);background:var(--panel);
+        padding:14px 18px;margin:1.5em 0;border-radius:0 5px 5px 0}
+  .card .eyebrow{color:var(--amber)}
+  .card h3{margin:3px 0 .3em}
+  .card p{font-size:.92rem;margin-bottom:.6em}
+
+  .verdict{display:flex;gap:10px;align-items:baseline;margin:1.3em 0 0;
+           padding:13px 16px;border-radius:5px;background:var(--green-bg);
+           font-size:.95rem}
+  .verdict.open{background:var(--amber-bg)}
+  .verdict b{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.02rem}
+
+  hr.sep{border:0;border-top:1px solid var(--line);margin:52px 0 0}
+
+  ul{padding-left:1.15em;margin:.6em 0}
+  li{margin:.3em 0}
+
+  @media (max-width:560px){
+    body{font-size:15px;padding:0 15px 56px}
+    h1{font-size:1.8rem}
+    header{padding-top:40px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* estilos das figuras de arvore — definidos UMA vez; os SVGs embutidos
+     tiveram seus blocos de estilo removidos (eram cinco copias identicas) */
+  .ln{stroke:var(--tree-line);stroke-width:1.6;fill:none;stroke-linecap:round}
+  .sup{font-size:10px;fill:var(--tree-sup)}
+  .supx{font-size:10px;fill:var(--tree-supx);font-weight:600}
+  .lab{font-size:13.5px;fill:var(--tree-fg)}
+  .labi{font-style:italic}
+  .amostra{font-weight:700;fill:var(--tree-hl)}
+  .og{fill:var(--tree-mut);font-size:12.5px}
+  .ttl{font-size:15px;font-weight:650;fill:var(--tree-fg)}
+  .cap{font-size:11.5px;fill:var(--tree-mut)}
+  .esc{stroke:var(--tree-line);stroke-width:1.3}
+  .quebra{stroke:var(--tree-supx);stroke-width:1.6}
+</style>
+
+<div class="w">
+  <header>
+    <div class="eyebrow">LBCM &middot; UFRGS &middot; dezembro de 2026</div>
+    <h1>Três leveduras sem nome</h1>
+    <p class="sub">
+      Posicionamento filogenômico de três isolados ambientais contra os genomas
+      públicos dos seus grupos. Nenhum corresponde a espécie descrita.
+    </p>
+    <p class="meta">
+      Três painéis independentes · 17 a 24 táxons cada · 2.295 a 2.306 genes
+      BUSCO de cópia única por painel · Illumina paired-end, sem referência e sem RNA-seq
+    </p>
+  </header>
+</div>
+
+<div class="wide">
+  <div class="tbl">
+    <table>
+      <thead>
+        <tr><th>Isolado</th><th>Grupo</th><th>Posição</th><th>Suporte</th><th>gCF</th><th>Conclusão</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>R0003</b><br><span style="color:var(--ink-3)">tubo SF109</span></td>
+          <td><i>Ogataea</i></td>
+          <td>dentro do gênero</td>
+          <td class="num">100/100</td>
+          <td class="num ok">97,6%</td>
+          <td>espécie nova de <i>Ogataea</i></td>
+        </tr>
+        <tr>
+          <td><b>SF118</b></td>
+          <td>Phaffomycetales</td>
+          <td>irmã de <i>Taiozyma bovis</i></td>
+          <td class="num">100/100</td>
+          <td class="num ok">94,7%</td>
+          <td>espécie nova de <i>Taiozyma</i></td>
+        </tr>
+        <tr class="hl">
+          <td><b>SF104</b></td>
+          <td>Debaryomycetaceae</td>
+          <td>irmã de <i>Isabelozyma</i></td>
+          <td class="num">100/100</td>
+          <td class="num warn">16–21%</td>
+          <td>espécie nova; <b>gênero em aberto</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="w">
+<section>
+  <div class="card">
+    <div class="eyebrow">Como ler os números</div>
+    <h3>gCF, e por que o bootstrap não basta</h3>
+    <p>
+      O <b>gCF</b> é a porcentagem das árvores de gene individuais que recuperam
+      aquele ramo. O <b>bootstrap</b> (100/100) mede outra coisa: se os dados
+      usados bastam para estimar o ramo com precisão.
+    </p>
+    <p>
+      Em matrizes de mais de um milhão de colunas o bootstrap <b>satura em 100
+      sempre</b>, inclusive sobre sinal conflitante. Por isso toda figura aqui
+      traz <code>SH-aLRT / UFBoot / gCF / sCF</code>, e os nós de gCF abaixo de
+      50% vêm destacados.
+    </p>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section>
+  <div class="eyebrow">Isolado 1</div>
+  <h2><i>Ogataea</i> sp. R0003</h2>
+  <p>
+    Nenhuma das 58 espécies descritas do gênero. Cinco marcadores contra
+    material-tipo e 2.295 genes concordam. A LSU e a SSU <b>não</b> discriminam
+    aqui — 22 e 35 espécies do gênero ficam acima de 98%.
+  </p>
+</section>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="frame">{{FIG_OGATAEA_ML}}</div>
+    <figcaption>Supermatriz de 2.295 genes, 17 táxons. R0003 em vermelho.</figcaption>
+  </figure>
+  <figure>
+    <div class="frame">{{FIG_OGATAEA_GCF}}</div>
+    <figcaption>
+      Concordância entre as 2.295 árvores de gene. O clado de R0003 tem
+      <b>gCF 97,6%</b>; a ASTRAL é totalmente congruente.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="w">
+  <div class="verdict"><b>Conclusão</b> espécie nova de <i>Ogataea</i>, posição resolvida.</div>
+</div>
+
+<div class="w">
+<hr class="sep">
+<section>
+  <div class="eyebrow">Isolado 2</div>
+  <h2>SF118</h2>
+  <p>
+    ITS de no máximo 93,98% contra material-tipo, zero espécies acima de 95%.
+    Os dois marcadores apontavam espécies diferentes do mesmo grupo — a
+    filogenômica escolheu.
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Marcador</th><th>Melhor acerto (tipo)</th><th>Identidade</th></tr></thead>
+      <tbody>
+        <tr><td>ITS</td><td><i>Wickerhamomyces rabaulensis</i></td><td class="num">93,98%</td></tr>
+        <tr><td>LSU</td><td><i>Taiozyma bovis</i></td><td class="num">97,99%</td></tr>
+        <tr><td>SSU</td><td><i>T. rabaulensis</i></td><td class="num">98,92%</td></tr>
+        <tr><td>TEF1</td><td><i>Taiozyma bovis</i></td><td class="num">99,04%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Ressalva</div>
+    <h3>O TEF1 a 99,04% fica na fronteira</h3>
+    <p>
+      0,96% de divergência cai em cima do critério de conspecificidade
+      (0–0,5% congênere, &gt;1% distinto). O que resolve: o ITS dá 6,7% de
+      divergência contra o mesmo tipo, e os 2.306 genes dão ramos privados de
+      0,0144 e 0,0145. A afirmação se sustenta no conjunto, não no TEF1 sozinho.
+    </p>
+    <p>
+      <b>Nomes antigos nas figuras.</b> O NCBI devolve <i>Hansenula anomala</i>
+      (= <i>Wickerhamomyces anomalus</i>), <i>Petasospora</i> e
+      <i>Williopsis</i> (= <i>Cyberlindnera</i>). São sinônimos, não duplicatas —
+      md5 conferido.
+    </p>
+  </div>
+</section>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="frame">{{FIG_SF118}}</div>
+    <figcaption>
+      2.306 genes, 16 táxons. SF118 é irmã de <i>T. bovis</i> com
+      <b>gCF 94,7%</b> — 94,7% das árvores de gene recuperam o par. ASTRAL
+      topologicamente idêntica.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="w">
+  <div class="verdict"><b>Conclusão</b> espécie nova de <i>Taiozyma</i>. Não é gênero novo.</div>
+</div>
+
+<div class="w">
+<hr class="sep">
+<section>
+  <div class="eyebrow">Isolado 3</div>
+  <h2>SF104</h2>
+  <p>
+    O caso difícil, e o mais interessante. ITS de no máximo 93,33%, zero espécies
+    acima de 95%, e <b>nenhum TEF1 acima de 95%</b>. Espécie nova sem dúvida —
+    a pergunta é de gênero.
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Marcador</th><th>Melhor acerto (tipo)</th><th>Identidade</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>ITS</td><td><i>Hyphopichia pseudoburtonii</i></td><td class="num">93,33%</td><td></td></tr>
+        <tr><td>LSU</td><td><i>Isabelozyma heimii</i></td><td class="num">96,55%</td><td></td></tr>
+        <tr><td>SSU</td><td><i>Soucietia sequanensis</i></td><td class="num">98,92%</td>
+            <td style="color:var(--ink-3)">195 espécies ≥95% — não discrimina</td></tr>
+        <tr><td>TEF1</td><td><i>Metahyphopichia silvanorum</i></td><td class="num">94,00%</td>
+            <td style="color:var(--ink-3)">gênero ausente do 1º painel</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Os marcadores apontavam <b>três gêneros diferentes</b>. O primeiro painel
+    (22 táxons) não continha <i>Metahyphopichia</i> — o painel final tem
+    <b>24 táxons</b>, com <i>M. silvanorum</i> e <i>Isabelozyma gotoi</i>
+    acrescentados.
+  </p>
+</section>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="frame">{{FIG_SF104}}</div>
+    <figcaption>
+      2.300 genes, 24 táxons. SF104 é irmã do gênero <i>Isabelozyma</i> (3
+      espécies, <b>gCF 97,4%</b>) e fica <b>fora</b> dele. Os nós ao redor de
+      SF104 estão em laranja: gCF de 16–21%.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="w">
+<section>
+  <h3 style="margin-top:1.6em">Por que o gCF baixo não derruba a posição</h3>
+  <p>
+    Um gene BUSCO tem algumas centenas de aminoácidos — pouquíssimo poder num nó
+    profundo. O <b>gDFP de 65%</b> mostra isso: em dois terços das árvores de
+    gene os táxons nem chegam a formar um dos três arranjos possíveis. O gCF
+    baixo mede <b>falta de poder por gene</b>, não ambiguidade do sinal somado.
+  </p>
+  <p>
+    A posição foi testada de quatro maneiras com premissas diferentes, e as
+    quatro concordam:
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Análise</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Concatenação (ML)</td><td>irmã de <i>Isabelozyma</i></td></tr>
+        <tr><td>ASTRAL (coalescência)</td><td>irmã de <i>Isabelozyma</i></td></tr>
+        <tr><td>Modelo heterogêneo entre sítios (<code>LG+C20+F+G</code>, PMSF)</td><td>irmã de <i>Isabelozyma</i></td></tr>
+        <tr><td>Identidade de proteomas (2.300 ortólogos)</td><td><i>Isabelozyma</i> é a mais próxima (73,57%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    O teste AU rejeitou as <b>seis</b> topologias alternativas, incluindo as duas
+    que mais importam: <i>dentro</i> de <i>Isabelozyma</i>
+    (<span class="n">p = 7,4e-33</span>) e <i>fora de todos</i> os gêneros
+    (<span class="n">p = 2,0e-47</span>).
+  </p>
+</section>
+
+<section>
+  <div class="card">
+    <div class="eyebrow">Achado colateral</div>
+    <h3>SF104 é a linhagem que menos mudou do painel</h3>
+    <p>
+      Pela distância raiz-até-ponta, SF104 mede <span class="n">0,7781</span> —
+      o menor valor de toda a vizinhança e praticamente o mínimo do painel
+      (<span class="n">0,7740</span>, mediana <span class="n">0,9741</span>).
+      O ramo parece longo na figura apenas por não ter parente próximo amostrado.
+    </p>
+    <p>
+      Isso explica, de uma vez, dois fatos: a identidade alta com <i>todos</i> os
+      vizinhos e o baixo poder por gene — há pouca substituição privada para
+      informar o ramo.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="verdict open">
+    <b>Conclusão</b>
+    espécie nova, grupo-irmão de <i>Isabelozyma</i>. Gênero é decisão taxonômica,
+    não empírica — ver abaixo.
+  </div>
+</section>
+
+<hr class="sep">
+
+<section>
+  <h2>A decisão que os dados não tomam</h2>
+  <p>
+    Grupo-irmão de <i>Isabelozyma</i> pode ser descrito como <b>gênero novo</b>
+    ou como <b><i>Isabelozyma</i> de circunscrição ampliada</b>. A filogenia não
+    escolhe, e a identidade de proteomas mostrou por quê:
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Classe de par</th><th>n</th><th>mínimo</th><th>máximo</th></tr></thead>
+      <tbody>
+        <tr><td>mesmo gênero</td><td class="num">7</td><td class="num warn">72,55%</td><td class="num">95,21%</td></tr>
+        <tr><td>gêneros diferentes</td><td class="num">246</td><td class="num">57,38%</td><td class="num warn">72,70%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <b>As faixas se tocam.</b> <i>Hyphopichia</i>, como está circunscrito, abriga
+    internamente mais divergência (72,55%) do que a que separa <i>Debaryomyces</i>
+    de <i>Schwanniomyces</i> (72,70%). Em Debaryomycetaceae, <b>gênero não é
+    delimitado por identidade</b> — então nenhum limiar resolve o caso de SF104.
+  </p>
+  <p>É decisão de convenção, e precisa da literatura do grupo.</p>
+</section>
+
+<hr class="sep">
+
+<section>
+  <h2>Métodos</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Etapa</th><th>Ferramenta</th></tr></thead>
+      <tbody>
+        <tr><td>Ortólogos</td><td>BUSCO 6.1.0, <code>saccharomycetes_odb12</code>, cópia única</td></tr>
+        <tr><td>Alinhamento</td><td>MAFFT 7.525 <code>--auto</code></td></tr>
+        <tr><td>Trimagem</td><td>ClipKIT 2.7.0 <code>smart-gap</code></td></tr>
+        <tr><td>Árvores</td><td>IQ-TREE 3.1.4, <code>LG+F+G4</code>, UFBoot 1000 + SH-aLRT 1000</td></tr>
+        <tr><td>Coalescência</td><td>ASTER 1.3 (<code>astral</code>)</td></tr>
+        <tr><td>Concordância</td><td><code>iqtree3 --gcf --scf 100</code></td></tr>
+        <tr><td>Marcadores-tipo</td><td>GenBank <code>sequence_from_type[filter]</code>; EMBOSS <code>needle</code> semi-global</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.9rem;color:var(--ink-2)">
+    Todos os genomas entraram descontaminados (Kraken2 por fração de k-meros
+    informativos). Nenhuma montagem duplicada nos painéis — md5 do conteúdo
+    conferido, para evitar o par GCA/GCF do mesmo assembly. BUSCO
+    <code>Duplicated</code> ≤ 0,1% nas três amostras, descartando contaminação e
+    alodiploidia.
+  </p>
+</section>
+
+<section>
+  <h2>O que falta</h2>
+  <ul>
+    <li><b>Confirmar a convenção de gênero para SF104</b> com a literatura de Debaryomycetaceae.</li>
+    <li><b><i>Taiozyma</i> ou <i>Wickerhamomyces</i></b> para SF118 — a delimitação está em disputa.</li>
+    <li><b>Primers diagnósticos de ITS</b> para R0003.</li>
+    <li><b>Sanger de ITS</b> em SF090/SF118/SF119, para testar se são o mesmo isolado.</li>
+    <li><b>Dados fisiológicos</b> — nenhum dos três tem caracterização de bancada.</li>
+  </ul>
+</section>
+</div>
