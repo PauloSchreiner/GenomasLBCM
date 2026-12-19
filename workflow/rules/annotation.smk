@@ -502,10 +502,26 @@ $(grep -c '^>' {input.prot}) proteinas"
 # --genefinding-tool none: os genes ja' vem preditos no .gbk; deixar o antiSMASH
 # repredizer produziria coordenadas divergentes da nossa anotacao.
 #
-# RESSALVA DE VERSAO DO BANCO: data/dbs/antismash tem um diretorio 'mite' (adicao
-# da v8) mas pfam 35.0 (da v7). Sinais conflitantes. O antiSMASH confere a versao
-# na inicializacao e falha com mensagem clara - se reclamar, trocar o container
-# para antismash:7.1.0--pyhdfd78af_0 e registrar qual funcionou.
+# A VERSAO DO BANCO NAO ERA O PROBLEMA. A suspeita registrada aqui antes era
+# incompatibilidade entre o banco (tem 'mite' da v8, mas pfam 35.0 da v7) e a
+# imagem. MEDIDO em 19/12: o antiSMASH 8.0.4 aceitou o banco sem reclamar. O que
+# quebrou foi outra coisa:
+#
+#   OSError: [Errno 30] Read-only file system:
+#   '/usr/local/.../antismash/modules/lanthipeptides/data/lanthipeptide.scaler.pkl'
+#
+# O antiSMASH TREINA classificadores SVM na inicializacao (modulos de
+# lantipeptideo, tiopeptideo e afins) e grava os pickles DENTRO do proprio
+# pacote - que num container e' somente-leitura. Mesma classe do problema do
+# Augustus, ja documentado em config.yaml.
+#
+# SOLUCAO: `apptainer --writable-tmpfs`, que da' uma camada gravavel efemera. Os
+# pickles sao pequenos e refazer o treino a cada corrida custa segundos; em troca
+# nao fica estado a sincronizar fora da imagem.
+#
+# POR QUE A REGRA NAO USA `container:`: a flag precisa valer SO aqui. Passa-la
+# por --apptainer-args a aplicaria a todos os containers da corrida, cada um
+# carregando um overlay que nao usa.
 # ------------------------------------------------------------------------------
 rule antismash_clusters:
     input:
@@ -513,8 +529,8 @@ rule antismash_clusters:
         db = lambda w: func_cfg("antismash_db")
     output:
         outdir = directory("results/04_funcional/{sample}/antismash")
-    container:
-        config["containers"]["antismash"]
+    params:
+        imagem = config["containers"]["antismash"]
     threads: 8
     log:
         "results/logs/07b_antismash_{sample}.log"
@@ -525,13 +541,15 @@ rule antismash_clusters:
         GBK=$(ls {input.annotate}/annotate_results/*.gbk | head -1)
         echo "[INFO] entrada: $GBK"
         rm -rf {output.outdir}
-        antismash \\
-            --taxon fungi \\
-            --genefinding-tool none \\
-            --databases {input.db} \\
-            --output-dir {output.outdir} \\
-            --cpus {threads} \\
-            "$GBK"
+        apptainer exec --writable-tmpfs \\
+            -B /tmp:/tmp -B "$PWD:$PWD" --pwd "$PWD" {params.imagem} \\
+            antismash \\
+              --taxon fungi \\
+              --genefinding-tool none \\
+              --databases {input.db} \\
+              --output-dir {output.outdir} \\
+              --cpus {threads} \\
+              "$GBK"
         echo "[OK] regioes: $(ls {output.outdir}/*region*.gbk 2>/dev/null | wc -l)"
         """
 
