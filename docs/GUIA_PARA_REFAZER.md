@@ -11,7 +11,15 @@ Você me disse que delegou demais e não aprendeu o que queria. Isso é verdade,
 é consequência de uma escolha razoável sob pressão de prazo — mas o conhecimento
 ficou comigo, não com você. Este guia tenta transferir o que der.
 
-A estrutura é: **o que você pode fazer agora, no laptop, sozinho** (Parte A) e
+**Este documento é o roteiro de REPRODUÇÃO.** Ele responde "como rodar e como
+conferir se deu certo". Ele **não** explica como as ferramentas funcionam — isso
+está em `docs/FERRAMENTAS_E_METODOS.md`, que responde "por que esta ferramenta
+existe e o que ela está realmente calculando".
+
+Se o seu objetivo é **entender**, comece por aquele e volte para este. Se o
+objetivo é **rodar**, este basta e aquele vira consulta.
+
+A estrutura aqui é: **o que você pode fazer agora, no laptop, sozinho** (Parte A) e
 **como refazer tudo quando o servidor voltar** (Parte B). A Parte C lista onde eu
 erraria de novo se fizesse tudo outra vez — leia antes de repetir meus passos.
 
@@ -76,8 +84,11 @@ Leia nesta ordem, sem tentar decorar:
 
 1. **`docs/GLOSSARIO.md`** — deixe aberto ao lado de tudo. Organizado do básico ao
    específico, com o erro que cometi junto de cada definição.
-2. **`docs/TRILHA_DO_PROJETO.md`** — a história em ordem, fase por fase.
-3. **`provenance/filogenomica/RELATORIO_LAB_FILOGENOMICA.html`** — o panorama dos
+2. **`docs/FERRAMENTAS_E_METODOS.md`** — **as ferramentas e os métodos**: o que
+   cada uma faz, como funciona por dentro, e como ela engana. É o material de
+   compreensão; os exercícios abaixo ficam muito mais úteis depois dele.
+3. **`docs/TRILHA_DO_PROJETO.md`** — a história em ordem, fase por fase.
+4. **`provenance/filogenomica/RELATORIO_LAB_FILOGENOMICA.html`** — o panorama dos
    resultados, no navegador.
 
 Instale só o mínimo: `python3` com `numpy`, e (para os exercícios 6-8)

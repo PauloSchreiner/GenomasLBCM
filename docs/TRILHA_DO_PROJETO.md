@@ -34,7 +34,10 @@ Leia **0 e 1 primeiro**; o resto pode ser consultado fora de ordem.
 **Antes de tudo**
 
 0. **`docs/GLOSSARIO.md`** — os termos. Deixe aberto ao lado de todos os outros.
-0b. **`docs/GUIA_PARA_REFAZER.md`** — se a intenção é **refazer**, e não só ler.
+0b. **`docs/FERRAMENTAS_E_METODOS.md`** — se a intenção é **entender** o que foi
+    feito. Explica cada ferramenta e método: a pergunta que responde, como
+    funciona por dentro, e como engana. É o material mais denso do repositório.
+0c. **`docs/GUIA_PARA_REFAZER.md`** — se a intenção é **refazer**, e não só ler.
     Tem oito exercícios que rodam no laptop, cada um com o número que eu obtive
     para você conferir, e a ordem de refazer tudo quando houver servidor.
 
