@@ -35,12 +35,11 @@ SAIDA
      GO:xxxxxxx), para o GO entrar na anotacao oficial e nos arquivos de
      submissao.
 
-     O TIPO E' `go_terms`, no singular do dicionario interno, e NAO
-     go_function/go_process/go_component. A primeira versao usou estes tres - sao
-     os nomes que aparecem no .tbl de SAIDA - e o GO nao apareceu em lugar
-     nenhum. O funannotate le de geneInfo['go_terms'] (library.py:3140) e DERIVA
-     a categoria sozinho do go.obo; os nomes com sufixo sao o que ele ESCREVE, nao
-     o que ele aceita.
+     TRES exigencias, cada uma descoberta por uma corrida que falhou em
+     silencio ou tarde demais - ver os comentarios junto da escrita:
+       - tipo go_function / go_process / go_component, conforme a categoria;
+       - identificador do TRANSCRITO (com -T1), nao do gene;
+       - valor no formato `nome do termo|id sem prefixo||IEA`.
 
 A FONTE DE CADA TERMO E' REGISTRADA, de proposito. Termo vindo das duas fontes e'
 evidencia mais forte que termo vindo de uma; somar tudo numa lista unica
@@ -99,25 +98,33 @@ def mapa_ipr_para_go(caminho):
     return mapa
 
 
-def categorias_do_obo(caminho):
-    """GO -> namespace, lido do go.obo.
+RE_OBO_NAME = re.compile(r"^name:\s+(.+)$")
+
+
+def termos_do_obo(caminho):
+    """GO -> (namespace, nome), lido do go.obo.
 
     O interpro.xml tambem traz categoria, mas SO para os termos que o InterPro
     usa. Na primeira versao deste script a categoria vinha dali, e 275.051 pares
     sairam como "desconhecida" - todos vindos do eggNOG, que usa o GO inteiro. O
     go.obo e' a ontologia completa e resolve todos.
     """
-    saida, atual = {}, None
+    saida, atual, nome = {}, None, None
     with open(caminho) as fh:
         for linha in fh:
+            linha = linha.rstrip("\n")
             m = RE_OBO_ID.match(linha)
             if m:
-                atual = m.group(1)
+                atual, nome = m.group(1), None
                 continue
             if atual:
+                m = RE_OBO_NAME.match(linha)
+                if m:
+                    nome = m.group(1)
+                    continue
                 m = RE_OBO_NS.match(linha)
                 if m:
-                    saida[atual] = m.group(1)
+                    saida[atual] = (m.group(1), nome or atual)
                     atual = None
     return saida
 
@@ -190,9 +197,10 @@ def main():
             for g in mapa[ipr]:
                 por_prot[prot][g].add("interpro")
 
-    # categoria vem do go.obo (ontologia completa), nao do interpro.xml
-    categoria = categorias_do_obo(args.go_obo)
-    print(f"  {len(categoria)} termos GO no go.obo", file=sys.stderr)
+    # categoria E nome vem do go.obo (ontologia completa), nao do interpro.xml
+    obo = termos_do_obo(args.go_obo)
+    categoria = {k: v[0] for k, v in obo.items()}
+    print(f"  {len(obo)} termos GO no go.obo", file=sys.stderr)
 
     linhas, sem_categoria = [], set()
     for prot in sorted(por_prot):
@@ -231,8 +239,22 @@ def main():
         for r in linhas:
             if not r["feature"] or "interpro" not in r["fontes"]:
                 continue
-            gene = r["proteina"].rsplit("-T", 1)[0]
-            fh.write(f"{gene}\tgo_terms\t{r['go']}\n")
+            # DUAS exigencias que custaram uma corrida cada para descobrir:
+            #
+            # 1. ID DO TRANSCRITO, com o -T1. O updateTBL (library.py:2282) faz
+            #    duas buscas no dicionario: pelo locusTag do gene, de onde
+            #    escreve SO o 'product', e pelo ID do transcrito, de onde escreve
+            #    TODA chave. Com o -T1 removido o GO caia no primeiro e sumia.
+            #
+            # 2. VALOR no formato 'nome|id_sem_prefixo||IEA'. O updateTBL escreve
+            #    chave e valor literalmente, e depois o tbl2dict (library.py:2819)
+            #    rele a linha fazendo split('|')[1] para recuperar o id. Com o
+            #    valor 'GO:0030170' cru nao ha '|' e o funannotate estoura com
+            #    IndexError DEPOIS de toda a anotacao pronta, ao converter para
+            #    GenBank.
+            nome = obo.get(r["go"], (None, r["go"]))[1]
+            valor = f"{nome}|{r['go'].replace('GO:', '')}||IEA"
+            fh.write(f"{r['proteina']}\t{r['feature']}\t{valor}\n")
             n_annot += 1
 
     # --- relatorio -----------------------------------------------------------
@@ -247,7 +269,7 @@ def main():
     print(f"    so InterPro                : {so_ipr}")
     print(f"    AMBOS (evidencia dupla)    : {ambos}")
     print(f"  linhas para o funannotate    : {n_annot}  "
-          f"(tipo go_terms, so ancoradas em dominio InterPro)")
+          f"(so ancoradas em dominio InterPro)")
     for c in ("molecular_function", "biological_process", "cellular_component",
               "desconhecida"):
         n = sum(1 for r in linhas if r["categoria"] == c)
