@@ -327,6 +327,12 @@ prefixo WGS do `primeiro_acesso_seq` (por exemplo `PPLF02`) na busca do NCBI.
 Os arquivos exatos estão em `kit_estudo/paineis_genomas/`, então você não precisa
 re-baixar — e o md5 confere que são os mesmos.
 
+> **Uma pasta ficou fora do manifesto:** `clade1/ref_genomes/`, com genomas de
+> basidiomiceto. É sobra de antes do diagnóstico de identidade, quando se
+> supunha que SF072 e SF109 eram basidiomicetos. **Não entra em nenhum
+> resultado** — ficou de fora porque a subpasta se chama `ref_genomes` e não
+> `genomes`. Os arquivos vieram no kit mesmo assim.
+
 > **Era uma lacuna real:** eu montei os painéis sem registrar os acessos, e só
 > percebi hoje, com o servidor prestes a sair. Se não tivesse gerado o manifesto,
 > `REF_Isabelozyma_heimii` seria um nome sem procedência — e *Isabelozyma* tem

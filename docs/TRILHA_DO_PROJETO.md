@@ -34,6 +34,9 @@ Leia **0 e 1 primeiro**; o resto pode ser consultado fora de ordem.
 **Antes de tudo**
 
 0. **`docs/GLOSSARIO.md`** — os termos. Deixe aberto ao lado de todos os outros.
+0b. **`docs/GUIA_PARA_REFAZER.md`** — se a intenção é **refazer**, e não só ler.
+    Tem oito exercícios que rodam no laptop, cada um com o número que eu obtive
+    para você conferir, e a ordem de refazer tudo quando houver servidor.
 
 **O problema central (leia nesta ordem)**
 
