@@ -79,7 +79,27 @@ for C in ogataea phaffomycetales debaryomycetaceae; do
         "$S:$R/phylogenomics/$C/" "$D/filogenomica/$C/" 2>&1 | tail -1
 done
 
-echo "=== 8/8 marcadores, QC e LOGS (os logs sao o registro dos comandos) ==="
+echo "=== 8/10 mitogenoma e teste de hibridacao ==="
+# Ficaram de fora da primeira versao deste script e so apareceram na varredura
+# final, horas antes de o servidor ser desligado. Os dois diretorios somam 1,3 GB,
+# mas o que interessa sao poucos MB: no mitogenoma, o FASTA circular de 45 kb do
+# R0003; na hibridacao, as tabelas de espectro alelico e blocos de divergencia.
+mkdir -p "$D/mitogenoma" "$D/hibridacao"
+rsync -az --prune-empty-dirs --include="*/" --include="*.fasta" \
+    --include="*.log.txt" --include="*.txt" --exclude="*" \
+    "$S:$R/05_mitogenoma/" "$D/mitogenoma/" 2>&1 | tail -1
+rsync -az --prune-empty-dirs --max-size=6M --include="*/" --include="*.txt" \
+    --include="*.tsv" --include="*.paf" --include="*.vcf.gz*" --exclude="*" \
+    "$S:$R/07_hibridacao/" "$D/hibridacao/" 2>&1 | tail -1
+
+echo "=== 9/10 run_logs e historico do Snakemake ==="
+# run_logs tem os COMANDOS de lancamento; .snakemake/log tem o que cada corrida
+# de fato executou. Os dois sao ignorados pelo git, entao so existem aqui.
+mkdir -p "$D/run_logs" "$D/snakemake_logs"
+rsync -az "$S:GenomasLBCM/run_logs/" "$D/run_logs/" 2>&1 | tail -1
+rsync -az "$S:GenomasLBCM/.snakemake/log/" "$D/snakemake_logs/" 2>&1 | tail -1
+
+echo "=== 10/10 marcadores, QC e LOGS (os logs sao o registro dos comandos) ==="
 baixa marcadores "$S:$R/06_marcadores/"
 baixa qc "$S:$R/qc_reports/"
 baixa logs "$S:$R/logs/"
