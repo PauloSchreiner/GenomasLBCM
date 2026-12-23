@@ -135,3 +135,8 @@ venv/
 !entregas/**
 !data/barcodes/*.fa
 !data/marcadores_tipo/**
+
+# kit de estudo: copia local dos resultados do servidor (~850 MB).
+# NAO versionar - sao dados, nao codigo. O script que o reconstroi (BAIXAR.sh)
+# esta versionado em scripts/, e o conteudo vem do servidor ou do backup.
+kit_estudo/

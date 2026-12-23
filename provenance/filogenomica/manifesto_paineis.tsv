@@ -1,0 +1,58 @@
+clado	rotulo	acesso_montagem	organismo_ncbi	cepa	primeiro_acesso_seq	md5_descompactado	contigs	bases
+debaryomycetaceae	OUTGROUP_Clavispora_lusitaniae	GCF_014636115.1	Clavispora lusitaniae (budding yeasts & allies)		JAASFG010000001.1	0c900658ca4c47406bbd95f33297ff87	9	12152819
+debaryomycetaceae	OUTGROUP_Metschnikowia_bicuspidata_var_bicuspidata_NRRL_YB_4993	GCF_001664035.1	Metschnikowia bicuspidata var. bicuspidata NRRL YB-4993 (budding yeasts & allies)		LXTC01000001.1	a25ba9d37acbff87c17d9649b016a6cf	48	16055203
+debaryomycetaceae	REF_Candida_albicans_SC5314	GCF_000182965.3	Candida albicans SC5314 (budding yeasts & allies)		CP017623.1	e340065ec0614c0c5e4ef9e9825235f1	8	14282666
+debaryomycetaceae	REF_Danielozyma_ontarioensis	NAO_RESOLVIDO			PPLF02000010.1	fe8920f7a0d79f9a2cae54edccbcda18	44	10656716
+debaryomycetaceae	REF_Debaryomyces_hansenii_CBS767	GCF_000006445.2	Debaryomyces hansenii CBS767 (budding yeasts & allies)		CR382133.2	933856631d757a7750ad07f9742f4861	7	12152486
+debaryomycetaceae	REF_Hyphopichia_burtonii_NRRL_Y_1933	GCF_001661395.1	Hyphopichia burtonii NRRL Y-1933 (budding yeasts & allies)		KV454538.1	595587dd67f648db15d1d5d0e51eb7ae	27	12403110
+debaryomycetaceae	REF_Hyphopichia_homilentoma	NAO_RESOLVIDO			BCGB01000001.1	9354ae1ce3344384110b5779e6aba704	8	12176763
+debaryomycetaceae	REF_Hyphopichia_pseudoburtonii	GCA_003856775.1	Hyphopichia pseudoburtonii (budding yeasts & allies)		CP024751.1	943add00bd276f49c718135025f02965	8	15547333
+debaryomycetaceae	REF_Isabelozyma_gotoi	NAO_RESOLVIDO			PPNP02000094.1	17f570b93702b8be0ff7b8234a78beaa	98	12462862
+debaryomycetaceae	REF_Isabelozyma_heimii	NAO_RESOLVIDO			JANIVW010000098.1	a4b4e5bfdca757f911cccec0414bfa71	699	12743967
+debaryomycetaceae	REF_Isabelozyma_rhagii	NAO_RESOLVIDO			PPNO03000001.1	a027d477b2f9d73d8eff449e80f2fae8	60	12355930
+debaryomycetaceae	REF_Kodamaea_ohmeri	NAO_RESOLVIDO			SKFK01000002.1	914e2723267ce7714f046717b34597a5	20	12583843
+debaryomycetaceae	REF_Metahyphopichia_silvanorum	NAO_RESOLVIDO			JAJMEK010000001.1	dff18ae634541364cbf44254709f84f1	104	11457544
+debaryomycetaceae	REF_Meyerozyma_guilliermondii_ATCC_6260	GCF_000149425.1	Meyerozyma guilliermondii ATCC 6260 (budding yeasts & allies)		CH408162.1	3fbe0d3050232aa563c403f726cbda28	9	10609954
+debaryomycetaceae	REF_Priceomyces_castillae	NAO_RESOLVIDO			JAJMEX010000001.1	51f5d181b7e07a9e7471ba691c5d3e5d	83	10619056
+debaryomycetaceae	REF_Priceomyces_haplophilus	NAO_RESOLVIDO			BCIF01000001.1	a3395adec1ed06e6c2e564a82816aae7	9	10517128
+debaryomycetaceae	REF_Scheffersomyces_stipitis_CBS_6054	GCF_000209165.1	Scheffersomyces stipitis CBS 6054 (budding yeasts & allies)		CM000437.1	fce49ffadf4b7d98a1f34814fc1ceb6a	8	15441179
+debaryomycetaceae	REF_Schwanniomyces_occidentalis_var_occidentalis	NAO_RESOLVIDO			JARYTB010000100.1	c802ec5ae1847ba53f72d614e982c695	102	13044305
+debaryomycetaceae	REF_Spathaspora_passalidarum_NRRL_Y_27907	GCF_000223485.1	Spathaspora passalidarum NRRL Y-27907 (budding yeasts & allies)		GL996499.1	36d6f7a71b8dfa9af1dc72653aad5ffc	8	13182099
+debaryomycetaceae	REF_Suhomyces_tanzawaensis_NRRL_Y_17324	GCF_001661415.1	Suhomyces tanzawaensis NRRL Y-17324 (budding yeasts & allies)		KV453909.1	54050d797998983578de6231bffe63b7	16	13136204
+debaryomycetaceae	REF_Teunomyces_tritomae	NAO_RESOLVIDO			JAJMFZ010000001.1	ad5e70eb28a7939939fec8cdd8c832ae	58	10536566
+debaryomycetaceae	REF_Wickerhamia_fluorescens	NAO_RESOLVIDO			BCGE01000001.1	f30a9ac075e76cf27c2d9c276f4d899f	20	13178500
+debaryomycetaceae	REF_Yamadazyma_tenuis	GCF_029203305.1	Yamadazyma tenuis (budding yeasts & allies)		CP117537.1	9ea0bdbaedea8aafbda40e83882a065f	8	10858197
+debaryomycetaceae	SAMPLE_SF104	NAO_RESOLVIDO			NODE_1_length_2637244_cov_43.441538	637a20844c276fd6ff056ad4c9ed5a3d	55	13242558
+ogataea	OUTGROUP_Komagataella_phaffii	GCF_000027005.1	Komagataella phaffii GS115 (budding yeasts & allies)		NC_012963.1	2461182d36b780b24316c606304e04a5	4	9216378
+ogataea	OUTGROUP_Kuraishia_capsulata	GCF_000576695.1	Kuraishia capsulata CBS 1993 (budding yeasts & allies)		NW_019172950.1	e52951dcc36685130550317df3ed893b	7	11371246
+ogataea	REF_Ogataea_angusta	NAO_RESOLVIDO			JAHLUX010000059.1	642d3a7fa745b44077c14b2dfeab775d	84	8903801
+ogataea	REF_Ogataea_arabinofermentans	GCA_001661425.1	Ogataea arabinofermentans (budding yeasts & allies)		KV453847.1	0fc0f4340d37b81fd4cb4976221cb8ab	62	13233932
+ogataea	REF_Ogataea_boidinii	GCA_037935595.1	[Candida] boidinii (budding yeasts & allies)		CP149768.1	9470e38b9a1cb94871f1630ec1dd1ef9	11	19192582
+ogataea	REF_Ogataea_haglerorum	GCF_019207285.1	Ogataea haglerorum (budding yeasts & allies)		JAHLUL010000010.1	8f01fa509d50bc1d058adf5b210c8214	64	8874124
+ogataea	REF_Ogataea_methanolica	NAO_RESOLVIDO			BCKW01000001.1	eee8fbb220b7fd6d8d3c3ce7562f39c7	32	15086366
+ogataea	REF_Ogataea_minuta	NAO_RESOLVIDO			PPKR02000010.1	a11399154e100dff9c91ec9de8f12d39	17	9029772
+ogataea	REF_Ogataea_parapolymorpha_DL_1	GCF_000187245.1	Ogataea parapolymorpha DL-1 (budding yeasts & allies)		CM002300.1	a50aa2e87b3abfe4931464e06fe2bbbb	7	8874589
+ogataea	REF_Ogataea_philodendri	GCF_020536065.1	Ogataea philodendri (budding yeasts & allies)		JAEUBE010000158.1	f1d4db9303bca060001262c775465586	559	9038255
+ogataea	REF_Ogataea_polymorpha	GCF_001664045.1	Ogataea polymorpha (budding yeasts & allies)		AECK01000001.1	5e63210285e62fcb4984286bada45b58	7	8974371
+ogataea	REF_Ogataea_populi_albae	NAO_RESOLVIDO			JAKTQY010000001.1	f00aa9190250c6fa13ce35b977be5e57	101	11679622
+ogataea	REF_Ogataea_salicorniae	NAO_RESOLVIDO			JAKTPI010000100.1	b244eebffe26765bef447531523f1846	340	13902148
+ogataea	REF_Ogataea_saltuana	NAO_RESOLVIDO			JAKTYV010000072.1	be813c84977fab33af77117c06acdd2d	107	11171785
+ogataea	REF_Ogataea_sonorensis	NAO_RESOLVIDO			JBANDG010000001.1	21dfe0f941e6018bf17f61781f160e53	17	13650150
+ogataea	REF_Ogataea_trehalophila	NAO_RESOLVIDO			PPKI02000001.1	648626eca5cf736b0a498b1759864778	261	14069924
+ogataea	SAMPLE_Ogataea_sp_R0003	NAO_RESOLVIDO			NODE_1_length_682238_cov_43.548856	78576a31d41e2578d7b9458b480cc147	284	14099835
+phaffomycetales	OUTGROUP_Komagataella_phaffii_GS115	GCF_000027005.1	Komagataella phaffii GS115 (budding yeasts & allies)		FN392319.1	8013b94c73bc1b80dbf5e7049b153ccf	4	9216378
+phaffomycetales	OUTGROUP_Saccharomyces_cerevisiae_S288C	GCF_000146045.2	Saccharomyces cerevisiae S288C (brewer&apos;s yeast)		BK006935.2	5c9b191156eb8c390bd98fd38696d89d	16	12071326
+phaffomycetales	REF_Barnettozyma_californica	NAO_RESOLVIDO			JAMAIE010000001.1	f3b6f0caabc6585373bfc9a109193030	79	11788834
+phaffomycetales	REF_Hansenula_anomala	GCF_001661255.1	Hansenula anomala (budding yeasts & allies)		KV454208.1	88831e9b3dbccbc67e22d40d6ea3e3e4	46	14145566
+phaffomycetales	REF_Hansenula_ciferrii	NAO_RESOLVIDO			CAIF01000364.1	bd118c4af1e0fdec0c54ef767547012a	364	15901152
+phaffomycetales	REF_Petasospora_fabianii	GCA_022641835.1	Petasospora fabianii (budding yeasts & allies)		CP048715.1	51fd18bb404fd801eb3b667cd6929daa	17	12344288
+phaffomycetales	REF_Phaffomyces_opuntiae	NAO_RESOLVIDO			PPNH02000001.1	76bfaec83d3753bff7cb842b1cc30e28	354	13092236
+phaffomycetales	REF_Starmera_amethionina	NAO_RESOLVIDO			JAJMDW010000001.1	673b79181405fc373efea7d63631b9b7	343	11229917
+phaffomycetales	REF_Taiozyma_bovis	NAO_RESOLVIDO			PPMH03000001.1	b1bacb30ae86be7fd55dc6360f41ff36	174	11602064
+phaffomycetales	REF_Taiozyma_odintsovae	NAO_RESOLVIDO			JANIVH010000079.1	a7b1511e254770bf2732a15f12eeb821	713	12408741
+phaffomycetales	REF_Taiozyma_peoriensis	NAO_RESOLVIDO			JAJMFM010000001.1	c34df2d88a825de03cdd1a5ab57e31a7	268	13477378
+phaffomycetales	REF_Taiozyma_rabaulensis	NAO_RESOLVIDO			JAJMFP010000001.1	7e7bda4b53d693672cb7e4e580edf133	303	13849349
+phaffomycetales	REF_Wickerhamomyces_silvicola	NAO_RESOLVIDO			JAJLWN010000001.1	5fb3f2a6f0fbf018924fcaae1bbc2420	121	10680244
+phaffomycetales	REF_Williopsis_jadinii	GCF_001661405.1	Williopsis jadinii (budding yeasts & allies)		KV453925.1	55ff931534a4d8f0dd5c19000ec2c588	76	13018415
+phaffomycetales	REF_Williopsis_maclurae	NAO_RESOLVIDO			PPNZ03000001.1	38c73acdf28702cce78e155bc9bfebd5	374	10445071
+phaffomycetales	SAMPLE_SF118	NAO_RESOLVIDO			NODE_1_length_1089321_cov_40.176685	f4c8934103e11894162a6ce146f1516d	907	12220649
